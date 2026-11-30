@@ -122,11 +122,11 @@ internal fun AutoMixDeckView(
                     Modifier.fillMaxWidth().padding(bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    SpectrumLabel("Bass", BassColor)
+                    SpectrumLabel(appText(com.lastwave.app.R.string.autoeq_bass), BassColor)
                     Spacer(Modifier.width(12.dp))
-                    SpectrumLabel("Mid", MidColor)
+                    SpectrumLabel(appText(com.lastwave.app.R.string.ui_mid_9a6af7), MidColor)
                     Spacer(Modifier.width(12.dp))
-                    SpectrumLabel("Air", AirColor)
+                    SpectrumLabel(appText(com.lastwave.app.R.string.ui_air_ddd068), AirColor)
                     Spacer(Modifier.weight(1f))
                     Text(
                         view.bars?.let { appText(com.lastwave.app.R.string.ui_latest_7eff572237b5, (it).toString()) }.orEmpty() + "${(view.overlapMs / 1_000.0).roundToInt()} s",

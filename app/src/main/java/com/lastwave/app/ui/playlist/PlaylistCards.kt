@@ -247,7 +247,7 @@ internal fun PlaylistCard(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        playlist.title,
+                        if (playlist.mode == LIKED_SONGS_MODE) stringResource(R.string.spotify_liked_songs_title) else playlist.title,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -473,7 +473,7 @@ internal fun DownloadsHeroCard(
 ) {
     LibraryHeroCard(
         title = appText(com.lastwave.app.R.string.ui_downloads_a862c2),
-        subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else "0 tracks",
+        subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else appText(com.lastwave.app.R.string.ui_0_tracks_5ab8a8),
         icon = Icons.Rounded.Download,
         shape = shape,
         onClick = onClick,

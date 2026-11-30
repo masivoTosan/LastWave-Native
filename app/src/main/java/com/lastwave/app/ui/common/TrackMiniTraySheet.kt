@@ -198,17 +198,17 @@ fun TrackMiniTraySheet(
 
             val rows = buildList<@Composable (GroupPosition) -> Unit> {
                 // 1. Play
-                add { pos -> MiniTrayRow(Icons.Rounded.PlayArrow, "Play", position = pos, onClick = ::play) }
+                add { pos -> MiniTrayRow(Icons.Rounded.PlayArrow, appText(com.lastwave.app.R.string.wave_widget_play), position = pos, onClick = ::play) }
                 // 2. Play next — inserts right after current, current song keeps playing
                 add { pos ->
-                    MiniTrayRow(Icons.Rounded.QueuePlayNext, "Play next", position = pos) {
+                    MiniTrayRow(Icons.Rounded.QueuePlayNext, appText(com.lastwave.app.R.string.local_play_next), position = pos) {
                         musicPlayer.playNext(playable)
                         onDismiss()
                     }
                 }
                 // 3. Add to queue
                 add { pos ->
-                    MiniTrayRow(Icons.Rounded.QueueMusic, "Add to queue", position = pos) {
+                    MiniTrayRow(Icons.Rounded.QueueMusic, appText(com.lastwave.app.R.string.local_add_queue), position = pos) {
                         musicPlayer.addToQueue(playable)
                         onDismiss()
                     }
@@ -217,7 +217,7 @@ fun TrackMiniTraySheet(
                 add { pos ->
                     when {
                         isDownloaded -> {
-                            MiniTrayRow(Icons.Rounded.CheckCircle, "Downloaded", position = pos) {
+                            MiniTrayRow(Icons.Rounded.CheckCircle, appText(com.lastwave.app.R.string.details_downloaded), position = pos) {
                                 android.widget.Toast.makeText(
                                     context,
                                     appText(com.lastwave.app.R.string.menu_already_downloaded),
@@ -227,7 +227,7 @@ fun TrackMiniTraySheet(
                             }
                         }
                         isDownloading -> {
-                            MiniTrayRow(Icons.Rounded.Download, "Downloading…", position = pos) {
+                            MiniTrayRow(Icons.Rounded.Download, appText(com.lastwave.app.R.string.details_downloading), position = pos) {
                                 android.widget.Toast.makeText(
                                     context,
                                     appText(com.lastwave.app.R.string.menu_download_progress),
@@ -249,7 +249,7 @@ fun TrackMiniTraySheet(
                 }
                 // 5. Add to playlist
                 add { pos ->
-                    MiniTrayRow(Icons.Rounded.PlaylistAdd, "Add to playlist", position = pos) {
+                    MiniTrayRow(Icons.Rounded.PlaylistAdd, appText(com.lastwave.app.R.string.menu_quick_add_playlist), position = pos) {
                         addToPlaylist(playable)
                         onDismiss()
                     }
@@ -258,7 +258,7 @@ fun TrackMiniTraySheet(
                 if (!data.album.isNullOrBlank()) {
                     add { pos ->
                         val album = data.album
-                        MiniTrayRow(Icons.Rounded.Album, "Go to album", position = pos) {
+                        MiniTrayRow(Icons.Rounded.Album, appText(com.lastwave.app.R.string.ui_go_to_album_e2d3b3), position = pos) {
                             artistAlbumViewModel.openAlbum(album, data.artist)
                             onDismiss()
                         }
@@ -267,7 +267,7 @@ fun TrackMiniTraySheet(
                 // 7. Go to artist (one row per artist, like the full sheet)
                 for (art in splitArtists) {
                     add { pos ->
-                        MiniTrayRow(Icons.Rounded.Person, "Go to artist ($art)", position = pos) {
+                        MiniTrayRow(Icons.Rounded.Person, appText(com.lastwave.app.R.string.ui_go_to_artist_1_s_130128, (art).toString()), position = pos) {
                             artistAlbumViewModel.openArtist(art)
                             onDismiss()
                         }
@@ -275,7 +275,7 @@ fun TrackMiniTraySheet(
                 }
                 // 8. Don't recommend again
                 add { pos ->
-                    MiniTrayRow(Icons.Rounded.Block, "Don't recommend again", position = pos) {
+                    MiniTrayRow(Icons.Rounded.Block, appText(com.lastwave.app.R.string.menu_dont_recommend), position = pos) {
                         exclusionViewModel.exclude(playable)
                         onDismiss()
                     }

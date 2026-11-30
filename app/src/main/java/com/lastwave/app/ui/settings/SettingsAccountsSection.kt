@@ -515,7 +515,7 @@ internal fun LastFmIntegrationCard(
                 when {
                     awaitingApproval || connecting -> {
                         com.lastwave.app.ui.common.ExpressiveLoadingIndicator(
-                            message = if (connecting) "Connecting to Last.fm…" else "Waiting for approval in the browser…",
+                            message = if (connecting) appText(com.lastwave.app.R.string.ui_connecting_to_last_fm_442d60) else appText(com.lastwave.app.R.string.ui_waiting_for_approval_in_the_browser_8fd5ea),
                         )
                         Spacer(Modifier.height(4.dp))
                         TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel)) }

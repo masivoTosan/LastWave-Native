@@ -457,9 +457,9 @@ fun AlbumDetailScreen(
                                 !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(track.artist) &&
                                 !track.artist.equals(data.artist, ignoreCase = true)
                             ) {
-                                "${track.artist} \u2022 Track ${index + 1}"
+                                appText(com.lastwave.app.R.string.ui_final_492531908c98, (track.artist).toString(), (index + 1).toString())
                             } else {
-                                "Track ${index + 1}"
+                                appText(com.lastwave.app.R.string.ui_track_1_s_f4bf73, (index + 1).toString())
                             },
                             position = position,
                             isPlaying = isPlayingThis,

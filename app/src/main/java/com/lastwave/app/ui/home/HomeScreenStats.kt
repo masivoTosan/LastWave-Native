@@ -181,7 +181,7 @@ internal fun PodiumSection(
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (artists.isNotEmpty()) {
-            PodiumSectionTitle("Top Artists")
+            PodiumSectionTitle(appText(com.lastwave.app.R.string.fr_tab_artists))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp),
@@ -192,7 +192,7 @@ internal fun PodiumSection(
             }
         }
         if (albums.isNotEmpty()) {
-            PodiumSectionTitle("Top Albums")
+            PodiumSectionTitle(appText(com.lastwave.app.R.string.ui_top_albums_0db744))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp),
@@ -203,7 +203,7 @@ internal fun PodiumSection(
             }
         }
         if (tags.isNotEmpty()) {
-            PodiumSectionTitle("Genres")
+            PodiumSectionTitle(appText(com.lastwave.app.R.string.ui_genres_96817a))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp),
@@ -386,9 +386,9 @@ internal fun StatsCard(
                 Spacer(Modifier.height(12.dp))
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatPill("Tracks", trackCount, Modifier.weight(1f))
-                    StatPill("Artists", artistCount, Modifier.weight(1f))
-                    StatPill("Albums", albumCount, Modifier.weight(1f))
+                    StatPill(appText(com.lastwave.app.R.string.pd_tracks_label), trackCount, Modifier.weight(1f))
+                    StatPill(appText(com.lastwave.app.R.string.local_tab_artists), artistCount, Modifier.weight(1f))
+                    StatPill(appText(com.lastwave.app.R.string.local_tab_albums), albumCount, Modifier.weight(1f))
                 }
             }
         }

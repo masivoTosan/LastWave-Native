@@ -1,6 +1,7 @@
 package com.lastwave.app.util
 
 import android.app.Application
+import com.lastwave.app.R
 import com.lastwave.app.data.local.AppLanguage
 import com.lastwave.app.ui.stats.StatsTimeRange
 import com.lastwave.app.ui.home.formatTimer
@@ -35,5 +36,10 @@ class AppTextTest {
         assertEquals("1 小时 20 分钟 30 秒", formatTimer(4830))
         language("en")
         assertEquals("1h 20m 30s", formatTimer(4830))
+    }
+
+    @Test fun untranslatedLanguagesFallBackToEnglish() {
+        language("ar")
+        assertEquals("Display & Offline", appText(R.string.ui_final_1dd5399ba3e7))
     }
 }

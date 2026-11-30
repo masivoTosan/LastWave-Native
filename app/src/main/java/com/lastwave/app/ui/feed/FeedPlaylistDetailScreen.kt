@@ -100,7 +100,7 @@ fun FeedPlaylistDetailScreen(
         ExpressiveHeader(
             modifier = headerModifier,
             backdrop = headerBackdrop,
-            title = playlist?.title?.takeIf(String::isNotBlank) ?: "Playlist",
+            title = playlist?.title?.takeIf(String::isNotBlank) ?: appText(com.lastwave.app.R.string.ui_playlist_cd95b4),
             subtitle = playlist?.author ?: "YouTube Music",
             onBack = onBack,
         )

@@ -705,9 +705,9 @@ private fun FriendStatsCard(
             Spacer(Modifier.height(10.dp))
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FriendStatPill("Tracks", trackCount, Modifier.weight(1f))
-                FriendStatPill("Artists", artistCount, Modifier.weight(1f))
-                FriendStatPill("Albums", albumCount, Modifier.weight(1f))
+                FriendStatPill(appText(com.lastwave.app.R.string.pd_tracks_label), trackCount, Modifier.weight(1f))
+                FriendStatPill(appText(com.lastwave.app.R.string.local_tab_artists), artistCount, Modifier.weight(1f))
+                FriendStatPill(appText(com.lastwave.app.R.string.local_tab_albums), albumCount, Modifier.weight(1f))
             }
         }
     }

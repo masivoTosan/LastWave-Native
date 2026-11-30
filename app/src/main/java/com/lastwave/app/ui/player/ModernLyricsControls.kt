@@ -940,7 +940,7 @@ internal fun LyricsOptionsMenuDialog(
 
                 LyricsOptionsRow(
                     Icons.Rounded.Palette,
-                    "Lyrics style",
+                    appText(com.lastwave.app.R.string.ui_lyrics_style_635601),
                     onClick = { showStyleDialog = true },
                 ) {
                     Text(
@@ -969,13 +969,13 @@ internal fun LyricsOptionsMenuDialog(
                 }
 
                 if (translationAvailable) {
-                    LyricsOptionsRow(Icons.Rounded.Translate, "Translate lyrics", onToggleTranslation) {
+                    LyricsOptionsRow(Icons.Rounded.Translate, appText(com.lastwave.app.R.string.ly_translate_cd), onToggleTranslation) {
                         androidx.compose.material3.Switch(
                             checked = displayMode == LyricsDisplayMode.Translated,
                             onCheckedChange = { onToggleTranslation() },
                         )
                     }
-                    LyricsOptionsRow(Icons.Rounded.Language, "Romanize lyrics", onToggleRomanization) {
+                    LyricsOptionsRow(Icons.Rounded.Language, appText(com.lastwave.app.R.string.ly_romanize_cd), onToggleRomanization) {
                         androidx.compose.material3.Switch(
                             checked = displayMode == LyricsDisplayMode.Romanized,
                             onCheckedChange = { onToggleRomanization() },
@@ -986,7 +986,7 @@ internal fun LyricsOptionsMenuDialog(
                 if (onOpenLyricsOffset != null) {
                     LyricsOptionsRow(
                         Icons.Rounded.Timer,
-                        "Sync offset",
+                        appText(com.lastwave.app.R.string.ui_sync_offset_dd9f6f),
                         onClick = {
                             onDismiss()
                             onOpenLyricsOffset()

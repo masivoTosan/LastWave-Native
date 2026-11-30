@@ -580,7 +580,7 @@ internal fun PlayerUtilityControls(
     ) {
         PlayerModeButton(
             active = state.shuffleEnabled,
-            description = if (state.shuffleEnabled) "Shuffle on" else "Shuffle off",
+            description = if (state.shuffleEnabled) appText(com.lastwave.app.R.string.ui_latest_785728cf2548) else appText(com.lastwave.app.R.string.ui_latest_e59f975e2ba1),
             icon = Icons.Rounded.Shuffle,
             onClick = player::toggleShuffle,
             background = edgeButtonBackground,
@@ -605,9 +605,9 @@ internal fun PlayerUtilityControls(
         PlayerModeButton(
             active = state.repeatMode != Player.REPEAT_MODE_OFF,
             description = when (state.repeatMode) {
-                Player.REPEAT_MODE_ONE -> "Repeat one"
-                Player.REPEAT_MODE_ALL -> "Repeat all"
-                else -> "Repeat off"
+                Player.REPEAT_MODE_ONE -> appText(com.lastwave.app.R.string.ui_latest_05f3dda51bf4)
+                Player.REPEAT_MODE_ALL -> appText(com.lastwave.app.R.string.ui_latest_7cce343d0975)
+                else -> appText(com.lastwave.app.R.string.ui_latest_c4d7b82af5ed)
             },
             icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
             onClick = player::cycleRepeatMode,

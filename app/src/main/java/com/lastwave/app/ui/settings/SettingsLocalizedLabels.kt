@@ -46,5 +46,7 @@ internal fun settingText(value: String): String = when (value) {
     "Timed captions from the playing video first" -> appText(com.lastwave.app.R.string.ui_setting_5d059868d316)
     "Wait up to 8 s for your quality, then Opus" -> appText(com.lastwave.app.R.string.ui_setting_bad8d69f1242)
     "Word-synced lyrics first" -> appText(com.lastwave.app.R.string.ui_setting_6689d2dbf929)
+    "Direct bit-perfect stream to USB DACs" -> appText(com.lastwave.app.R.string.ui_latest_ea1000a5770a)
+    "Decimate to 32-bit Float PCM" -> appText(com.lastwave.app.R.string.ui_latest_27011e6ad3dc)
     else -> value
 }

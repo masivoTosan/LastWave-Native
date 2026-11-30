@@ -405,9 +405,9 @@ fun FeedScreen(
                 Box(Modifier.padding(top = listTopInset)) {
                 FeedEmptyState(
                     message = if (state.error != null) {
-                        "We couldn't load your recommendations. Try again, or find something in search."
+                        appText(com.lastwave.app.R.string.ui_we_couldn_t_load_your_recommendations_try_again__8e72b7)
                     } else {
-                        "Search for a favorite or explore something new. Your music starts here."
+                        appText(com.lastwave.app.R.string.ui_search_for_a_favorite_or_explore_something_new_y_7b9f8e)
                     },
                     onRetry = viewModel::loadFeed,
                     onOpenSearch = onOpenSearch,
@@ -1433,7 +1433,7 @@ fun FeedScreen(
                                                     ) { summary ->
                                                         FeedMediaCard(
                                                             title = summary.title,
-                                                            subtitle = summary.author?.let(ArtistHelper::primaryArtist) ?: "Album",
+                                                            subtitle = summary.author?.let(ArtistHelper::primaryArtist) ?: appText(com.lastwave.app.R.string.dl_struct_album_only_short),
                                                             artworkUrl = summary.artworkUrl,
                                                             fallbackIcon = Icons.Rounded.NewReleases,
                                                             badgeText = "NEW",
