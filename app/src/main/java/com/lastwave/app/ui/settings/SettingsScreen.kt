@@ -1115,7 +1115,7 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = appText(com.lastwave.app.R.string.ui_latest_4c9c90c2c904),
-                                subtitle = appText(com.lastwave.app.R.string.set_clarity_row, (usbVolumeMode.title).toString(), (usbVolumeMode.subtitle).toString()),
+                                subtitle = appText(com.lastwave.app.R.string.set_clarity_row, (settingText(usbVolumeMode.title)).toString(), (settingText(usbVolumeMode.subtitle)).toString()),
                                 onClick = { showUsbVolumeModeDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.force_software_volume"),

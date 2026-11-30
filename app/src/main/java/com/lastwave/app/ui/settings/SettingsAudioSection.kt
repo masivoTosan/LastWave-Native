@@ -639,7 +639,7 @@ internal fun MusicHapticsControlsCard(
                         onClick = { onModeChange(mode) },
                         label = {
                             Text(
-                                mode.label,
+                                settingText(mode.label),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             )
@@ -676,7 +676,7 @@ internal fun MusicHapticsControlsCard(
                         onClick = { onIntensityChange(intensity) },
                         label = {
                             Text(
-                                intensity.label,
+                                settingText(intensity.label),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             )

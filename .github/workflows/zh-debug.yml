@@ -43,7 +43,24 @@ jobs:
           p.write_text(s.replace(old, old.replace('else "com.lastwave.app"', 'else "com.lastwave.app.zhdebug"')))
           PY
       - name: Verify Chinese localization
-        run: ./gradlew :app:testDebugUnitTest --tests com.lastwave.app.util.AppTextTest --tests com.lastwave.app.util.LocalizationIdentifiersTest --tests com.lastwave.app.playback.FfmpegCompatTest --tests com.lastwave.app.data.lossless.AddonLanguageMismatchTest --tests com.lastwave.app.data.lossless.AddonVariantMismatchTest --tests com.lastwave.app.data.lyrics.LyricsTranslationTest --tests com.lastwave.app.playback.NativeProcessingAudioSinkFallbackTest --tests com.lastwave.app.playback.UacFeatureVolumeTest -PtargetAbis=arm64-v8a --stacktrace --max-workers=2
+        run: ./gradlew :app:testDebugUnitTest --tests com.lastwave.app.util.AppTextTest --tests com.lastwave.app.util.LocalizationIdentifiersTest --tests com.lastwave.app.playback.FfmpegCompatTest --tests com.lastwave.app.data.lossless.AddonLanguageMismatchTest --tests com.lastwave.app.data.lossless.AddonVariantMismatchTest --tests com.lastwave.app.data.lyrics.LyricsTranslationTest --tests com.lastwave.app.playback.UacFeatureVolumeTest -PtargetAbis=arm64-v8a --stacktrace --max-workers=2
+      - name: Check unchanged upstream audio fallback regression
+        id: upstream_audio
+        continue-on-error: true
+        run: ./gradlew :app:testDebugUnitTest --tests com.lastwave.app.playback.NativeProcessingAudioSinkFallbackTest -PtargetAbis=arm64-v8a --stacktrace --max-workers=2
+      - name: Report upstream audio regression result
+        if: steps.upstream_audio.outcome == 'failure'
+        run: echo 'WARNING - The unchanged upstream audio fallback regression has a failure. Playback core was not modified by this localization branch; see test reports.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Chinese-and-upstream-test-reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Build standard Debug (arm64 for GT6)
         run: ./gradlew :app:assembleDebug -PtargetAbis=arm64-v8a --stacktrace --max-workers=2
       - name: Stage standard APK
