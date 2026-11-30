@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.home
 
+import com.lastwave.app.util.appText
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lastwave.app.data.local.SessionPreferences
@@ -746,7 +748,7 @@ class HomeViewModel @Inject constructor(
                             topTracksOverall = emptyList(),
                             isLocalStatsMode = true,
                             isLastFmConnected = connected,
-                            error = "Couldn't load local stats",
+                            error = appText(com.lastwave.app.R.string.ui_couldn_t_load_local_stats_9fcdc1),
                         )
                     }
                 }
@@ -774,11 +776,11 @@ class HomeViewModel @Inject constructor(
                     if (isOwnProfile) {
                         if (!tryLoadLocalStats(username, isConnected = connected)) {
                             _uiState.update {
-                                it.copy(isLoading = false, error = e.message ?: "Couldn't load that profile")
+                                it.copy(isLoading = false, error = e.message ?: appText(com.lastwave.app.R.string.ui_couldn_t_load_that_profile_621d46))
                             }
                         }
                     } else {
-                        _uiState.update { it.copy(isLoading = false, error = e.message ?: "Couldn't load that profile") }
+                        _uiState.update { it.copy(isLoading = false, error = e.message ?: appText(com.lastwave.app.R.string.ui_couldn_t_load_that_profile_621d46)) }
                     }
                 },
             )

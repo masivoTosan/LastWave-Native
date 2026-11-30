@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -262,7 +264,7 @@ fun VolumeSlider(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.VolumeUp,
-                    contentDescription = "Max volume",
+                    contentDescription = appText(com.lastwave.app.R.string.ui_max_volume_5bdfcc),
                     tint = iconColor,
                     modifier = Modifier.size(20.dp),
                 )

@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.navigation
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -825,7 +827,7 @@ private fun LaunchGate() {
             Spacer(Modifier.height(18.dp))
             Text("LastWave", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(20.dp))
-            ExpressiveLoadingIndicator(message = "Preparing your music")
+            ExpressiveLoadingIndicator(message = appText(com.lastwave.app.R.string.ui_preparing_your_music_d7187c))
         }
     }
 }

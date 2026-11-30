@@ -1,5 +1,9 @@
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.ui.settings.settingText
+
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -94,7 +98,7 @@ fun LyricsSourceDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Close",
+                        contentDescription = appText(com.lastwave.app.R.string.common_close),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
                     )
@@ -222,7 +226,7 @@ fun LyricsSourceDialog(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(
-                                        text = provider.title,
+                                        text = settingText(provider.title),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
@@ -245,7 +249,7 @@ fun LyricsSourceDialog(
                                     }
                                 }
                                 Text(
-                                    text = provider.subtitle,
+                                    text = settingText(provider.subtitle),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(top = 2.dp),

@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.auth
 
+import com.lastwave.app.util.appText
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +88,7 @@ fun LoginScreen(
                 restoreReadError = null
                 onRestoreBackupAndSignIn(it)
             }.onFailure {
-                restoreReadError = it.message ?: "Could not read this backup"
+                restoreReadError = it.message ?: appText(com.lastwave.app.R.string.ui_could_not_read_this_backup_779200)
             }
         }
     }

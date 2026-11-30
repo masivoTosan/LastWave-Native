@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.material3.BasicAlertDialog
@@ -316,12 +318,12 @@ internal fun LyricsProviderDialog(
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
-                                provider.title,
+                                settingText(provider.title),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
                             )
                             Text(
-                                provider.subtitle,
+                                settingText(provider.subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -885,13 +887,13 @@ internal fun NowPlayingBackgroundDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Now Playing Background") },
+        title = { Text(appText(com.lastwave.app.R.string.ui_latest_69f370bcacff)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 com.lastwave.app.data.local.NowPlayingBackgroundStyle.entries.forEach { style ->
                     SettingsRadioOption(
-                        label = style.title,
-                        subtitle = style.subtitle,
+                        label = settingText(style.title),
+                        subtitle = settingText(style.subtitle),
                         selected = current == style,
                         onClick = { onSelect(style) },
                     )
@@ -914,7 +916,7 @@ internal fun NowPlayingMonetDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Monet Dynamic Color") },
+        title = { Text(appText(com.lastwave.app.R.string.ui_latest_e92af859e5da)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -922,15 +924,15 @@ internal fun NowPlayingMonetDialog(
             ) {
                 com.lastwave.app.data.local.NowPlayingMonetMode.entries.forEach { mode ->
                     SettingsRadioOption(
-                        label = mode.title,
-                        subtitle = mode.subtitle,
+                        label = settingText(mode.title),
+                        subtitle = settingText(mode.subtitle),
                         selected = currentMode == mode,
                         onClick = { onSelectMode(mode) },
                     )
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Monet Color Presets",
+                    appText(com.lastwave.app.R.string.ui_latest_12889f1d2754),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,

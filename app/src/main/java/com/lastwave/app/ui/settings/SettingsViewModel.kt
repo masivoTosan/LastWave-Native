@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -344,7 +346,7 @@ class SettingsViewModel @Inject constructor(
                 android.util.Log.e(SETTINGS_TAG, "Failed to $action", error)
                 val toast = runCatching {
                     appContext.getString(com.lastwave.app.R.string.toast_action_fail, action)
-                }.getOrDefault("Couldn't $action. Please try again.")
+                }.getOrDefault(appText(com.lastwave.app.R.string.toast_action_fail, (action).toString()))
                 _uiState.update { state ->
                     state.copy(toastMessage = toast)
                 }
@@ -354,7 +356,7 @@ class SettingsViewModel @Inject constructor(
                 android.util.Log.e(SETTINGS_TAG, "Unsupported platform action: $action", error)
                 val toast = runCatching {
                     appContext.getString(com.lastwave.app.R.string.toast_unsupported)
-                }.getOrDefault("This action isn't supported on this device.")
+                }.getOrDefault(appText(com.lastwave.app.R.string.toast_unsupported))
                 _uiState.update { state ->
                     state.copy(toastMessage = toast)
                 }
@@ -515,7 +517,7 @@ class SettingsViewModel @Inject constructor(
                     val result = authRepository.completeWebAuth(token)
                     if (result.isFailure) {
                         _uiState.update {
-                            it.copy(toastMessage = result.exceptionOrNull()?.message ?: "Could not connect Last.fm")
+                            it.copy(toastMessage = result.exceptionOrNull()?.message ?: appText(com.lastwave.app.R.string.ui_could_not_connect_last_fm_a767a8))
                         }
                     } else {
                         runCatching { sessionPreferences.exitGuestMode() }
@@ -1342,7 +1344,7 @@ class SettingsViewModel @Inject constructor(
                 viewModelScope.launch {
                     runCatching { ytMusicSyncManager.syncNow("connected") }
                 }
-                _uiState.update { it.copy(toastMessage = "Connected as $displayName") }
+                _uiState.update { it.copy(toastMessage = appText(com.lastwave.app.R.string.set_scrobbler_connected, (displayName).toString())) }
                 onComplete?.invoke(true, null)
             } catch (cancellation: CancellationException) {
                 throw cancellation

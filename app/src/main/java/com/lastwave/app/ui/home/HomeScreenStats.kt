@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.home
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.ui.graphics.graphicsLayer
@@ -158,9 +160,9 @@ internal fun LocalStatsBanner(
         ) {
             Text(
                 if (isOfflineFallback) {
-                    "Last.fm unreachable \u2014 showing local plays \u00b7 Tap to retry"
+                    appText(com.lastwave.app.R.string.ui_last_fm_unreachable_showing_local_plays_tap_to_r_92681a)
                 } else {
-                    "Connect Last.fm in Settings to sync global scrobbles"
+                    appText(com.lastwave.app.R.string.ui_connect_last_fm_in_settings_to_sync_global_scrob_79e7c9)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -482,9 +484,9 @@ internal fun StatsCompactRow(
                     )
                 }
             }
-            CompactStat("Tracks", trackCount, Modifier.weight(1f))
-            CompactStat("Artists", artistCount, Modifier.weight(1f))
-            CompactStat("Albums", albumCount, Modifier.weight(1f))
+            CompactStat(appText(com.lastwave.app.R.string.alb_tracks), trackCount, Modifier.weight(1f))
+            CompactStat(appText(com.lastwave.app.R.string.search_tab_artists), artistCount, Modifier.weight(1f))
+            CompactStat(appText(com.lastwave.app.R.string.art_albums), albumCount, Modifier.weight(1f))
             Surface(
                 shape = ExpressivePillShape,
                 color = MaterialTheme.colorScheme.primary,

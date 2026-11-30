@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.player.automix
 
+import com.lastwave.app.util.appText
+
 import android.os.SystemClock
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.updateTransition
@@ -302,7 +304,7 @@ internal fun AutoMixPopupHost(
                                 IconButton(onClick = ui::dismiss) {
                                     Icon(
                                         Icons.Rounded.Close,
-                                        contentDescription = "Close AutoMix",
+                                        contentDescription = appText(com.lastwave.app.R.string.ui_close_automix_716393),
                                         tint = StudioContent.copy(alpha = 0.7f),
                                         modifier = Modifier.size(20.dp),
                                     )

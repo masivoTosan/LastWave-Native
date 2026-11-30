@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.common
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -218,7 +220,7 @@ fun TrackMiniTraySheet(
                             MiniTrayRow(Icons.Rounded.CheckCircle, "Downloaded", position = pos) {
                                 android.widget.Toast.makeText(
                                     context,
-                                    "Track is already downloaded",
+                                    appText(com.lastwave.app.R.string.menu_already_downloaded),
                                     android.widget.Toast.LENGTH_SHORT,
                                 ).show()
                                 onDismiss()
@@ -228,7 +230,7 @@ fun TrackMiniTraySheet(
                             MiniTrayRow(Icons.Rounded.Download, "Downloading…", position = pos) {
                                 android.widget.Toast.makeText(
                                     context,
-                                    "Download is in progress",
+                                    appText(com.lastwave.app.R.string.menu_download_progress),
                                     android.widget.Toast.LENGTH_SHORT,
                                 ).show()
                                 onDismiss()

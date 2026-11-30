@@ -2,6 +2,8 @@
 
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import com.lastwave.app.data.local.NowPlayingBackgroundStyle
 import com.lastwave.app.data.local.NowPlayingMonetMode
 import com.lastwave.app.data.local.SeekbarStyle
@@ -1246,9 +1248,9 @@ internal fun FullPlayer(
                             ) {
                                 Text(
                                     when (currentTab) {
-                                        FullPlayerTab.NOW_PLAYING -> "NOW PLAYING"
-                                        FullPlayerTab.LYRICS -> "LYRICS"
-                                        FullPlayerTab.QUEUE -> "PLAYING QUEUE"
+                                        FullPlayerTab.NOW_PLAYING -> appText(com.lastwave.app.R.string.ui_latest_586fa7a8e5c4)
+                                        FullPlayerTab.LYRICS -> appText(com.lastwave.app.R.string.ui_latest_d034e658de60)
+                                        FullPlayerTab.QUEUE -> appText(com.lastwave.app.R.string.ui_latest_b594f3f82099)
                                     },
                                     style = MaterialTheme.typography.labelMedium,
                                     color = if (isThemeLight) Color(0xFF222226) else Color.White.copy(alpha = 0.95f),
@@ -1257,7 +1259,7 @@ internal fun FullPlayer(
                                 )
                                 Text(
                                     if (currentTab == FullPlayerTab.LYRICS) {
-                                        "${track.title} • ${track.artist}"
+                                        appText(com.lastwave.app.R.string.set_clarity_row, (track.title).toString(), (track.artist).toString())
                                     } else {
                                         state.sourceLabel.takeIf { it.isNotBlank() } ?: "LastWave"
                                     },
@@ -2108,7 +2110,7 @@ internal fun FullPlayer(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    "Tap to retry",
+                                    appText(com.lastwave.app.R.string.ui_tap_to_retry_4f95ef),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f),
                                 )

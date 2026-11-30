@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.genres
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -84,7 +86,7 @@ class GenresViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = false, stats = stats) }
             } catch (e: Exception) {
                 coroutineContext.ensureActive()
-                _uiState.update { it.copy(isLoading = false, error = e.message ?: "Couldn't load genres") }
+                _uiState.update { it.copy(isLoading = false, error = e.message ?: appText(com.lastwave.app.R.string.ui_couldn_t_load_genres_aab8b4)) }
             }
         }
     }

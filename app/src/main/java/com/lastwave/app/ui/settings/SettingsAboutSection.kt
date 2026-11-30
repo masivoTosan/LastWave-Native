@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.material3.HorizontalDivider
 
 import androidx.activity.compose.BackHandler
@@ -628,7 +630,7 @@ internal fun AboutCard(
                 color = MaterialTheme.colorScheme.primaryContainer,
             ) {
                 Text(
-                    "Version $versionName",
+                    appText(com.lastwave.app.R.string.ui_version_1_s_d2f210, (versionName).toString()),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontWeight = FontWeight.Medium,
@@ -646,7 +648,7 @@ internal fun AboutCard(
                 Spacer(Modifier.width(6.dp))
                 Image(
                     painter = painterResource(R.drawable.ic_flag_india),
-                    contentDescription = "India",
+                    contentDescription = appText(com.lastwave.app.R.string.ui_india_967ce3),
                 )
             }
             Spacer(Modifier.height(14.dp))

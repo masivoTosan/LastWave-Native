@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.generate
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -227,20 +229,20 @@ class GenerateViewModel @Inject constructor(
 
         when (mode) {
             GenerateMode.SIMILAR_TRACKS -> if (state.seedTrackName.isBlank() || state.seedArtistName.isBlank()) {
-                _uiState.update { it.copy(error = "Enter a seed track and artist") }; return
+                _uiState.update { it.copy(error = appText(com.lastwave.app.R.string.ui_enter_a_seed_track_and_artist_7f69b8)) }; return
             }
             GenerateMode.SIMILAR_ARTISTS -> if (state.seedArtistQuery.isBlank()) {
-                _uiState.update { it.copy(error = "Enter a seed artist") }; return
+                _uiState.update { it.copy(error = appText(com.lastwave.app.R.string.ui_enter_a_seed_artist_a0f1b0)) }; return
             }
             GenerateMode.TAG -> if (state.tagInput.isBlank()) {
-                _uiState.update { it.copy(error = "Enter a genre/tag") }; return
+                _uiState.update { it.copy(error = appText(com.lastwave.app.R.string.ui_enter_a_genre_tag_d3451b)) }; return
             }
             else -> Unit
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isGenerating = true, error = null, loadingMessage = "Analyzing taste profile\u2026") }
-            generationStatus.update(isGenerating = true, message = "Analyzing taste profile\u2026")
+            _uiState.update { it.copy(isGenerating = true, error = null, loadingMessage = appText(com.lastwave.app.R.string.ui_analyzing_taste_profile_6829ba)) }
+            generationStatus.update(isGenerating = true, message = appText(com.lastwave.app.R.string.ui_analyzing_taste_profile_6829ba))
             try {
                 val onProgress: (String) -> Unit = { msg ->
                     _uiState.update { s -> s.copy(loadingMessage = msg) }
@@ -342,11 +344,11 @@ class GenerateViewModel @Inject constructor(
 
                 _navEvents.tryEmit(GenerateNavEvent.NavigateToPlaylistLoading(saved.id))
             } catch (_: TimeoutCancellationException) {
-                _uiState.update { it.copy(error = "Playlist generation timed out. Check your connection and try again.") }
+                _uiState.update { it.copy(error = appText(com.lastwave.app.R.string.ui_playlist_generation_timed_out_check_your_connect_40ad6e)) }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = e.message ?: "Couldn't generate a playlist") }
+                _uiState.update { it.copy(error = e.message ?: appText(com.lastwave.app.R.string.ui_couldn_t_generate_a_playlist_c17e2d)) }
             } finally {
                 _uiState.update { it.copy(isGenerating = false) }
                 generationStatus.update(isGenerating = false)

@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.material3.HorizontalDivider
 
 import androidx.activity.compose.BackHandler
@@ -319,7 +321,7 @@ internal fun AccentPresetGrid(
             }
         }
         ColorTile(
-            label = "Mono",
+            label = appText(com.lastwave.app.R.string.ui_latest_c5c5533844c5),
             selected = monoSelected,
             modifier = Modifier.weight(1f),
             onClick = onPickMono,

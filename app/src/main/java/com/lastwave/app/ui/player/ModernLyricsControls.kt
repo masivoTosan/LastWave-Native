@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import com.lastwave.app.data.local.SeekbarStyle
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -443,7 +445,7 @@ internal fun ModernLyricsControls(
                                 modifier = Modifier.height(26.dp),
                             ) {
                                 Text(
-                                    "Reset",
+                                    appText(com.lastwave.app.R.string.common_reset),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
@@ -557,7 +559,7 @@ internal fun ModernLyricsControls(
             ) {
                 Icon(
                     Icons.Rounded.MoreVert,
-                    contentDescription = "Lyrics options",
+                    contentDescription = appText(com.lastwave.app.R.string.ui_lyrics_options_5fa2b6),
                     modifier = Modifier.size(24.dp),
                     tint = Color.White.copy(alpha = 0.90f),
                 )
@@ -809,7 +811,7 @@ internal fun LyricsOptionsMenuDialog(
                         }
                     }
                     Text(
-                        text = "Lyrics options",
+                        text = appText(com.lastwave.app.R.string.ui_lyrics_options_5fa2b6),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -823,7 +825,7 @@ internal fun LyricsOptionsMenuDialog(
                     ) {
                         Icon(
                             Icons.Rounded.Close,
-                            contentDescription = "Close",
+                            contentDescription = appText(com.lastwave.app.R.string.common_close),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp),
                         )
@@ -864,7 +866,7 @@ internal fun LyricsOptionsMenuDialog(
                 var localScale by remember(lyricsFontScale) { mutableFloatStateOf(lyricsFontScale) }
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Text size", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                        Text(appText(com.lastwave.app.R.string.ui_text_size_3cc6e1), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                         Text(
                             "${(localScale * 100).roundToInt()}%",
                             style = MaterialTheme.typography.titleMedium,
@@ -884,7 +886,7 @@ internal fun LyricsOptionsMenuDialog(
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                                 modifier = Modifier.height(32.dp),
                             ) {
-                                Text("Reset", style = MaterialTheme.typography.labelLarge)
+                                Text(appText(com.lastwave.app.R.string.common_reset), style = MaterialTheme.typography.labelLarge)
                             }
                         }
                     }
@@ -913,7 +915,7 @@ internal fun LyricsOptionsMenuDialog(
                 val onCenteredChange = alignment.onCenteredChange
                 if (onCenteredChange != null) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Alignment", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                        Text(appText(com.lastwave.app.R.string.ui_alignment_7f8c51), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             listOf(false to "Auto", true to "Center").forEachIndexed { index, (centered, label) ->
                                 val selected = alignment.centered == centered
@@ -1012,7 +1014,7 @@ internal fun LyricsOptionsMenuDialog(
                         .fillMaxWidth()
                         .height(38.dp),
                 ) {
-                    Text("Done", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    Text(appText(com.lastwave.app.R.string.common_done), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

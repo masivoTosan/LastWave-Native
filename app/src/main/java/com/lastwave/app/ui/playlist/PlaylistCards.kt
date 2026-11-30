@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.playlist
 
+import com.lastwave.app.util.appText
+
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -470,7 +472,7 @@ internal fun DownloadsHeroCard(
     modifier: Modifier = Modifier,
 ) {
     LibraryHeroCard(
-        title = "Downloads",
+        title = appText(com.lastwave.app.R.string.ui_downloads_a862c2),
         subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else "0 tracks",
         icon = Icons.Rounded.Download,
         shape = shape,
@@ -491,7 +493,7 @@ internal fun LocalSongsHeroCard(
 ) {
     val isThisPlaylistPlaying = isPlaying && playbackSource == playlist.title
     LibraryHeroCard(
-        title = "Local songs",
+        title = appText(com.lastwave.app.R.string.ui_local_songs_350153),
         subtitle = if (playlist.tracks.isNotEmpty()) {
             stringResource(R.string.pd_track_count, playlist.tracks.size)
         } else {

@@ -2,6 +2,8 @@
 
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
 import com.lastwave.app.data.playlist.isLikedIn
@@ -453,7 +455,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
                     AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(if (isTranslucent) 28.dp else 30.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = if (state.isPlaying) "Pause" else "Play",
+                        text = if (state.isPlaying) appText(com.lastwave.app.R.string.wave_widget_pause) else appText(com.lastwave.app.R.string.wave_widget_play),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = androidx.compose.material3.LocalContentColor.current
@@ -590,7 +592,7 @@ internal fun PlayerUtilityControls(
         val isCustomAudio = state.speed != 1f || state.pitch != 1f
         PlayerModeButton(
             active = isCustomAudio,
-            description = "Audio controls",
+            description = appText(com.lastwave.app.R.string.ui_audio_controls_6f8f4c),
             icon = if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp,
             onClick = onOpenAudioControls,
             background = edgeButtonBackground,
@@ -672,7 +674,7 @@ internal fun DeckWaveform(
                         )
                     }
                     Text(
-                        text = if (trackTitle.isNotBlank()) "$trackTitle \u2022 $trackArtist" else "Standby Deck Empty",
+                        text = if (trackTitle.isNotBlank()) appText(com.lastwave.app.R.string.set_clarity_row, (trackTitle).toString(), (trackArtist).toString()) else appText(com.lastwave.app.R.string.ui_standby_deck_empty_20011d),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -687,7 +689,7 @@ internal fun DeckWaveform(
                         color = Color(0xFFDDD6FE).copy(alpha = 0.25f),
                     ) {
                         Text(
-                            text = "ECHO FREEZE TAIL",
+                            text = appText(com.lastwave.app.R.string.ui_echo_freeze_tail_0f5576),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color(0xFFDDD6FE),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
@@ -699,7 +701,7 @@ internal fun DeckWaveform(
                         color = Color(0xFFFDE68A).copy(alpha = 0.25f),
                     ) {
                         Text(
-                            text = "KICK CUE +${cueMs}ms",
+                            text = appText(com.lastwave.app.R.string.ui_kick_cue_1_sms_adcc14, (cueMs).toString()),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color(0xFFFDE68A),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
@@ -852,18 +854,18 @@ internal fun DeckWaveform(
                         (30.0 * Math.pow(30.0, progress.toDouble())).roundToInt()
                     } else 30
                     Text(
-                        text = "HPF: ${hpfHz}Hz (Q=1.35)",
+                        text = appText(com.lastwave.app.R.string.ui_hpf_1_shz_q_1_35_eed9cc, (hpfHz).toString()),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = if (isBlending && progress >= 0.50f) "Bass: -18dB Cut" else "Bass: 0dB Unity",
+                        text = if (isBlending && progress >= 0.50f) appText(com.lastwave.app.R.string.ui_bass_18db_cut_510d4e) else appText(com.lastwave.app.R.string.ui_bass_0db_unity_79c538),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.50f) Color(0xFFF87171) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.50f) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = if (isBlending && progress >= 0.65f) "Tail: 55% Freeze" else "Tail: Dry",
+                        text = if (isBlending && progress >= 0.65f) appText(com.lastwave.app.R.string.ui_tail_55_freeze_31c31a) else appText(com.lastwave.app.R.string.ui_tail_dry_1ba926),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.65f) Color(0xFFC084FC) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.65f) FontWeight.Bold else FontWeight.Normal,
@@ -875,18 +877,18 @@ internal fun DeckWaveform(
                         } else 20000
                     } else 20000
                     Text(
-                        text = if (isBlending && progress <= 0.40f) "LPF: ${lpfHz}Hz" else "LPF: 20kHz Open",
+                        text = if (isBlending && progress <= 0.40f) appText(com.lastwave.app.R.string.ui_lpf_1_shz_185e8d, (lpfHz).toString()) else appText(com.lastwave.app.R.string.ui_lpf_20khz_open_af687b),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = if (isBlending) (if (progress < 0.50f) "Bass: -18dB Duck" else "Bass: 0dB Punch!") else "Bass: Ducked",
+                        text = if (isBlending) (if (progress < 0.50f) "Bass: -18dB Duck" else "Bass: 0dB Punch!") else appText(com.lastwave.app.R.string.ui_bass_ducked_2e22c1),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.50f) Color(0xFF34D399) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.50f) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = if ((cueMs ?: 0L) > 0L) "Cue: +${cueMs}ms" else "Cue: Beat 1",
+                        text = if ((cueMs ?: 0L) > 0L) appText(com.lastwave.app.R.string.ui_cue_1_sms_d31490, (cueMs).toString()) else appText(com.lastwave.app.R.string.ui_cue_beat_1_aafedb),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFFDE68A),
                     )
