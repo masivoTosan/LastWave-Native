@@ -1,0 +1,47 @@
+name: Publish Chinese 5.3.0 test release
+on:
+  push:
+    branches: ['test/zh-latest-20261130']
+    paths: ['.github/workflows/publish-zh-test.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: gradle
+      - name: Verify source and reuse successful APKs
+        run: |
+          test "$(gh api repos/$GH_REPO/actions/runs/46421363070 --jq .conclusion)" = success
+          test "$(gh api repos/$GH_REPO/actions/runs/46421363070 --jq .head_sha)" = 4f12f2160ed65bc9b7f69e2c48a0a35e44dda80b
+          git diff --name-only 4f12f2160ed65bc9b7f69e2c48a0a35e44dda80b "$GITHUB_SHA" > publication-changes.txt
+          if grep -Ev '^(README.md|THIRD_PARTY_NOTICES.md|\.github/release/.*|\.github/workflows/publish-zh-test.yml)$' publication-changes.txt; then echo 'Unexpected application code change'; exit 1; fi
+          gh run download 46421363070 --name LastWave-v5.3.0-zh-debug-comparison-arm64 --dir release-assets
+          (cd release-assets && sha256sum -c SHA256SUMS.txt)
+          git archive --format=zip --output=release-assets/LastWave-source-5.3.0-zh-test-20261130.zip "$GITHUB_SHA"
+          cp LICENSE release-assets/LICENSE
+          cp audio/decent-usb-audio-driver/LICENSE release-assets/USB-driver-LICENSE.txt
+          cp THIRD_PARTY_NOTICES.md release-assets/
+          cp README.md release-assets/FORK-README.md
+      - name: Collect external dependency metadata and licenses
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:collectDistributionMetadata -I .github/release/metadata.gradle --no-configuration-cache -PtargetAbis=arm64-v8a --max-workers=2 --stacktrace
+      - name: Bundle dependency sources and notices
+        run: python3 .github/release/collect_sources.py
+      - name: Publish complete prerelease
+        run: |
+          (cd release-assets && sha256sum *.apk *.zip LICENSE USB-driver-LICENSE.txt THIRD_PARTY_NOTICES.md FORK-README.md > SHA256SUMS.txt)
+          gh release create 5.3.0-zh-test-20261130 release-assets/* --target "$GITHUB_SHA" --title "LastWave 5.3.0 非官方简体中文测试版" --notes-file .github/release/notes.md --prerelease
