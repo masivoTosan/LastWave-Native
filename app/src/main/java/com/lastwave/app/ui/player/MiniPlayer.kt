@@ -377,6 +377,8 @@ internal fun MiniPlayer(
     compactProgress: () -> Float = { 0f },
     modifier: Modifier = Modifier,
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     val context = LocalContext.current
     val track = state.current ?: return
     val windowActive = rememberPlayerWindowActive()
@@ -561,7 +563,7 @@ internal fun MiniPlayer(
                         ) {
                             Icon(
                                 Icons.Rounded.SkipNext,
-                                contentDescription = "Next",
+                                contentDescription = localizationContext.getString(com.lastwave.app.R.string.desc_next),
                                 modifier = Modifier.size(24.dp),
                             )
                         }
@@ -683,7 +685,7 @@ internal fun MiniPlayer(
                     ) {
                         Icon(
                             Icons.Rounded.SkipNext,
-                            contentDescription = "Next",
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.desc_next),
                             modifier = Modifier.size(24.dp),
                         )
                     }

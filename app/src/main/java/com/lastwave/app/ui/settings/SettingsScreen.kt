@@ -443,6 +443,8 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
     jamViewModel: LastWaveJamViewModel = hiltViewModel(),
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     val session by viewModel.session.collectAsStateWithLifecycle()
     val jamUiState by jamViewModel.uiState.collectAsStateWithLifecycle()
     val avatarUrl by viewModel.avatarUrl.collectAsStateWithLifecycle()
@@ -718,7 +720,7 @@ fun SettingsScreen(
 
             LaunchedEffect(highlightedSettingId, tab, scrobblerPage) {
                 if (highlightedSettingId != null) {
-                    val targetIndex = getTargetSectionIndex(highlightedSettingId)
+                    val targetIndex = getTargetSectionIndex(context, highlightedSettingId)
                     if (targetIndex > 0) {
                         delay(80L)
                         listState.animateScrollToItem(targetIndex)
@@ -744,7 +746,7 @@ fun SettingsScreen(
                     null, SettingsTab.ROOT -> {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("Collaboration & Social")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_482968d49ded))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
                                         icon = Icons.Rounded.Group,
@@ -752,7 +754,7 @@ fun SettingsScreen(
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                         title = stringResource(R.string.settings_jam_title),
                                         subtitle = if (jamUiState.isConnected) {
-                                            "In Session: #${jamUiState.roomCode} \u2022 ${jamUiState.participants.size} listening together"
+                                            localizationContext.getString(com.lastwave.app.R.string.ui_in_session_1_s_2_s_listening_together_19841b, (jamUiState.roomCode).toString(), (jamUiState.participants.size).toString())
                                         } else {
                                             stringResource(R.string.settings_jam_sub)
                                         },
@@ -765,7 +767,7 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("Services & Add-ons")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_services_add_ons_efd5ed))
                                 SettingsGroup(rowCount = 4) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -817,7 +819,7 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("Playback & UI")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_playback_ui_b8b96f))
                                 SettingsGroup(rowCount = 3) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -845,7 +847,7 @@ fun SettingsScreen(
                                             title = stringResource(R.string.set_cat_lib),
                                             subtitle = run {
                                                 val count = downloadCount
-                                                if (count > 0) "$count songs downloaded • Imports, Home layout" else "Home layout, Playlist imports, Downloads, Exclusions"
+                                                if (count > 0) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_0fcfa495c0e4, (count).toString()) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_cat_lib_sub)
                                             },
                                             onClick = { activeTab = SettingsTab.LIBRARY },
                                             position = position,
@@ -857,7 +859,7 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("System & About")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_system_about_178f7b))
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -874,7 +876,7 @@ fun SettingsScreen(
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.set_cat_about),
-                                            subtitle = if (updateInfo.isUpdateAvailable) "Update Available (${updateInfo.latestVersion}) \u2022 v${appVersionName(context)}" else "v${appVersionName(context)} \u2022 Language, Community, Source code",
+                                            subtitle = if (updateInfo.isUpdateAvailable) localizationContext.getString(com.lastwave.app.R.string.ui_update_available_1_s_v_2_s_21d820, (updateInfo.latestVersion).toString(), (appVersionName(context)).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_15ae61e92cd1, (appVersionName(context)).toString()),
                                             onClick = { activeTab = SettingsTab.ABOUT },
                                             position = position,
                                         )
@@ -939,14 +941,14 @@ fun SettingsScreen(
                     val cellularQualitySubtitle = streamingQualityLabel(misc.cellularStreamingQuality)
                     val downloadQualitySubtitle = when (misc.downloadQuality) {
                         DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME -> stringResource(R.string.settings_download_quality_select)
-                        28 -> "Dolby Atmos (Spatial Immersive Audio)"
-                        27 -> "Hi-Res (24-bit / 192 kHz FLAC)"
-                        7 -> "Hi-Res (24-bit / 96 kHz FLAC)"
-                        6 -> "CD Lossless (16-bit / 44.1 kHz FLAC)"
-                        5 -> "Standard (320 kbps MP3)"
-                        4 -> "Data Saver (96 kbps HE-AAC)"
+                        28 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_dolby_atmos_spatial_immersive_audio_2f5f0a)
+                        27 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_24_bit_192_khz_flac_ac7214)
+                        7 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_24_bit_96_khz_flac_16a8a0)
+                        6 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_cd_lossless_16_bit_44_1_khz_flac_619436)
+                        5 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_320_kbps_mp3_641dd6)
+                        4 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_data_saver_96_kbps_he_aac_d57fc0)
                         -1 -> "YouTube Music (AAC / Opus)"
-                        else -> "Hi-Res (24-bit / 192 kHz FLAC)"
+                        else -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_24_bit_192_khz_flac_ac7214)
                     }
 
                     val isIgnored = BatteryOptimizationHelper.isIgnoringBatteryOptimizations(context)
@@ -956,7 +958,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.Wifi,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Wi-Fi streaming quality",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_wi_fi_streaming_quality_a32d59),
                                 subtitle = wifiQualitySubtitle,
                                 onClick = {
                                     editingCellularQuality = false
@@ -971,7 +973,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.SignalCellularAlt,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "Cellular streaming quality",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_cellular_streaming_quality_5d5aaa),
                                 subtitle = cellularQualitySubtitle,
                                 onClick = {
                                     editingCellularQuality = true
@@ -987,7 +989,7 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_download_quality),
-                                subtitle = "$downloadQualitySubtitle \u2022 Lossless & YouTube",
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_lossless_youtube_e14ac2, (downloadQualitySubtitle).toString()),
                                 onClick = { showDownloadQualityDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.download_quality"),
@@ -998,8 +1000,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.HighQuality,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "Playback start",
-                                subtitle = misc.hiResStart.title,
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_playback_start_c39d34),
+                                subtitle = androidx.compose.ui.res.stringResource(misc.hiResStart.titleRes),
                                 onClick = { showHiResStartDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.auto_upgrade_hi_res"),
@@ -1011,15 +1013,15 @@ fun SettingsScreen(
                                 icon = QualityGlyphs.AutoMix,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "AutoMix",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_automix_b42afb),
                                 subtitle = if (hfSettings.autoMixEnabled) {
                                     if (hfSettings.durationMode == com.lastwave.app.playback.automix.api.TransitionDurationMode.AUTO) {
-                                        "Active \u2022 Phrase-matched transition (Auto)"
+                                        localizationContext.getString(com.lastwave.app.R.string.ui_active_phrase_matched_transition_auto_c98cb5)
                                     } else {
-                                        "Active \u2022 Custom DJ blend (${hfSettings.targetDurationSeconds}s)"
+                                        localizationContext.getString(com.lastwave.app.R.string.ui_active_custom_dj_blend_1_ss_acad23, (hfSettings.targetDurationSeconds).toString())
                                     }
                                 } else {
-                                    "Beat-matched mixes when the songs allow, clean fades when not"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_beat_matched_mixes_when_the_songs_allow_clean_fa_6b4ef9)
                                 },
                                 checked = hfSettings.autoMixEnabled,
                                 onCheckedChange = viewModel::setAutoMixEnabled,
@@ -1042,11 +1044,11 @@ fun SettingsScreen(
                                 icon = QualityGlyphs.MusicHaptics,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Music Haptics",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_music_haptics_8787ab),
                                 subtitle = if (misc.musicHapticsEnabled) {
-                                    "Physical rhythm synchronization via phone's haptic motor (Active)"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_physical_rhythm_synchronization_via_phone_s_hapt_65e538)
                                 } else {
-                                    "Physical rhythm synchronization via phone's haptic motor"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_physical_rhythm_synchronization_via_phone_s_hapt_3c49e1)
                                 },
                                 checked = misc.musicHapticsEnabled,
                                 onCheckedChange = viewModel::setMusicHapticsEnabled,
@@ -1059,11 +1061,11 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.QueuePlayNext,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "Autoplay similar songs",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_autoplay_similar_songs_bde9eb),
                                 subtitle = if (misc.autoplaySimilarEnabled) {
-                                    "When the queue ends, keep playing similar songs"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_when_the_queue_ends_keep_playing_similar_songs_0f8b69)
                                 } else {
-                                    "Stop when the queue ends; nothing is added automatically"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_stop_when_the_queue_ends_nothing_is_added_automa_2fadbb)
                                 } ,
                                 checked = misc.autoplaySimilarEnabled,
                                 onCheckedChange = viewModel::setAutoplaySimilarEnabled,
@@ -1077,11 +1079,11 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_crossfade),
                                 subtitle = if (misc.crossfadeEnabled && misc.isBitPerfectEnabled) {
-                                    "Paused while Bit-Perfect is enabled"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_paused_while_bit_perfect_is_enabled_afc9b1)
                                 } else if (misc.crossfadeEnabled) {
-                                    "Smooth transition between tracks \u2022 ${misc.crossfadeSeconds} sec"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_smooth_transition_between_tracks_1_s_sec_39d1d4, (misc.crossfadeSeconds).toString())
                                 } else {
-                                    "Blend the end of a track into the next one"
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_crossfade_sub)
                                 },
                                 checked = misc.crossfadeEnabled,
                                 onCheckedChange = viewModel::setCrossfadeEnabled,
@@ -1152,11 +1154,11 @@ fun SettingsScreen(
 
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Output & Loudness")
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_7fd0256f177b))
                     val loudnessSubtitle = when (loudness.mode) {
-                        LoudnessMode.TRACK -> "Track \u2022 Match every track to -14 LUFS"
-                        LoudnessMode.ALBUM -> "Album \u2022 Keep intentional album dynamics"
-                        else -> "Off \u2022 Play tagged tracks at original level"
+                        LoudnessMode.TRACK -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_loud_row_track)
+                        LoudnessMode.ALBUM -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_loud_row_album)
+                        else -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_loud_row_off)
                     }
                     SettingsGroup(rowCount = if (showUsbBuffer) 10 else 9) { index, position ->
                         val row = if (!showUsbBuffer && index > 1) index + 1 else index
@@ -1258,8 +1260,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.VolumeDown,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "USB DAC Volume Mode",
-                                subtitle = "${usbVolumeMode.title} \u2022 ${usbVolumeMode.subtitle}",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_4c9c90c2c904),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(usbVolumeMode.titleRes)).toString(), (androidx.compose.ui.res.stringResource(usbVolumeMode.subtitleRes)).toString()),
                                 onClick = { showUsbVolumeModeDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.force_software_volume"),
@@ -1308,8 +1310,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.Tune,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "DSD Output Mode",
-                                subtitle = "${misc.dsdOutputMode.title} \u2022 ${if (misc.dsdOutputMode == com.lastwave.app.data.local.DsdOutputMode.NATIVE) "Direct bit-perfect stream to USB DACs" else "Decimate to 32-bit Float PCM"}",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_479895a85e7b),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(misc.dsdOutputMode.titleRes)).toString(), (if (misc.dsdOutputMode == com.lastwave.app.data.local.DsdOutputMode.NATIVE) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_ea1000a5770a) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_27011e6ad3dc)).toString()),
                                 onClick = { showDsdOutputModeDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.dsd_output_mode"),
@@ -1541,7 +1543,7 @@ fun SettingsScreen(
                     SettingsTab.LYRICS -> {
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Lyrics & Sync")
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_2fe452fd06a0))
                     SettingsGroup(rowCount = 6) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
@@ -1549,7 +1551,7 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_lyrics_provider),
-                                subtitle = "${misc.lyricsProvider.title} \u2022 ${misc.lyricsProvider.subtitle}",
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(misc.lyricsProvider.titleRes)).toString(), (androidx.compose.ui.res.stringResource(misc.lyricsProvider.subtitleRes)).toString()),
                                 onClick = { showLyricsProviderDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_provider"),
@@ -1558,8 +1560,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Lyrics style",
-                                subtitle = misc.lyricsStyle.displayName,
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_style_635601),
+                                subtitle = androidx.compose.ui.res.stringResource(misc.lyricsStyle.displayNameRes),
                                 onClick = { showLyricsStyleDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_animation"),
@@ -1568,11 +1570,11 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.Subtitles,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                title = "Word-by-word lyrics",
+                                title = localizationContext.getString(com.lastwave.app.R.string.set_lyrics_wbw),
                                 subtitle = if (misc.wordByWordLyrics) {
-                                    "Real-time syllable sync & karaoke highlight"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_9b7ae0beb2dd)
                                 } else {
-                                    "Line-by-line synced lyrics"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_c634047d799a)
                                 },
                                 checked = misc.wordByWordLyrics,
                                 onCheckedChange = viewModel::setWordByWordLyrics,
@@ -1583,8 +1585,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.FormatListBulleted,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "Center-aligned lyrics",
-                                subtitle = if (misc.lyricsCentered) "Centered on screen" else "Aligned by singer side",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_4eeda7b1a898),
+                                subtitle = if (misc.lyricsCentered) localizationContext.getString(com.lastwave.app.R.string.ui_latest_3ba28b28fd9e) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_2e4ab7c64222),
                                 checked = misc.lyricsCentered,
                                 onCheckedChange = viewModel::setLyricsCentered,
                                 position = position,
@@ -1627,7 +1629,7 @@ fun SettingsScreen(
             }
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Display & Offline")
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_final_1dd5399ba3e7))
                     SettingsGroup(rowCount = 5) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
@@ -1670,8 +1672,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Lyrics Background",
-                                subtitle = "Follows Now Playing • ${misc.nowPlayingBackgroundStyle.title}",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_background),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_follows_now_playing_1_s, (misc.nowPlayingBackgroundStyle.title).toString()),
                                 onClick = { showNowPlayingBackgroundDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_rotating_background"),
@@ -1693,9 +1695,9 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_download_lyrics),
                                 subtitle = if (misc.downloadLyrics) {
-                                    "Save .lrc companion files & embed lyrics in downloads"
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_download_lyrics_on)
                                 } else {
-                                    "Do not fetch or save lyrics when downloading"
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_download_lyrics_off)
                                 },
                                 checked = misc.downloadLyrics,
                                 onCheckedChange = viewModel::setDownloadLyrics,
@@ -1711,15 +1713,15 @@ fun SettingsScreen(
                     SettingsTab.NOW_PLAYING -> {
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Background & Colors")
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_final_0fc1dcf5a57f))
                     SettingsGroup(rowCount = 4) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
                                 icon = Icons.Rounded.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Now Playing Background",
-                                subtitle = "${misc.nowPlayingBackgroundStyle.title} \u2022 ${misc.nowPlayingBackgroundStyle.subtitle}",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_69f370bcacff),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (misc.nowPlayingBackgroundStyle.title).toString(), (misc.nowPlayingBackgroundStyle.subtitle).toString()),
                                 onClick = { showNowPlayingBackgroundDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.rotating_background"),
@@ -1728,7 +1730,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.ColorLens,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                title = "Monet Dynamic Color",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_e92af859e5da),
                                 subtitle = when (misc.nowPlayingMonetMode) {
                                     com.lastwave.app.data.local.NowPlayingMonetMode.CUSTOM ->
                                         "${misc.nowPlayingMonetMode.title} (${misc.nowPlayingMonetColorHex})"
@@ -1769,15 +1771,15 @@ fun SettingsScreen(
             }
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Controls & Layout")
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_1ea53587ab9e))
                     SettingsGroup(rowCount = 4) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
                                 icon = Icons.Rounded.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Now Playing Design (Experimental)",
-                                subtitle = "${misc.nowPlayingDesign.title} • ${misc.nowPlayingDesign.subtitle}",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_now_playing_design_experimental),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(misc.nowPlayingDesign.titleRes)).toString(), (androidx.compose.ui.res.stringResource(misc.nowPlayingDesign.subtitleRes)).toString()),
                                 onClick = { showNowPlayingDesignDialog = true },
                                 position = position,
                             )
@@ -1799,11 +1801,11 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "Button Now playing",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_button_now_playing_505d89),
                                 subtitle = if (misc.buttonNowPlayingEnabled) {
-                                    "Floating button mode active • Card hidden"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_0c35535a5f80)
                                 } else {
-                                    "Classic bottom now playing card"
+                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_308713de6f86)
                                 },
                                 checked = misc.buttonNowPlayingEnabled,
                                 onCheckedChange = viewModel::setButtonNowPlayingEnabled,
@@ -1814,8 +1816,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.SmartDisplay,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                title = "Full Screen Music Video",
-                                subtitle = "Crop music videos to fill the player, with a soft blur below the artwork",
+                                title = localizationContext.getString(com.lastwave.app.R.string.ui_full_screen_music_video),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_crop_music_videos_to_fill_the_player_with_a_soft_blur_below_),
                                 checked = misc.musicVideoFullBleed,
                                 onCheckedChange = viewModel::setMusicVideoFullBleed,
                                 position = position,
@@ -1887,15 +1889,15 @@ fun SettingsScreen(
                     val ytConnected = ytConnection.isConnected
                     val syncSubtitle = when (val sync = ytSyncState) {
                         is com.lastwave.app.data.ytmusic.YtSyncState.Running ->
-                            "Syncing ${sync.current}/${sync.total} \u2022 ${sync.label}"
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_syncing_1_s_2_s_3_s_8aa728, (sync.current).toString(), (sync.total).toString(), (sync.label).toString())
                         is com.lastwave.app.data.ytmusic.YtSyncState.Completed ->
-                            "Playlists mirror to your account \u2022 synced ${relativeTime(sync.atMillis)}"
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_9af73f1dfc8d, (relativeTime(sync.atMillis)).toString())
                         is com.lastwave.app.data.ytmusic.YtSyncState.Failed ->
-                            "Last pass failed \u2014 will retry automatically"
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_last_pass_failed_will_retry_automatically_9bf960)
                         else ->
-                            if (!ytConnected) "Connect an account first"
-                            else if (ytSyncEnabled) "Selected playlists mirror to your account, 24/7" + lastSyncSuffix(ytLastSyncAt)
-                            else "Keep your YT Music library in sync with LastWave"
+                            if (!ytConnected) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_connect_an_account_first_1e0e59)
+                            else if (ytSyncEnabled) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_selected_playlists_mirror_to_your_account_24_7_e49395) + lastSyncSuffix(ytLastSyncAt)
+                            else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_keep_your_yt_music_library_in_sync_with_lastwave_5654aa)
                     }
                     // Display name of the active channel: the picked entry when
                     // the channel list was loaded, otherwise the stored name.
@@ -2061,7 +2063,7 @@ fun SettingsScreen(
                     SettingsTab.SPOTIFY -> {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("Spotify")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.pl_filter_spotify))
                                 val spotifyCanvasEnabled by viewModel.spotifyCanvasEnabled.collectAsStateWithLifecycle()
                                 val spotifyPreferCanvas by viewModel.spotifyPreferCanvas.collectAsStateWithLifecycle()
                                 SettingsGroup(rowCount = if (spotifyConnected) 5 else 3) { index, position ->
@@ -2078,8 +2080,8 @@ fun SettingsScreen(
                                                 icon = QualityGlyphs.Spotify,
                                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                                title = "Connect Spotify Account",
-                                                subtitle = "Sign in to enable official Spotify Canvas video loops & library sync",
+                                                title = localizationContext.getString(com.lastwave.app.R.string.ui_connect_spotify_account_e9e3f8),
+                                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_sign_in_to_enable_official_spotify_canvas_video__5e24f2),
                                                 onClick = onOpenSpotifyLogin,
                                                 position = position,
                                                 isHighlighted = (highlightedSettingId == "spotify.account"),
@@ -2089,8 +2091,8 @@ fun SettingsScreen(
                                             icon = Icons.Rounded.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                            title = "Your Spotify Playlists",
-                                            subtitle = "Import your Spotify playlists and Liked Songs into this app's library",
+                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_your_spotify_playlists_ea794e),
+                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_import_your_spotify_playlists_and_liked_songs_in_a0627e),
                                             onClick = onOpenExternalImport,
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "spotify.import"),
@@ -2099,8 +2101,8 @@ fun SettingsScreen(
                                             icon = Icons.Rounded.VideoLibrary,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                            title = "Spotify Canvas (Looping background videos)",
-                                            subtitle = "Fetch and play Spotify's looping visual videos in background",
+                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_spotify_canvas_looping_background_videos_bb0707),
+                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_fetch_and_play_spotify_s_looping_visual_videos_i_9e469f),
                                             checked = spotifyCanvasEnabled,
                                             onCheckedChange = viewModel::setSpotifyCanvasEnabled,
                                             position = position,
@@ -2110,8 +2112,8 @@ fun SettingsScreen(
                                             icon = Icons.Rounded.Star,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            title = "Prefer Spotify Canvas",
-                                            subtitle = "Ask Spotify first, before Apple Music, Tidal and community artwork",
+                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_prefer_spotify_canvas_033107),
+                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_ask_spotify_first_before_apple_music_tidal_and_c_2a6e9d),
                                             checked = spotifyPreferCanvas,
                                             onCheckedChange = viewModel::setSpotifyPreferCanvas,
                                             position = position,
@@ -2143,7 +2145,7 @@ fun SettingsScreen(
                                         iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                         title = stringResource(R.string.settings_recommendations_title),
                                         subtitle = if (spotifyConnected) {
-                                            "${stringResource(misc.recommendationSource.titleRes)} • ${stringResource(misc.recommendationSource.subtitleRes)}"
+                                            localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (stringResource(misc.recommendationSource.titleRes)).toString(), (stringResource(misc.recommendationSource.subtitleRes)).toString())
                                         } else {
                                             stringResource(R.string.settings_recommendations_sub_disconnected)
                                         },
@@ -2157,14 +2159,14 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("Session Token")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_session_token_12f1f7))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
                                         icon = Icons.Rounded.Key,
                                         iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                        title = "Import sp_dc token",
-                                        subtitle = "Paste a session cookie from your browser instead of signing in here",
+                                        title = localizationContext.getString(com.lastwave.app.R.string.ui_import_sp_dc_token_8f640f),
+                                        subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_paste_a_session_cookie_from_your_browser_instead_50b7ce),
                                         onClick = onOpenSpotifyTokenImport,
                                         position = position,
                                         isHighlighted = (highlightedSettingId == "spotify.token"),
@@ -2178,25 +2180,25 @@ fun SettingsScreen(
                         if (scrobblerPage == null) {
                             item {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    SectionLabel("Statistics")
+                                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_statistics_2086b2))
                                     SettingsGroup(rowCount = 1) { _, position ->
                                         val providerSubtitle = when (activeStatsProvider) {
                                             com.lastwave.app.ui.home.HomeStatsSource.LOCAL -> activeStatsProvider.label
                                             com.lastwave.app.ui.home.HomeStatsSource.LAST_FM ->
-                                                if (session.username.isNotBlank()) "${activeStatsProvider.label} • ${session.username}"
+                                                if (session.username.isNotBlank()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_clarity_row, (activeStatsProvider.label).toString(), (session.username).toString())
                                                 else activeStatsProvider.label
                                             com.lastwave.app.ui.home.HomeStatsSource.LISTENBRAINZ ->
-                                                if (listenBrainzAccount.user.isNotBlank()) "${activeStatsProvider.label} • ${listenBrainzAccount.user}"
+                                                if (listenBrainzAccount.user.isNotBlank()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_clarity_row, (activeStatsProvider.label).toString(), (listenBrainzAccount.user).toString())
                                                 else activeStatsProvider.label
                                             com.lastwave.app.ui.home.HomeStatsSource.LIBREFM ->
-                                                if (libreFmAccount.user.isNotBlank()) "${activeStatsProvider.label} • ${libreFmAccount.user}"
+                                                if (libreFmAccount.user.isNotBlank()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_clarity_row, (activeStatsProvider.label).toString(), (libreFmAccount.user).toString())
                                                 else activeStatsProvider.label
                                         }
                                         SettingsActionCard(
                                             icon = Icons.Rounded.BarChart,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                            title = "Statistics provider",
+                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_statistics_provider),
                                             subtitle = providerSubtitle,
                                             onClick = { showStatsProviderDialog = true },
                                             position = position,
@@ -2302,7 +2304,7 @@ fun SettingsScreen(
                     SettingsTab.LIBRARY -> {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel("Home & Organization")
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_1c7c4636358c))
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -2597,13 +2599,13 @@ fun SettingsScreen(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Update Available!",
+                                        text = localizationContext.getString(com.lastwave.app.R.string.ui_update_available_101090),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     )
                                     Text(
-                                        text = "Version ${updateInfo.latestVersion} is ready to install",
+                                        text = localizationContext.getString(com.lastwave.app.R.string.ui_version_1_s_is_ready_to_install_3e7515, (updateInfo.latestVersion).toString()),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
                                     )
@@ -2613,7 +2615,7 @@ fun SettingsScreen(
                                     color = MaterialTheme.colorScheme.primary,
                                 ) {
                                     Text(
-                                        text = "Update",
+                                        text = localizationContext.getString(com.lastwave.app.R.string.update),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimary,
@@ -2638,15 +2640,15 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.CloudDownload,
                                 iconContainer = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = if (updateInfo.isUpdateAvailable) "Update Ready (${updateInfo.latestVersion})" else "Check for Updates",
+                                title = if (updateInfo.isUpdateAvailable) localizationContext.getString(com.lastwave.app.R.string.ui_update_ready_1_s_d72b0e, (updateInfo.latestVersion).toString()) else localizationContext.getString(com.lastwave.app.R.string.settings_check_updates),
                                 subtitle = when {
-                                    updateInfo.isChecking -> "Checking GitHub releases..."
+                                    updateInfo.isChecking -> localizationContext.getString(com.lastwave.app.R.string.ui_checking_github_releases_3d176d)
                                     updateInfo.isUpdateAvailable -> {
                                         val fileName = updateInfo.downloadFileName
-                                        if (!fileName.isNullOrBlank()) "Tap to download $fileName" else "Tap to download new version"
+                                        if (!fileName.isNullOrBlank()) localizationContext.getString(com.lastwave.app.R.string.ui_tap_to_download_1_s_e9b304, (fileName).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_tap_to_download_new_version_fc6c54)
                                     }
                                     !updateInfo.message.isNullOrBlank() -> updateInfo.message.orEmpty()
-                                    else -> "Current version: ${appVersionName(context)}"
+                                    else -> localizationContext.getString(com.lastwave.app.R.string.ui_current_version_1_s_ce4652, (appVersionName(context)).toString())
                                 },
                                 onClick = {
                                     if (updateInfo.isUpdateAvailable) {
@@ -2692,7 +2694,7 @@ fun SettingsScreen(
                     }
 
                     Spacer(Modifier.height(14.dp))
-                    SectionLabel("More from us")
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_more_from_us_146449))
                     Spacer(Modifier.height(8.dp))
                     MoreFromUsCard(
                         onOpenUrl = { url ->
@@ -2781,8 +2783,8 @@ fun SettingsScreen(
     if (showSpotifyDisconnectConfirm) {
         AlertDialog(
             onDismissRequest = { showSpotifyDisconnectConfirm = false },
-            title = { Text("Disconnect Spotify?") },
-            text = { Text("This will remove your Spotify session and log you out. Spotify Canvas loops and synced playlists will be disabled until you reconnect.") },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_disconnect_spotify_1b03fb)) },
+            text = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_this_will_remove_your_spotify_session_and_log_yo_be18d8)) },
             confirmButton = {
                 TextButton(onClick = {
                     showSpotifyDisconnectConfirm = false
@@ -2823,13 +2825,13 @@ fun SettingsScreen(
     if (state.showRestoreConfirm) {        val isPlaylistMirror = state.pendingRestoreKind == PendingRestoreKind.PLAYLIST_MIRROR
         AlertDialog(
             onDismissRequest = viewModel::dismissRestoreConfirm,
-            title = { Text(if (isPlaylistMirror) "Sync playlist JSON?" else "Restore backup?") },
+            title = { Text(if (isPlaylistMirror) localizationContext.getString(com.lastwave.app.R.string.ui_sync_playlist_json_fe98e9) else localizationContext.getString(com.lastwave.app.R.string.ui_restore_backup_7da131)) },
             text = {
                 Text(
                     if (isPlaylistMirror) {
-                        "This will merge ${state.pendingRestorePlaylistCount ?: 0} playlist(s) from the local JSON file and reconnect automatic syncing."
+                        localizationContext.getString(com.lastwave.app.R.string.ui_this_will_merge_1_s_playlist_s_from_the_local_js_46185d, (state.pendingRestorePlaylistCount ?: 0).toString())
                     } else {
-                        "This will replace your current data with ${state.pendingRestorePlaylistCount ?: 0} playlist(s) and all settings from the backup file."
+                        localizationContext.getString(com.lastwave.app.R.string.ui_this_will_replace_your_current_data_with_1_s_pla_53debd, (state.pendingRestorePlaylistCount ?: 0).toString())
                     },
                 )
             },
@@ -2994,7 +2996,7 @@ fun SettingsScreen(
             text = {
                 Column {
                     Text(
-                        "Last.fm only allows scrobbling through a signed session, and the only way to get one without a browser is with your password. It's sent once, directly to Last.fm over HTTPS, and never stored.",
+                        localizationContext.getString(com.lastwave.app.R.string.ui_last_fm_only_allows_scrobbling_through_a_signed__577625),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(16.dp))
@@ -3232,15 +3234,15 @@ fun SettingsScreen(
         val tiers = listOfNotNull(
             Triple(
                 CELLULAR_QUALITY_AUTO,
-                "Auto",
-                "Adapts to your connection • Up to your Wi-Fi quality" to "AUTO",
+                com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.video_quality_auto),
+                com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_adapts_to_your_connection_up_to_your_wi_fi_quali_357711) to "AUTO",
             ).takeIf { editingCellularQuality },
-            Triple(28, "Dolby Atmos", "Spatial Immersive Audio • Master Audio" to "ATMOS"),
-            Triple(27, "Hi-Res Lossless", "Up to 24-bit / 192 kHz • Lossless FLAC" to "HI-RES"),
-            Triple(6, "CD Lossless", "16-bit / 44.1 kHz • Lossless FLAC" to "CD"),
-            Triple(5, "Standard Quality", "Up to 320 kbps • MP3 / AAC" to "320 kbps"),
-            Triple(-1, "YouTube Music", "128-256 kbps • YouTube Music AAC / Opus stream" to "YOUTUBE"),
-            Triple(4, "Data Saver", "Low-bitrate audio to reduce mobile data use" to "DATA SAVER"),
+            Triple(28, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_atmos), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_spatial_immersive_audio_master_audio_9fcbc0) to "ATMOS"),
+            Triple(27, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_lossless_13a296), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_up_to_24_bit_192_khz_lossless_flac_13f26d) to "HI-RES"),
+            Triple(6, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_cd), "16-bit / 44.1 kHz • Lossless FLAC" to "CD"),
+            Triple(5, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_quality_c8e06b), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_up_to_320_kbps_mp3_aac_78ebf5) to "320 kbps"),
+            Triple(-1, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_section_youtube), "128-256 kbps • YouTube Music AAC / Opus stream" to "YOUTUBE"),
+            Triple(4, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_saver), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_low_bitrate_audio_to_reduce_mobile_data_use_aa2d0b) to "DATA SAVER"),
         )
         val selectedQuality = if (editingCellularQuality) misc.cellularStreamingQuality else misc.wifiStreamingQuality
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -3292,12 +3294,12 @@ fun SettingsScreen(
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text(
-                            if (editingCellularQuality) "Cellular streaming quality" else "Wi-Fi streaming quality",
+                            if (editingCellularQuality) localizationContext.getString(com.lastwave.app.R.string.ui_cellular_streaming_quality_5d5aaa) else localizationContext.getString(com.lastwave.app.R.string.ui_wi_fi_streaming_quality_a32d59),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            "Choose the preferred quality for this connection",
+                            localizationContext.getString(com.lastwave.app.R.string.ui_choose_the_preferred_quality_for_this_connection_1dca05),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3305,7 +3307,7 @@ fun SettingsScreen(
                 }
 
                 Text(
-                    "YouTube Music plays strictly as-is (never upgrades). Dolby Atmos plays only when selected — otherwise it never plays. Atmos falls back to Hi-Res → CD → 320 kbps → YouTube. Hi-Res steps down to lower lossless tiers, then YouTube last.",
+                    localizationContext.getString(com.lastwave.app.R.string.ui_youtube_music_plays_strictly_as_is_never_upgrade_4295f2),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -3391,13 +3393,13 @@ fun SettingsScreen(
     if (showHiResStartDialog) {
         AlertDialog(
             onDismissRequest = { showHiResStartDialog = false },
-            title = { Text("Playback start") },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_playback_start_c39d34)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     com.lastwave.app.data.local.HiResStart.entries.forEach { mode ->
                         SettingsRadioOption(
-                            label = mode.title,
-                            subtitle = mode.subtitle,
+                            label = androidx.compose.ui.res.stringResource(mode.titleRes),
+                            subtitle = androidx.compose.ui.res.stringResource(mode.subtitleRes),
                             selected = misc.hiResStart == mode,
                             onClick = {
                                 viewModel.setHiResStart(mode)
@@ -3415,14 +3417,14 @@ fun SettingsScreen(
 
     if (showDownloadQualityDialog) {
         val downloadTiers = listOf(
-            Triple(DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME, stringResource(R.string.settings_download_quality_select), "Choose a quality before each download" to "SELECT"),
-            Triple(28, "Dolby Atmos", "Spatial Immersive Audio • Master Audio" to "ATMOS"),
-            Triple(27, "Hi-Res Audio (Max)", "Up to 24-bit / 192 kHz • Studio Master FLAC" to "24-BIT / 192k"),
-            Triple(7, "Hi-Res Audio", "24-bit / 96 kHz • Studio FLAC" to "24-BIT / 96k"),
-            Triple(6, "CD Lossless", "16-bit / 44.1 kHz • Bit-Exact CD FLAC" to "16-BIT / 44.1k"),
-            Triple(5, "Standard Quality", "320 kbps • High-Bitrate MP3 / AAC" to "320 kbps"),
-            Triple(4, "Data Saver", "96 kbps • High Efficiency AAC" to "96 kbps"),
-            Triple(-1, "YouTube Music", "128-256 kbps • YouTube Music AAC / Opus stream" to "YOUTUBE"),
+            Triple(DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME, stringResource(R.string.settings_download_quality_select), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_8fd06bd973a3) to "SELECT"),
+            Triple(28, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_atmos), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_spatial_immersive_audio_master_audio_9fcbc0) to "ATMOS"),
+            Triple(27, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_audio_max_800e03), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_up_to_24_bit_192_khz_studio_master_flac_eb7ef4) to "24-BIT / 192k"),
+            Triple(7, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_audio_038fb9), "24-bit / 96 kHz • Studio FLAC" to "24-BIT / 96k"),
+            Triple(6, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_cd), "16-bit / 44.1 kHz • Bit-Exact CD FLAC" to "16-BIT / 44.1k"),
+            Triple(5, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_quality_c8e06b), "320 kbps • High-Bitrate MP3 / AAC" to "320 kbps"),
+            Triple(4, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_saver), "96 kbps • High Efficiency AAC" to "96 kbps"),
+            Triple(-1, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_section_youtube), "128-256 kbps • YouTube Music AAC / Opus stream" to "YOUTUBE"),
         )
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -3473,12 +3475,12 @@ fun SettingsScreen(
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text(
-                            "Download Quality",
+                            localizationContext.getString(com.lastwave.app.R.string.settings_download_quality),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            "Select offline audio resolution & bit depth",
+                            localizationContext.getString(com.lastwave.app.R.string.ui_select_offline_audio_resolution_bit_depth_175a33),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3486,7 +3488,7 @@ fun SettingsScreen(
                 }
 
                 Text(
-                    "YouTube Music downloads strictly as-is (never upgrades). Dolby Atmos downloads only when selected — otherwise it never downloads. Atmos falls back to Hi-Res → CD → 320 kbps → YouTube. Hi-Res steps down to lower tiers, then YouTube last.",
+                    localizationContext.getString(com.lastwave.app.R.string.ui_youtube_music_downloads_strictly_as_is_never_upg_53f2ab),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -3663,7 +3665,7 @@ fun SettingsScreen(
                                 color = if (emphasized) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
                             ) {
                                 Text(
-                                    text = detail.value ?: if (detail.checked == true) "Enabled" else "Disabled",
+                                    text = detail.value ?: if (detail.checked == true) localizationContext.getString(com.lastwave.app.R.string.ui_enabled_df174a) else localizationContext.getString(com.lastwave.app.R.string.ui_disabled_f4f447),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = if (emphasized) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -3691,7 +3693,7 @@ fun SettingsScreen(
                             modifier = Modifier.align(Alignment.End),
                             shape = CircleShape,
                         ) {
-                            Text("Close", fontWeight = FontWeight.SemiBold)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.common_close), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
