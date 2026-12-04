@@ -15,7 +15,6 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - uses: android-actions/setup-android@v3
       - name: Install Android build tools
         run: sdkmanager 'platforms;android-37' 'cmake;3.22.1'
       - name: Compile and verify localized UI
@@ -33,3 +32,4 @@ jobs:
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
             app/build/outputs/apk/debug/*.apk
+
