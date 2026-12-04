@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.home
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
@@ -189,9 +191,9 @@ fun HomeScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             ExpressiveHeader(
-                title = "Statistics",
+                title = appText(com.lastwave.app.R.string.ui_statistics_2086b2),
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
+                    HeaderActionIcon(Icons.Rounded.Search, appText(com.lastwave.app.R.string.wave_widget_search), onOpenSearch)
                     IconButton(onClick = onOpenSettings) {
                         val displayAvatar = uiState.stats?.avatarUrl ?: avatarUrl
                         ProfileAvatar(avatarUrl = displayAvatar, modifier = Modifier.size(38.dp))
@@ -205,7 +207,7 @@ fun HomeScreen(
                 Modifier.fillMaxSize().padding(scaffoldPadding).safeHorizontalContentPadding(),
                 contentAlignment = Alignment.Center,
             ) {
-                com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = "Loading your listening history")
+                com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = appText(com.lastwave.app.R.string.ui_loading_your_listening_history_1518ad))
             }
             return@Scaffold
         }

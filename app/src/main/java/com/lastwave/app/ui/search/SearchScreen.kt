@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.search
 
+import com.lastwave.app.util.appText
+
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -210,7 +212,7 @@ fun SearchScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    HeaderActionIcon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack)
+                    HeaderActionIcon(Icons.AutoMirrored.Rounded.ArrowBack, appText(com.lastwave.app.R.string.storage_back), onBack)
                     Spacer(Modifier.width(10.dp))
 
                     val pillBg = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -406,7 +408,7 @@ fun SearchScreen(
                                 )
                                 Spacer(Modifier.width(16.dp))
                                 Text(
-                                    text = "Search for \"${state.query.trim()}\"",
+                                    text = appText(com.lastwave.app.R.string.ui_search_for_1_s_3852f8, (state.query.trim()).toString()),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.SemiBold,
@@ -770,13 +772,13 @@ private fun TopResultCard(
                 ) {
                     Text(
                         when (tab) {
-                            SearchTab.TRACKS -> "TOP SONG"
-                            SearchTab.LOCAL -> "LOCAL MATCH"
-                            SearchTab.PODCASTS -> "TOP PODCAST"
-                            SearchTab.ARTISTS -> "TOP ARTIST"
-                            SearchTab.ALBUMS -> "TOP ALBUM"
-                            SearchTab.PLAYLISTS -> "TOP PLAYLIST"
-                            SearchTab.USERS -> "USER"
+                            SearchTab.TRACKS -> appText(com.lastwave.app.R.string.ui_latest_707898b97d3b)
+                            SearchTab.LOCAL -> appText(com.lastwave.app.R.string.ui_latest_ed8822bae3b0)
+                            SearchTab.PODCASTS -> appText(com.lastwave.app.R.string.ui_latest_ba8ab322b1ae)
+                            SearchTab.ARTISTS -> appText(com.lastwave.app.R.string.ui_latest_be0d5a034206)
+                            SearchTab.ALBUMS -> appText(com.lastwave.app.R.string.ui_latest_0d328d9f32fc)
+                            SearchTab.PLAYLISTS -> appText(com.lastwave.app.R.string.ui_latest_6d6a5dd06f6b)
+                            SearchTab.USERS -> appText(com.lastwave.app.R.string.ui_latest_6eb0c61201a9)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.ExtraBold,

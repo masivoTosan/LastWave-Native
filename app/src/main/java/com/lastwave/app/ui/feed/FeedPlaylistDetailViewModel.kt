@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.feed
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -77,7 +79,7 @@ class FeedPlaylistDetailViewModel @Inject constructor(
 
     fun load(playlistId: String, force: Boolean = false) {
         if (playlistId.isBlank()) {
-            _uiState.value = FeedPlaylistDetailUiState.Error("This playlist is unavailable.")
+            _uiState.value = FeedPlaylistDetailUiState.Error(appText(com.lastwave.app.R.string.ui_this_playlist_is_unavailable_86533b))
             return
         }
         if (!force && playlistId == currentPlaylistId && _uiState.value !is FeedPlaylistDetailUiState.Error) return
@@ -206,13 +208,13 @@ class FeedPlaylistDetailViewModel @Inject constructor(
                         // an inline retry for the remainder (fixes logged-out
                         // playlists that previously collapsed to a dead Error).
                         isLoadingMore = false,
-                        loadError = if (result.isComplete) null else "Some tracks couldn't load. Retry.",
+                        loadError = if (result.isComplete) null else appText(com.lastwave.app.R.string.ui_some_tracks_couldn_t_load_retry_9d75b5),
                     )
                 } else {
                     _uiState.value = current?.copy(
                         isLoadingMore = false,
-                        loadError = "Couldn't refresh playlist. Tap Retry.",
-                    ) ?: FeedPlaylistDetailUiState.Error("Couldn't finish loading this playlist. Tap Retry.")
+                        loadError = appText(com.lastwave.app.R.string.ui_couldn_t_refresh_playlist_tap_retry_1353f1),
+                    ) ?: FeedPlaylistDetailUiState.Error(appText(com.lastwave.app.R.string.ui_couldn_t_finish_loading_this_playlist_tap_retry_b87805))
                 }
             } catch (error: CancellationException) {
                 throw error
@@ -229,7 +231,7 @@ class FeedPlaylistDetailViewModel @Inject constructor(
         val current = _uiState.value as? FeedPlaylistDetailUiState.Success ?: return
         if (current.isSaving || current.savedToLibrary) return
         if (current.isLoadingMore || current.loadError != null) {
-            _uiState.value = current.copy(saveError = "Finish loading the playlist before saving it.")
+            _uiState.value = current.copy(saveError = appText(com.lastwave.app.R.string.ui_finish_loading_the_playlist_before_saving_it_c38b7f))
             return
         }
         val playlistId = currentPlaylistId
@@ -242,13 +244,13 @@ class FeedPlaylistDetailViewModel @Inject constructor(
                 val persisted = runCatching { playlistRepository.getById(saved.id) }.getOrNull()
                 if (currentPlaylistId == playlistId) {
                     _uiState.value = if (persisted != null) current.copy(savedToLibrary = true)
-                    else current.copy(saveError = "Couldn't save playlist. Try again.")
+                    else current.copy(saveError = appText(com.lastwave.app.R.string.ui_couldn_t_save_playlist_try_again_e5b7d9))
                 }
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
                 if (currentPlaylistId == playlistId) {
-                    _uiState.value = current.copy(saveError = "Couldn't save playlist. Try again.")
+                    _uiState.value = current.copy(saveError = appText(com.lastwave.app.R.string.ui_couldn_t_save_playlist_try_again_e5b7d9))
                 }
             }
         }

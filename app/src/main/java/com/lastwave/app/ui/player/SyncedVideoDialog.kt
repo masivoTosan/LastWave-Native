@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.os.SystemClock
@@ -483,7 +485,7 @@ fun SyncedVideoPlayerDialog(
                                             text = if (uiState is SyncedVideoUiState.Ready) {
                                                 (uiState as SyncedVideoUiState.Ready).currentQualityLabel
                                             } else {
-                                                "Auto"
+                                                appText(com.lastwave.app.R.string.video_quality_auto)
                                             },
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
@@ -498,7 +500,7 @@ fun SyncedVideoPlayerDialog(
                             ) {
                                 Icon(
                                     Icons.Rounded.Search,
-                                    contentDescription = "Choose a different video",
+                                    contentDescription = appText(com.lastwave.app.R.string.ui_choose_a_different_video_6f0c50),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -718,7 +720,7 @@ fun SyncedVideoPlayerDialog(
                                     IconButton(
                                         onClick = { viewModel.openVideoPicker(track.title, track.artist, track.videoId, track.durationMs) },
                                     ) {
-                                        Icon(Icons.Rounded.Search, contentDescription = "Choose a different video", tint = Color.White)
+                                        Icon(Icons.Rounded.Search, contentDescription = appText(com.lastwave.app.R.string.ui_choose_a_different_video_6f0c50), tint = Color.White)
                                     }
                                     Spacer(Modifier.width(4.dp))
                                     // Fullscreen Quality Pill
@@ -741,7 +743,7 @@ fun SyncedVideoPlayerDialog(
                                             text = if (uiState is SyncedVideoUiState.Ready) {
                                                 (uiState as SyncedVideoUiState.Ready).currentQualityLabel
                                             } else {
-                                                "Auto"
+                                                appText(com.lastwave.app.R.string.video_quality_auto)
                                             },
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
@@ -785,7 +787,7 @@ fun SyncedVideoPlayerDialog(
                                 ) {
                                     Icon(
                                         Icons.Rounded.Replay10,
-                                        contentDescription = "-10s",
+                                        contentDescription = appText(com.lastwave.app.R.string.ui_extra_ca89903230),
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp),
                                     )
@@ -822,7 +824,7 @@ fun SyncedVideoPlayerDialog(
                                 ) {
                                     Icon(
                                         Icons.Rounded.Forward10,
-                                        contentDescription = "+10s",
+                                        contentDescription = appText(com.lastwave.app.R.string.ui_extra_5497f42be1),
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp),
                                     )

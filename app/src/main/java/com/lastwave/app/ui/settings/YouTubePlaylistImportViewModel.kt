@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lastwave.app.data.music.InnerTubeMusicApi
@@ -189,7 +191,7 @@ class YouTubePlaylistImportViewModel @Inject constructor(
                     it.copy(
                         searchResults = results,
                         isSearching = false,
-                        errorMessage = if (results.isEmpty()) "No playlists found for \"$clean\"" else null,
+                        errorMessage = if (results.isEmpty()) appText(com.lastwave.app.R.string.ui_no_playlists_found_for_1_s_a5a39c, (clean).toString()) else null,
                     )
                 }
             } catch (e: Exception) {

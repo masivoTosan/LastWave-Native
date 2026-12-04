@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.feed
 
+import com.lastwave.app.util.appText
+
 import androidx.activity.compose.BackHandler
 import com.lastwave.app.playback.toPlayableTrack
 import androidx.compose.material.icons.rounded.Download
@@ -355,7 +357,7 @@ internal fun InfiniteRadioHero(
                                 modifier = Modifier.size(12.dp),
                             )
                             Text(
-                                "MADE FOR YOU",
+                                appText(com.lastwave.app.R.string.ui_made_for_you),
                                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp),
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -364,7 +366,7 @@ internal fun InfiniteRadioHero(
                     }
                 }
                 Text(
-                    text = "Infinite Radio",
+                    text = appText(com.lastwave.app.R.string.ui_infinite_radio_839559),
                     style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, letterSpacing = (-0.4).sp),
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -373,7 +375,7 @@ internal fun InfiniteRadioHero(
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
-                    text = "An endless station shaped by your listening",
+                    text = appText(com.lastwave.app.R.string.ui_an_endless_station_shaped_by_your_listening_6f37ca),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -520,7 +522,7 @@ internal fun PinnedChipsBar(
                             .padding(horizontal = 16.dp),
                     ) {
                         Text(
-                            text = "All",
+                            text = appText(com.lastwave.app.R.string.pl_filter_all),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = if (isAllSelected) FontWeight.Bold else FontWeight.Medium,
                             color = textColor,

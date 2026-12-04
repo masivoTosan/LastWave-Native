@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.material3.HorizontalDivider
 
 import androidx.activity.compose.BackHandler
@@ -475,7 +477,7 @@ internal fun SettingsSearchResultsList(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "${results.size} setting${if (results.size == 1) "" else "s"} found",
+                        text = appText(com.lastwave.app.R.string.ui_1_s_setting_2_s_found_1e2fcd, (results.size).toString(), (if (results.size == 1) "" else "s").toString()),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,

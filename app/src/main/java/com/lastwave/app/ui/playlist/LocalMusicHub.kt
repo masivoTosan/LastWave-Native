@@ -5,6 +5,8 @@
 
 package com.lastwave.app.ui.playlist
 
+import com.lastwave.app.util.appText
+
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -1055,7 +1057,7 @@ fun LocalMusicHub(
                                 pair.forEach { album ->
                                     LocalSquareGridCard(
                                         title = album.title,
-                                        subtitle = "${album.artist} • ${pluralStringCountSongs(album.tracks.size)}",
+                                        subtitle = appText(com.lastwave.app.R.string.set_clarity_row, (album.artist).toString(), (pluralStringCountSongs(album.tracks.size)).toString()),
                                         trackName = album.tracks.firstOrNull()?.name ?: album.title,
                                         trackArtist = album.artist,
                                         artworkUrl = album.artworkUrl,
@@ -1079,7 +1081,7 @@ fun LocalMusicHub(
                             val firstTrack = album.tracks.firstOrNull()
                             ExpressiveGroupTrackRow(
                                 title = album.title,
-                                subtitle = "${album.artist} • ${pluralStringCountSongs(album.tracks.size)}",
+                                subtitle = appText(com.lastwave.app.R.string.set_clarity_row, (album.artist).toString(), (pluralStringCountSongs(album.tracks.size)).toString()),
                                 position = groupPositionFor(index, filteredAlbums.size),
                                 onClick = {
                                     detailRoute = LocalDetailRoute.Album(album.key, album.title, album.artist)
@@ -1124,7 +1126,7 @@ fun LocalMusicHub(
                                 pair.forEach { artist ->
                                     LocalSquareGridCard(
                                         title = artist.name,
-                                        subtitle = "${artist.albumCount} albums • ${pluralStringCountSongs(artist.tracks.size)}",
+                                        subtitle = appText(com.lastwave.app.R.string.ui_1_s_albums_2_s_07f02d, (artist.albumCount).toString(), (pluralStringCountSongs(artist.tracks.size)).toString()),
                                         trackName = artist.tracks.firstOrNull()?.name ?: artist.name,
                                         trackArtist = artist.name,
                                         artworkUrl = artist.artworkUrl,
@@ -1149,7 +1151,7 @@ fun LocalMusicHub(
                             val firstTrack = artist.tracks.firstOrNull()
                             ExpressiveGroupTrackRow(
                                 title = artist.name,
-                                subtitle = "${artist.albumCount} albums • ${pluralStringCountSongs(artist.tracks.size)}",
+                                subtitle = appText(com.lastwave.app.R.string.ui_1_s_albums_2_s_07f02d, (artist.albumCount).toString(), (pluralStringCountSongs(artist.tracks.size)).toString()),
                                 position = groupPositionFor(index, filteredArtists.size),
                                 onClick = {
                                     detailRoute = LocalDetailRoute.Artist(artist.key, artist.name)
@@ -1226,7 +1228,7 @@ fun LocalMusicHub(
                         ) { index, folder ->
                             ExpressiveGroupTrackRow(
                                 title = folder.title,
-                                subtitle = "${folder.subtitle} • ${pluralStringCountSongs(folder.tracks.size)}",
+                                subtitle = appText(com.lastwave.app.R.string.set_clarity_row, (folder.subtitle).toString(), (pluralStringCountSongs(folder.tracks.size)).toString()),
                                 position = groupPositionFor(index, filteredFolders.size),
                                 onClick = {
                                     detailRoute = LocalDetailRoute.Folder(folder.key, folder.title)
@@ -1297,7 +1299,7 @@ fun LocalMusicHub(
                                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     )
                                     Text(
-                                        "${pluralStringCountSongs(offlineLikedTracks.size)} • ${stringResource(R.string.local_offline_likes_sub)}",
+                                        appText(com.lastwave.app.R.string.set_clarity_row, (pluralStringCountSongs(offlineLikedTracks.size)).toString(), (stringResource(R.string.local_offline_likes_sub)).toString()),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                                         maxLines = 1,
@@ -1536,7 +1538,7 @@ fun LocalMusicHub(
                         label = stringResource(R.string.local_play_next),
                         onClick = {
                             viewModel.playNext(selectedTracks)
-                            Toast.makeText(context, "${selectedTracks.size} queued next", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, appText(com.lastwave.app.R.string.ui_1_s_queued_next_bd1e22, (selectedTracks.size).toString()), Toast.LENGTH_SHORT).show()
                             selectedUrls = emptySet()
                         },
                     )
@@ -1633,7 +1635,7 @@ fun LocalMusicHub(
             onDismiss = { batchOfflinePlaylistTargetTracks = null },
             onPickPlaylist = { playlistId ->
                 viewModel.addTracksToOfflinePlaylist(playlistId, tracksToAdd)
-                Toast.makeText(context, "Added ${tracksToAdd.size} tracks", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, appText(com.lastwave.app.R.string.ui_added_1_s_tracks_79e02c, (tracksToAdd.size).toString()), Toast.LENGTH_SHORT).show()
                 batchOfflinePlaylistTargetTracks = null
                 selectedUrls = emptySet()
             },
@@ -1880,7 +1882,7 @@ private fun LocalHeroHeader(
                 Icon(Icons.Rounded.Shuffle, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    "Shuffle",
+                    appText(com.lastwave.app.R.string.wave_widget_shuffle),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -2799,7 +2801,7 @@ private fun buildFolderGroups(
             }
             else -> LocalFolderGroup(
                 key = key,
-                title = "Device Audio",
+                title = appText(com.lastwave.app.R.string.ui_device_audio_3458df),
                 subtitle = "MediaStore",
                 safUri = null,
                 tracks = list,

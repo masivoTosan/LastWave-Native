@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings.autoeq
 
+import com.lastwave.app.util.appText
+
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -250,7 +252,7 @@ fun AutoEqScreen(
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    "15-Band Graphic",
+                                    appText(com.lastwave.app.R.string.ui_latest_81e09d0e4953),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -606,7 +608,7 @@ private fun FilterRow(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().clickable(onClick = onToggleExpanded),
             ) {
-                Text("${index + 1}", style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(24.dp))
+                Text(appText(com.lastwave.app.R.string.settings_language_subtitle, (index + 1).toString()), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(24.dp))
                 Text(
                     summary(filter),
                     style = MaterialTheme.typography.bodyMedium,

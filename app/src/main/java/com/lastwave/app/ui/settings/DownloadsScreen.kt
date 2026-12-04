@@ -2,6 +2,8 @@
 
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import com.lastwave.app.ui.common.PredictiveBackScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -121,10 +123,11 @@ import java.util.Date
 import java.util.Locale
 
 
-enum class DownloadTab(val label: String) {
-    SONGS("Songs"),
-    ARTISTS("Artists"),
-    ALBUMS("Albums"),
+enum class DownloadTab(private val labelRes: Int) {
+    SONGS(com.lastwave.app.R.string.local_tab_songs),
+    ARTISTS(com.lastwave.app.R.string.search_tab_artists),
+    ALBUMS(com.lastwave.app.R.string.art_albums);
+    val label: String get() = appText(labelRes)
 }
 
 sealed interface DownloadSubView {

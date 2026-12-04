@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,12 +46,12 @@ fun LyricsOffsetDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "Nudges the highlight when a provider's timestamps run early or late. + shows lyrics early (fixes late lyrics), \u2212 delays them. Seekbar is unaffected.",
+                    appText(com.lastwave.app.R.string.ui_nudges_the_highlight_when_a_provider_s_timestamp_e220e6),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    if (draftMs == 0L) "0 ms (off)" else "${if (draftMs > 0) "+" else ""}$draftMs ms",
+                    if (draftMs == 0L) appText(com.lastwave.app.R.string.ui_latest_256c50b22bf6) else "${if (draftMs > 0) "+" else ""}$draftMs ms",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
@@ -137,12 +139,12 @@ fun LyricsOffsetDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.RestartAlt,
-                            contentDescription = "Reset",
+                            contentDescription = appText(com.lastwave.app.R.string.common_reset),
                             modifier = Modifier.size(15.dp),
                         )
                         Spacer(Modifier.width(2.dp))
                         Text(
-                            "Reset",
+                            appText(com.lastwave.app.R.string.common_reset),
                             maxLines = 1,
                             softWrap = false,
                             style = MaterialTheme.typography.labelSmall,

@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.album
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -158,7 +160,7 @@ class AlbumViewModel @Inject constructor(
                 if (existing == null || !isAlbumCopy(existing, tracks)) {
                     playlistRepository.save(
                         title = data.title.ifBlank { "Album" },
-                        subtitle = "${data.artist.ifBlank { "YouTube Music" }} • ${tracks.size} tracks",
+                        subtitle = appText(com.lastwave.app.R.string.ui_1_s_2_s_tracks_1525d0, (data.artist.ifBlank { "YouTube Music" }).toString(), (tracks.size).toString()),
                         mode = "custom",
                         tracks = tracks,
                     )

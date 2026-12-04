@@ -2,6 +2,8 @@
 
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import com.lastwave.app.data.local.SeekbarStyle
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -500,7 +502,7 @@ internal fun FullPlayerLandscape(
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Rounded.FormatQuote,
-                                contentDescription = "Show lyrics",
+                                contentDescription = appText(com.lastwave.app.R.string.player_show_lyrics_cd),
                                 modifier = Modifier.size(26.dp),
                             )
                         }
@@ -796,7 +798,7 @@ internal fun LandscapeArtworkPane(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Rounded.FastRewind,
-                                    contentDescription = "Seek rewind",
+                                    contentDescription = appText(com.lastwave.app.R.string.player_seek_back_cd),
                                     tint = Color.White,
                                     modifier = Modifier.size(28.dp),
                                 )
@@ -841,7 +843,7 @@ internal fun LandscapeArtworkPane(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Rounded.FastForward,
-                                    contentDescription = "Seek forward",
+                                    contentDescription = appText(com.lastwave.app.R.string.player_seek_fwd_cd),
                                     tint = Color.White,
                                     modifier = Modifier.size(28.dp),
                                 )

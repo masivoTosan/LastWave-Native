@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.playlist
 
+import com.lastwave.app.util.appText
+
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -245,7 +247,7 @@ internal fun PlaylistCard(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        playlist.title,
+                        if (playlist.mode == LIKED_SONGS_MODE) stringResource(R.string.spotify_liked_songs_title) else playlist.title,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -470,8 +472,8 @@ internal fun DownloadsHeroCard(
     modifier: Modifier = Modifier,
 ) {
     LibraryHeroCard(
-        title = "Downloads",
-        subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else "0 tracks",
+        title = appText(com.lastwave.app.R.string.ui_downloads_a862c2),
+        subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else appText(com.lastwave.app.R.string.ui_0_tracks_5ab8a8),
         icon = Icons.Rounded.Download,
         shape = shape,
         onClick = onClick,
@@ -491,7 +493,7 @@ internal fun LocalSongsHeroCard(
 ) {
     val isThisPlaylistPlaying = isPlaying && playbackSource == playlist.title
     LibraryHeroCard(
-        title = "Local songs",
+        title = appText(com.lastwave.app.R.string.ui_local_songs_350153),
         subtitle = if (playlist.tracks.isNotEmpty()) {
             stringResource(R.string.pd_track_count, playlist.tracks.size)
         } else {

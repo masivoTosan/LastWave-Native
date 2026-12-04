@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.feed
 
+import com.lastwave.app.util.appText
+
 import androidx.activity.compose.BackHandler
 import com.lastwave.app.playback.toPlayableTrack
 import androidx.compose.foundation.BorderStroke
@@ -403,9 +405,9 @@ fun FeedScreen(
                 Box(Modifier.padding(top = listTopInset)) {
                 FeedEmptyState(
                     message = if (state.error != null) {
-                        "We couldn't load your recommendations. Try again, or find something in search."
+                        appText(com.lastwave.app.R.string.ui_we_couldn_t_load_your_recommendations_try_again__8e72b7)
                     } else {
-                        "Search for a favorite or explore something new. Your music starts here."
+                        appText(com.lastwave.app.R.string.ui_search_for_a_favorite_or_explore_something_new_y_7b9f8e)
                     },
                     onRetry = viewModel::loadFeed,
                     onOpenSearch = onOpenSearch,
@@ -1027,8 +1029,8 @@ fun FeedScreen(
                                             shape = getContainerShape("preview_queues"),
                                         ) {
                                             FeedSectionHeader(
-                                                title = "Preview Queues",
-                                                subtitle = "Your recent listening sessions",
+                                                title = appText(com.lastwave.app.R.string.ui_preview_queues_cffa81),
+                                                subtitle = appText(com.lastwave.app.R.string.ui_your_recent_listening_sessions_99d303),
                                                 onLongClick = { sectionMenuTarget = "preview_queues" to "Preview Queues" },
                                             )
                                             FeedMediaRow(
@@ -1040,7 +1042,7 @@ fun FeedScreen(
                                                     ) { pq ->
                                                         FeedMediaCard(
                                                             title = pq.title,
-                                                            subtitle = "${pq.tracks.size} songs",
+                                                            subtitle = appText(com.lastwave.app.R.string.ui_1_s_songs_9b614d, (pq.tracks.size).toString()),
                                                             artworkUrl = pq.artworkUrl,
                                                             fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
                                                             badgeText = "QUEUE",
@@ -1431,7 +1433,7 @@ fun FeedScreen(
                                                     ) { summary ->
                                                         FeedMediaCard(
                                                             title = summary.title,
-                                                            subtitle = summary.author?.let(ArtistHelper::primaryArtist) ?: "Album",
+                                                            subtitle = summary.author?.let(ArtistHelper::primaryArtist) ?: appText(com.lastwave.app.R.string.dl_struct_album_only_short),
                                                             artworkUrl = summary.artworkUrl,
                                                             fallbackIcon = Icons.Rounded.NewReleases,
                                                             badgeText = "NEW",
@@ -1492,7 +1494,7 @@ fun FeedScreen(
                                                     ?: stringResource(R.string.podcasts_title),
                                                 onActionClick = {
                                                     val chip = state.homeChips.firstOrNull { it.title.equals("Podcasts", ignoreCase = true) }
-                                                        ?: HomeChip(title = "Podcasts", params = "ggMPOg1mZWVkX3BvZGNhc3Rz")
+                                                        ?: HomeChip(title = appText(com.lastwave.app.R.string.home_section_podcasts_title), params = "ggMPOg1mZWVkX3BvZGNhc3Rz")
                                                     viewModel.onHomeChipSelected(chip)
                                                 },
                                                 onLongClick = { sectionMenuTarget = "podcast_shelf" to "Podcasts" },
@@ -1587,13 +1589,13 @@ fun FeedScreen(
                                             }
                                         }
                                         Text(
-                                            text = "All home sections are hidden",
+                                            text = appText(com.lastwave.app.R.string.ui_all_home_sections_are_hidden_6de6e0),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface,
                                         )
                                         Text(
-                                            text = "Customize and re-enable sections in Settings → Library & Content → Home sections.",
+                                            text = appText(com.lastwave.app.R.string.ui_customize_and_re_enable_sections_in_settings_lib_391186),
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1640,7 +1642,7 @@ fun FeedScreen(
                 containerColor = if (isPodcastsActive) Color.Transparent else Color.Unspecified,
                 backdrop = if (useFeedGlass) feedBackdrop else null,
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
+                    HeaderActionIcon(Icons.Rounded.Search, appText(com.lastwave.app.R.string.wave_widget_search), onOpenSearch)
                     IconButton(onClick = onOpenSettings) {
                         com.lastwave.app.ui.home.ProfileAvatar(avatarUrl = state.avatarUrl, modifier = Modifier.size(38.dp))
                     }
@@ -1731,7 +1733,7 @@ fun FeedScreen(
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                if (isPinned) "Unpin from top" else "Pin at the top",
+                                if (isPinned) appText(com.lastwave.app.R.string.ui_unpin_from_top_9427d8) else appText(com.lastwave.app.R.string.ui_pin_at_the_top_960e57),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                             )
@@ -1757,7 +1759,7 @@ fun FeedScreen(
                                 tint = MaterialTheme.colorScheme.error,
                             )
                             Text(
-                                "Hide section",
+                                appText(com.lastwave.app.R.string.ui_hide_section_642f79),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.error,
@@ -1768,7 +1770,7 @@ fun FeedScreen(
             },
             confirmButton = {
                 TextButton(onClick = { sectionMenuTarget = null }) {
-                    Text("Cancel")
+                    Text(appText(com.lastwave.app.R.string.common_cancel))
                 }
             },
         )

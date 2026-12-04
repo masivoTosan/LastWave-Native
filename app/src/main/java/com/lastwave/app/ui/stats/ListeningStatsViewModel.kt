@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.stats
 
+import com.lastwave.app.util.appText
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lastwave.app.data.generate.TasteProfileProvider
@@ -217,19 +219,19 @@ class ListeningStatsViewModel @Inject constructor(
                 name = "Deep Focus",
                 percent = deepPercent,
                 durationLabel = formatHoursMins((totalListeningMs * deepPercent) / 100),
-                description = "Extended listening sessions and favorite repeats",
+                description = appText(com.lastwave.app.R.string.ui_extended_listening_sessions_and_favorite_repeats_5669b6),
             ),
             flowState = ListeningStage(
                 name = "Flow State",
                 percent = flowPercent,
                 durationLabel = formatHoursMins((totalListeningMs * flowPercent) / 100),
-                description = "Balanced background listening & daily rotation",
+                description = appText(com.lastwave.app.R.string.ui_balanced_background_listening_daily_rotation_9c6d22),
             ),
             discovery = ListeningStage(
                 name = "Discovery",
                 percent = discoveryPercent,
                 durationLabel = formatHoursMins((totalListeningMs * discoveryPercent) / 100),
-                description = "Exploring new tracks & genre adventures",
+                description = appText(com.lastwave.app.R.string.ui_exploring_new_tracks_genre_adventures_fc17af),
             ),
         )
 
@@ -427,7 +429,7 @@ class ListeningStatsViewModel @Inject constructor(
                     RankedCategoryItem(
                         rank = idx + 1,
                         title = t.title.ifBlank { "Unknown Title" },
-                        subtitle = "${t.playCount.coerceAtLeast(1)} plays \u2022 ${t.artist.ifBlank { "Unknown Artist" }}",
+                        subtitle = appText(com.lastwave.app.R.string.ui_1_s_plays_2_s_e5ff95, (t.playCount.coerceAtLeast(1)).toString(), (t.artist.ifBlank { "Unknown Artist" }).toString()),
                         durationLabel = formatHoursMins(ms),
                         progress = (ms.toFloat() / maxMs).coerceIn(0.05f, 1f),
                         artworkUrl = t.artworkUrl,
@@ -463,7 +465,7 @@ class ListeningStatsViewModel @Inject constructor(
                         RankedCategoryItem(
                             rank = idx + 1,
                             title = alb.name,
-                            subtitle = "${alb.playCount} plays \u2022 ${alb.artist}",
+                            subtitle = appText(com.lastwave.app.R.string.ui_1_s_plays_2_s_e5ff95, (alb.playCount).toString(), (alb.artist).toString()),
                             durationLabel = formatHoursMins(durationMs),
                             progress = (alb.playCount.toFloat() / maxPlays).coerceIn(0.05f, 1f),
                             artworkUrl = alb.artworkUrl,
@@ -499,7 +501,7 @@ class ListeningStatsViewModel @Inject constructor(
                     RankedCategoryItem(
                         rank = idx + 1,
                         title = genre.replaceFirstChar { it.uppercase() },
-                        subtitle = "$plays plays",
+                        subtitle = appText(com.lastwave.app.R.string.details_plays_count, (plays).toString()),
                         durationLabel = formatHoursMins(genreMs),
                         progress = ((genres.size - idx).toFloat() / genres.size).coerceIn(0.15f, 1f),
                     )

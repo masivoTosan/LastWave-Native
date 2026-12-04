@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.feed
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,7 +100,7 @@ fun FeedPlaylistDetailScreen(
         ExpressiveHeader(
             modifier = headerModifier,
             backdrop = headerBackdrop,
-            title = playlist?.title?.takeIf(String::isNotBlank) ?: "Playlist",
+            title = playlist?.title?.takeIf(String::isNotBlank) ?: appText(com.lastwave.app.R.string.ui_playlist_cd95b4),
             subtitle = playlist?.author ?: "YouTube Music",
             onBack = onBack,
         )
@@ -267,7 +269,7 @@ private fun PlaylistContent(
                 )
                 Spacer(Modifier.height(18.dp))
                 Text(
-                    text = playlist.title.ifBlank { "Playlist" },
+                    text = playlist.title.ifBlank { appText(com.lastwave.app.R.string.ui_playlist_cd95b4) },
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -312,9 +314,9 @@ private fun PlaylistContent(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(when {
-                        isSaving -> "Saving…"
-                        savedToLibrary -> "Saved to library"
-                        else -> "Save to library"
+                        isSaving -> appText(com.lastwave.app.R.string.ui_saving_56a228)
+                        savedToLibrary -> appText(com.lastwave.app.R.string.ui_saved_to_library_8a3c7a)
+                        else -> appText(com.lastwave.app.R.string.ui_save_to_library_396649)
                     })
                 }
                 saveError?.let { message ->
@@ -327,7 +329,7 @@ private fun PlaylistContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "TRACKS (${displayedTracks.size})",
+                        text = appText(com.lastwave.app.R.string.ui_tracks_1_s_443edb, (displayedTracks.size).toString()),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,

@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.feed
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -771,7 +773,7 @@ class FeedViewModel @Inject constructor(
                     ?: search.firstOrNull()?.id
             }
             if (!playlistId.isNullOrBlank()) {
-                playPlaylistById(playlistId, "Discover Mix")
+                playPlaylistById(playlistId, appText(com.lastwave.app.R.string.ui_discover_mix_4c87f5))
             } else {
                 playInfiniteRadio()
             }

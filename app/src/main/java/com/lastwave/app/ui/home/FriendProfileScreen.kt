@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.home
 
+import com.lastwave.app.util.appText
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -265,7 +267,7 @@ fun FriendProfileScreen(
                                                 )
                                                 Spacer(Modifier.width(6.dp))
                                                 Text(
-                                                    "Total Listen Duration: ${formatDuration(stats.timerBaseSeconds)}",
+                                                    appText(com.lastwave.app.R.string.ui_total_listen_duration_1_s_ae725d, (formatDuration(stats.timerBaseSeconds)).toString()),
                                                     style = MaterialTheme.typography.labelMedium,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -511,7 +513,7 @@ private fun FriendHeroCard(
                                 )
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    "Pinned",
+                                    appText(com.lastwave.app.R.string.pl_filter_pinned),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
@@ -569,7 +571,7 @@ private fun FriendNowPlayingBanner(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            "NOW LISTENING",
+                            appText(com.lastwave.app.R.string.ui_latest_c1e08fddc37c),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onPrimary,
@@ -692,7 +694,7 @@ private fun FriendStatsCard(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            "Total Scrobbles",
+                            appText(com.lastwave.app.R.string.ui_total_scrobbles_45fd3f),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                         )
@@ -703,9 +705,9 @@ private fun FriendStatsCard(
             Spacer(Modifier.height(10.dp))
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FriendStatPill("Tracks", trackCount, Modifier.weight(1f))
-                FriendStatPill("Artists", artistCount, Modifier.weight(1f))
-                FriendStatPill("Albums", albumCount, Modifier.weight(1f))
+                FriendStatPill(appText(com.lastwave.app.R.string.pd_tracks_label), trackCount, Modifier.weight(1f))
+                FriendStatPill(appText(com.lastwave.app.R.string.local_tab_artists), artistCount, Modifier.weight(1f))
+                FriendStatPill(appText(com.lastwave.app.R.string.local_tab_albums), albumCount, Modifier.weight(1f))
             }
         }
     }
@@ -972,7 +974,7 @@ private fun FriendArtistRow(
                 )
                 if (artist.playCount > 0) {
                     Text(
-                        text = "${formatCount(artist.playCount)} scrobbles",
+                        text = appText(com.lastwave.app.R.string.ui_1_s_scrobbles_12e2b0, (formatCount(artist.playCount)).toString()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

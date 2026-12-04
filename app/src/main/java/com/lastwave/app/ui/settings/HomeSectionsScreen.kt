@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -164,47 +166,47 @@ val ALL_DEFAULT_UNIVERSAL_SECTIONS: List<UniversalSectionItem> = listOf(
     UniversalSectionItem("quick_picks", titleRes = R.string.home_section_quick_picks_title, subtitleRes = R.string.home_section_quick_picks_sub, isYouTube = false, icon = Icons.Rounded.Bolt),
     UniversalSectionItem("because_you_listen_to", titleRes = R.string.home_section_because_title, subtitleRes = R.string.home_section_because_sub, isYouTube = false, icon = Icons.Rounded.History),
     UniversalSectionItem("fresh_finds", titleRes = R.string.home_section_fresh_title, subtitleRes = R.string.home_section_fresh_sub, isYouTube = false, icon = Icons.Rounded.Whatshot),
-    UniversalSectionItem("yt:Fresh finds, old favorites", rawTitle = "Fresh finds, old & favorites", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Whatshot),
-    UniversalSectionItem("yt:Listen again", rawTitle = "Listen again", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Replay),
+    UniversalSectionItem("yt:Fresh finds, old favorites", titleRes = R.string.ui_fresh_finds_old_favorites_f6996c, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Whatshot),
+    UniversalSectionItem("yt:Listen again", titleRes = R.string.ui_listen_again_31d30b, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Replay),
     UniversalSectionItem("jump_back_in", titleRes = R.string.home_section_jump_title, subtitleRes = R.string.home_section_jump_sub, isYouTube = false, icon = Icons.Rounded.Replay),
-    UniversalSectionItem("yt:Forgotten favorites", rawTitle = "Forgotten favorites", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Favorite),
-    UniversalSectionItem("yt:Listen together", rawTitle = "Listen together", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Group),
-    UniversalSectionItem("yt:Mixes to explore", rawTitle = "Mixes to explore", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Shuffle),
+    UniversalSectionItem("yt:Forgotten favorites", titleRes = R.string.ui_forgotten_favorites_02761d, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Favorite),
+    UniversalSectionItem("yt:Listen together", titleRes = R.string.ui_listen_together_7c4268, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Group),
+    UniversalSectionItem("yt:Mixes to explore", titleRes = R.string.home_section_mixes_title, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Shuffle),
     UniversalSectionItem("spotlight_hero", titleRes = R.string.home_section_spotlight_title, subtitleRes = R.string.home_section_spotlight_sub, isYouTube = false, icon = Icons.Rounded.Star),
     UniversalSectionItem("top_artists", titleRes = R.string.home_section_artists_title, subtitleRes = R.string.home_section_artists_sub, isYouTube = false, icon = Icons.Rounded.People),
-    UniversalSectionItem("yt:Favourite to revisit", rawTitle = "Favourite to revisit", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Favorite),
+    UniversalSectionItem("yt:Favourite to revisit", titleRes = R.string.ui_favourite_to_revisit_90100b, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Favorite),
     UniversalSectionItem("heavy_rotation", titleRes = R.string.home_section_heavy_title, subtitleRes = R.string.home_section_heavy_sub, isYouTube = false, icon = Icons.Rounded.Favorite),
     UniversalSectionItem("albums_in_rotation", titleRes = R.string.home_section_albums_title, subtitleRes = R.string.home_section_albums_sub, isYouTube = false, icon = Icons.Rounded.Album),
-    UniversalSectionItem("yt:Album for you", rawTitle = "Album for you", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Album),
+    UniversalSectionItem("yt:Album for you", titleRes = R.string.ui_album_for_you_38dc4c, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Album),
     UniversalSectionItem("new_releases", titleRes = R.string.home_section_releases_title, subtitleRes = R.string.home_section_releases_sub, isYouTube = false, icon = Icons.Rounded.NewReleases),
-    UniversalSectionItem("yt:Cover and remixes", rawTitle = "Cover and remixes", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.GraphicEq),
-    UniversalSectionItem("yt:Recaps", rawTitle = "Recaps", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.BarChart),
-    UniversalSectionItem("yt:Albums for you", rawTitle = "Albums for you", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Album),
+    UniversalSectionItem("yt:Cover and remixes", titleRes = R.string.ui_cover_and_remixes_69c61e, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.GraphicEq),
+    UniversalSectionItem("yt:Recaps", titleRes = R.string.ui_recaps_9b52ab, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.BarChart),
+    UniversalSectionItem("yt:Albums for you", titleRes = R.string.home_section_albums_title, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Album),
     UniversalSectionItem("trending_charts", titleRes = R.string.home_section_charts_title, subtitleRes = R.string.home_section_charts_sub, isYouTube = false, icon = Icons.Rounded.TrendingUp),
-    UniversalSectionItem("yt:From the community", rawTitle = "From the community", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Group),
-    UniversalSectionItem("yt:Heard in shorts", rawTitle = "Heard in shorts", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.SmartDisplay),
-    UniversalSectionItem("yt:From your library", rawTitle = "From your library", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.LibraryMusic),
+    UniversalSectionItem("yt:From the community", titleRes = R.string.ui_from_the_community_168a46, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Group),
+    UniversalSectionItem("yt:Heard in shorts", titleRes = R.string.ui_heard_in_shorts_cf2967, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.SmartDisplay),
+    UniversalSectionItem("yt:From your library", titleRes = R.string.ui_from_your_library_5dd0dc, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.LibraryMusic),
     UniversalSectionItem("mixed_for_you", titleRes = R.string.home_section_mixes_title, subtitleRes = R.string.home_section_mixes_sub, isYouTube = false, icon = Icons.Rounded.Shuffle),
-    UniversalSectionItem("yt:Your daily discover", rawTitle = "Your daily discover", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.AutoAwesome),
-    UniversalSectionItem("yt:Featured playlist for you", rawTitle = "Featured playlist for you", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.QueueMusic),
-    UniversalSectionItem("yt:Live performances", rawTitle = "Live performances", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Headphones),
+    UniversalSectionItem("yt:Your daily discover", titleRes = R.string.ui_your_daily_discover_95e4a0, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.AutoAwesome),
+    UniversalSectionItem("yt:Featured playlist for you", titleRes = R.string.ui_featured_playlist_for_you_04d50b, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.QueueMusic),
+    UniversalSectionItem("yt:Live performances", titleRes = R.string.ui_live_performances_1dccf6, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Headphones),
     UniversalSectionItem("friends_activity", titleRes = R.string.home_section_friends_title, subtitleRes = R.string.home_section_friends_sub, isYouTube = false, icon = Icons.Rounded.Group),
-    UniversalSectionItem("podcast_shelf", rawTitle = "Podcasts", rawSubtitle = "Popular podcast shows", isYouTube = false, icon = Icons.Rounded.Mic),
-    UniversalSectionItem("moods_and_genres", titleRes = R.string.moods_title, rawSubtitle = "Browse by mood and genre", isYouTube = false, icon = Icons.Rounded.Category),
+    UniversalSectionItem("podcast_shelf", titleRes = R.string.home_section_podcasts_title, subtitleRes = R.string.home_section_podcasts_sub, isYouTube = false, icon = Icons.Rounded.Mic),
+    UniversalSectionItem("moods_and_genres", titleRes = R.string.moods_title, subtitleRes = R.string.ui_browse_by_mood_and_genre_a1f5ac, isYouTube = false, icon = Icons.Rounded.Category),
     // Extra default YTM sections
-    UniversalSectionItem("yt:Similar to", rawTitle = "Similar to", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Subscriptions),
-    UniversalSectionItem("yt:Music video for you", rawTitle = "Music video for you", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.SmartDisplay),
-    UniversalSectionItem("yt:Trending songs for you", rawTitle = "Trending songs for you", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.TrendingUp),
-    UniversalSectionItem("yt:Recommended music videos", rawTitle = "Recommended music videos", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.SmartDisplay),
-    UniversalSectionItem("yt:Energy boosters", rawTitle = "Energy boosters", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Bolt),
-    UniversalSectionItem("yt:Feel good", rawTitle = "Feel good", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Favorite),
-    UniversalSectionItem("yt:Workout", rawTitle = "Workout", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Whatshot),
-    UniversalSectionItem("yt:Relax", rawTitle = "Relax", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Headphones),
-    UniversalSectionItem("yt:Focus", rawTitle = "Focus", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.GraphicEq),
-    UniversalSectionItem("yt:Commute", rawTitle = "Commute", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Radio),
-    UniversalSectionItem("yt:Party", rawTitle = "Party", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.AutoAwesome),
-    UniversalSectionItem("yt:Romance", rawTitle = "Romance", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Favorite),
-    UniversalSectionItem("yt:Sleep", rawTitle = "Sleep", rawSubtitle = "YouTube Music Section", isYouTube = true, icon = Icons.Rounded.Headphones),
+    UniversalSectionItem("yt:Similar to", titleRes = R.string.ui_similar_to_0939c3, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Subscriptions),
+    UniversalSectionItem("yt:Music video for you", titleRes = R.string.ui_music_video_for_you_41ef5e, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.SmartDisplay),
+    UniversalSectionItem("yt:Trending songs for you", titleRes = R.string.ui_trending_songs_for_you_2e0b8f, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.TrendingUp),
+    UniversalSectionItem("yt:Recommended music videos", titleRes = R.string.ui_recommended_music_videos_8a4469, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.SmartDisplay),
+    UniversalSectionItem("yt:Energy boosters", titleRes = R.string.ui_energy_boosters_b65d22, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Bolt),
+    UniversalSectionItem("yt:Feel good", titleRes = R.string.ui_feel_good_9c073f, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Favorite),
+    UniversalSectionItem("yt:Workout", titleRes = R.string.ui_workout_39463a, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Whatshot),
+    UniversalSectionItem("yt:Relax", titleRes = R.string.ui_relax_9704b9, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Headphones),
+    UniversalSectionItem("yt:Focus", titleRes = R.string.ui_focus_fe7f55, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.GraphicEq),
+    UniversalSectionItem("yt:Commute", titleRes = R.string.ui_commute_136980, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Radio),
+    UniversalSectionItem("yt:Party", titleRes = R.string.ui_party_60b18f, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.AutoAwesome),
+    UniversalSectionItem("yt:Romance", titleRes = R.string.ui_romance_c6c050, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Favorite),
+    UniversalSectionItem("yt:Sleep", titleRes = R.string.ui_sleep_3cac34, subtitleRes = R.string.ui_youtube_music_section_76acb0, isYouTube = true, icon = Icons.Rounded.Headphones),
 )
 
 @HiltViewModel
@@ -375,14 +377,14 @@ fun HomeSectionsScreen(
                     }, enabled = uiState.isLoaded && uiState.hiddenSections.isNotEmpty()) {
                         Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Show all")
+                        Text(appText(com.lastwave.app.R.string.home_sections_show_all))
                     }
                     TextButton(onClick = {
                         viewModel.resetAll()
                     }, enabled = uiState.isLoaded) {
                         Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Reset")
+                        Text(appText(com.lastwave.app.R.string.common_reset))
                     }
                 },
             )
@@ -448,7 +450,7 @@ fun HomeSectionsScreen(
                             // Drag Handle (Queue Style Reorder Button)
                             Icon(
                                 imageVector = Icons.Rounded.DragHandle,
-                                contentDescription = "Reorder",
+                                contentDescription = appText(com.lastwave.app.R.string.ui_reorder_33d997),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (isDragging) 1f else 0.7f),
                                 modifier = Modifier
                                     .padding(end = 8.dp)

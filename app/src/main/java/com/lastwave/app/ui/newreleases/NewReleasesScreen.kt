@@ -1,5 +1,7 @@
 package com.lastwave.app.ui.newreleases
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -128,8 +130,8 @@ fun NewReleasesScreen(
                 subtitle = stringResource(R.string.nr_sub),
                 onBack = onBack,
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Refresh, "Refresh", viewModel::refresh)
-                    HeaderActionIcon(Icons.Rounded.Shuffle, "Shuffle all", viewModel::shuffle)
+                    HeaderActionIcon(Icons.Rounded.Refresh, appText(com.lastwave.app.R.string.ytimp_refresh), viewModel::refresh)
+                    HeaderActionIcon(Icons.Rounded.Shuffle, appText(com.lastwave.app.R.string.dl_shuffle_all_cd), viewModel::shuffle)
                 },
             )
             },
@@ -355,7 +357,7 @@ fun NewReleasesScreen(
                                             contentAlignment = Alignment.Center,
                                         ) {
                                             Text(
-                                                "You're all caught up",
+                                                appText(com.lastwave.app.R.string.ui_you_re_all_caught_up_65a724),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )

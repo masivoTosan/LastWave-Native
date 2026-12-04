@@ -2,6 +2,8 @@
 
 package com.lastwave.app.ui.settings
 
+import com.lastwave.app.util.appText
+
 import com.lastwave.app.ui.common.PredictiveBackScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -235,7 +237,7 @@ internal fun DownloadedTrackCard(
             // Optional track number
             if (trackNumber != null) {
                 Text(
-                    text = "$trackNumber",
+                    text = appText(com.lastwave.app.R.string.settings_language_subtitle, (trackNumber).toString()),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,

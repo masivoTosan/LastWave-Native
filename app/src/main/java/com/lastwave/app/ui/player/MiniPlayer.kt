@@ -2,6 +2,8 @@
 
 package com.lastwave.app.ui.player
 
+import com.lastwave.app.util.appText
+
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
 import com.lastwave.app.data.playlist.isLikedIn
@@ -561,7 +563,7 @@ internal fun MiniPlayer(
                         ) {
                             Icon(
                                 Icons.Rounded.SkipNext,
-                                contentDescription = "Next",
+                                contentDescription = appText(com.lastwave.app.R.string.desc_next),
                                 modifier = Modifier.size(24.dp),
                             )
                         }
@@ -682,7 +684,7 @@ internal fun MiniPlayer(
                     ) {
                         Icon(
                             Icons.Rounded.SkipNext,
-                            contentDescription = "Next",
+                            contentDescription = appText(com.lastwave.app.R.string.desc_next),
                             modifier = Modifier.size(24.dp),
                         )
                     }
