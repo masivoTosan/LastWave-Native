@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.QueueMusic
+import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.material.icons.rounded.StopCircle
@@ -1432,6 +1433,23 @@ object SettingsSearchIndex {
                     section = "Services & Add-ons",
                     sectionLabel = context.getString(com.lastwave.app.R.string.ui_services_add_ons_efd5ed),
                     type = EntryType.ACTION,
+                )
+            )
+            add(
+                SettingsEntry(
+                    id = "discord.paused",
+                    title = "Show When Paused",
+                    subtitle = "Keep a Paused card on your Discord profile for up to 10 minutes",
+                    keywords = listOf(
+                        "discord paused", "paused status", "pause", "keep discord card",
+                        "discord idle", "rich presence paused"
+                    ),
+                    icon = Icons.Rounded.Pause,
+                    iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
+                    iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
+                    parentTab = SettingsTab.DISCORD,
+                    section = "Services & Add-ons",
+                    type = EntryType.TOGGLE,
                 )
             )
 

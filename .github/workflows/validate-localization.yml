@@ -16,7 +16,7 @@ jobs:
           java-version: '17'
           cache: gradle
       - name: Install Android build tools
-        run: sdkmanager 'platforms;android-37' 'cmake;3.22.1'
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "cmake;3.22.1"'
       - name: Compile and verify localized UI
         run: |
           chmod +x gradlew
