@@ -20,9 +20,10 @@ jobs:
       - name: Compile and verify localized UI
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.ui.settings.FuzzyMatcherTest' --tests 'com.lastwave.app.ui.settings.UiLocalizationTest' --tests 'com.lastwave.app.ui.home.HomeExtraStatsTest' --tests 'com.lastwave.app.ui.genres.*' --tests 'com.lastwave.app.ui.generate.GenerateSeedSearchTest' --tests 'com.lastwave.app.ui.playlist.PlaylistMoveTracksTest' --tests 'com.lastwave.app.ui.playlist.PlaylistReorderRequestsTest' --tests 'com.lastwave.app.ui.settings.ExternalPlaylistPreviewTest' --stacktrace
+          ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.ui.settings.FuzzyMatcherTest' --tests 'com.lastwave.app.ui.settings.UiLocalizationTest' --tests 'com.lastwave.app.ui.home.HomeExtraStatsTest' --tests 'com.lastwave.app.ui.genres.*' --tests 'com.lastwave.app.ui.generate.GenerateSeedSearchTest' --tests 'com.lastwave.app.ui.playlist.PlaylistMoveTracksTest' --tests 'com.lastwave.app.ui.playlist.PlaylistReorderRequestsTest' --tests 'com.lastwave.app.ui.settings.ExternalPlaylistPreviewTest' --stacktrace --max-workers=2 -PtargetAbis=arm64-v8a
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        if: always()
+        run: ./gradlew :app:assembleDebug --stacktrace --max-workers=2 -PtargetAbis=arm64-v8a
       - name: Upload validation reports and APK
         if: always()
         uses: actions/upload-artifact@v4
