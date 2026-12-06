@@ -408,18 +408,24 @@ internal fun AnimatedPlayPauseIcon(isPlaying: Boolean, modifier: Modifier = Modi
     AnimatedContent(
         targetState = isPlaying,
         transitionSpec = {
-            (fadeIn(tween(ExpressiveMotion.Quick)) +
-                scaleIn(ExpressiveMotion.spatialSpring(), initialScale = 0.7f)) togetherWith
-                (fadeOut(tween(ExpressiveMotion.Quick)) +
-                    scaleOut(tween(ExpressiveMotion.Quick), targetScale = 0.7f))
+            (fadeIn(tween(220)) +
+                scaleIn(spring(dampingRatio = 0.55f, stiffness = 420f), initialScale = 0.55f)) togetherWith
+                (fadeOut(tween(150)) +
+                    scaleOut(tween(150), targetScale = 0.55f))
         },
         label = "playPauseIcon",
         modifier = modifier,
     ) { playing ->
+        val spin = remember(playing) { androidx.compose.animation.core.Animatable(if (playing) -22f else 22f) }
+        androidx.compose.runtime.LaunchedEffect(playing) {
+            spin.animateTo(0f, spring(dampingRatio = 0.62f, stiffness = 460f))
+        }
         Icon(
             if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
             contentDescription = stringResource(com.lastwave.app.R.string.player_play_pause_cd),
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { rotationZ = spin.value },
         )
     }
 }
@@ -621,9 +627,7 @@ internal fun MiniPlayer(
                     ) {
                         Box(Modifier.collapseSquare(56.dp, 40.dp, compactProgress)) {
                             Surface(
-                                // Capsule bar: a circle with the same 10dp gap on every side is
-                                // concentric with the bar's end cap.
-                                shape = if (edgeToEdge && !isTablet) RoundedCornerShape(18.dp) else CircleShape,
+                                shape = CircleShape,
                                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
                                 tonalElevation = 2.dp,
                                 modifier = Modifier.fillMaxSize(),

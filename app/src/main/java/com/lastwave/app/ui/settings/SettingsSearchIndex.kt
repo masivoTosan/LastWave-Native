@@ -785,7 +785,7 @@ object SettingsSearchIndex {
             add(
                 SettingsEntry(
                     id = "appearance.now_playing_design",
-                    title = "Now Playing Design",
+                    title = "Playback Button Style",
                     subtitle = "Classic, Orbit, Mosaic, Focus and Gallery experimental players",
                     keywords = listOf("design", "player screen", "layout", "orbit", "mosaic", "focus", "gallery", "material you"),
                     icon = Icons.Rounded.AutoAwesome,
@@ -808,6 +808,23 @@ object SettingsSearchIndex {
                     parentTab = SettingsTab.NOW_PLAYING,
                     section = "Controls & Layout",
                     type = EntryType.ACTION,
+                )
+            )
+            add(
+                SettingsEntry(
+                    id = "appearance.now_playing_mini_lyrics",
+                    title = "Mini lyrics",
+                    subtitle = "Show the current synced lyric line above the song title",
+                    keywords = listOf(
+                        "mini lyrics", "now playing lyrics", "synced lyric", "current line",
+                        "lyrics above title", "player lyrics"
+                    ),
+                    icon = Icons.Rounded.Lyrics,
+                    iconContainer = { MaterialTheme.colorScheme.tertiaryContainer },
+                    iconTint = { MaterialTheme.colorScheme.onTertiaryContainer },
+                    parentTab = SettingsTab.LYRICS,
+                    section = "Lyrics & Sync",
+                    type = EntryType.TOGGLE,
                 )
             )
             add(
@@ -1251,7 +1268,7 @@ object SettingsSearchIndex {
                     icon = Icons.Rounded.Watch,
                     iconContainer = { MaterialTheme.colorScheme.primaryContainer },
                     iconTint = { MaterialTheme.colorScheme.onPrimaryContainer },
-                    parentTab = SettingsTab.WEAR_OS,
+                    parentTab = SettingsTab.INTEGRATIONS,
                     section = "Watch",
                     type = EntryType.ACTION,
                 )
@@ -1265,7 +1282,7 @@ object SettingsSearchIndex {
                     icon = Icons.Rounded.CloudSync,
                     iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
                     iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
-                    parentTab = SettingsTab.WEAR_OS,
+                    parentTab = SettingsTab.INTEGRATIONS,
                     section = "Sync",
                     type = EntryType.ACTION,
                 )
@@ -1355,7 +1372,7 @@ object SettingsSearchIndex {
                     icon = SettingsServiceGlyphs.Discord,
                     iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
                     iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
-                    parentTab = SettingsTab.DISCORD,
+                    parentTab = SettingsTab.INTEGRATIONS,
                     section = "Services & Add-ons",
                     type = EntryType.ACTION,
                 )
@@ -1372,7 +1389,7 @@ object SettingsSearchIndex {
                     icon = Icons.Rounded.Pause,
                     iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
                     iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
-                    parentTab = SettingsTab.DISCORD,
+                    parentTab = SettingsTab.INTEGRATIONS,
                     section = "Services & Add-ons",
                     type = EntryType.TOGGLE,
                 )
