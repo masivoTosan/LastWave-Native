@@ -273,6 +273,8 @@ fun MainShell(
     isCurrent: () -> Boolean = { true },
     mainShellViewModel: MainShellViewModel = hiltViewModel(),
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     val tabs = MainTab.entries
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val feedTapEvents = remember { kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
@@ -311,7 +313,7 @@ fun MainShell(
                 context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             profileImageViewModel.savePickedImage(context, uri) {
-                android.widget.Toast.makeText(context, "Unable to read this image", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, localizationContext.getString(com.lastwave.app.R.string.ui_unable_to_read_this_image), android.widget.Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -353,7 +355,7 @@ fun MainShell(
             },
             title = {
                 Text(
-                    text = "Get better recommendations",
+                    text = localizationContext.getString(com.lastwave.app.R.string.ui_get_better_recommendations_a03e6e),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
@@ -361,7 +363,7 @@ fun MainShell(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text(
-                        text = "Log in to YouTube Music, or create a free account, to get personalized songs and queues.",
+                        text = localizationContext.getString(com.lastwave.app.R.string.ui_log_in_to_youtube_music_or_create_a_free_account_fb4572),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -378,7 +380,7 @@ fun MainShell(
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Don't show again",
+                            text = localizationContext.getString(com.lastwave.app.R.string.ui_don_t_show_again_d9afd5),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
@@ -393,7 +395,7 @@ fun MainShell(
                     },
                     shapes = ButtonDefaults.shapes(),
                 ) {
-                    Text("Take me to YT Music login")
+                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_take_me_to_yt_music_login_7e0c32))
                 }
             },
             dismissButton = {
@@ -403,7 +405,7 @@ fun MainShell(
                         promptDismissedThisSession = true
                     },
                 ) {
-                    Text("OK, thanks")
+                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_ok_thanks_b3d641))
                 }
             },
         )
@@ -656,12 +658,12 @@ fun MainShell(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Quick Actions",
+                        text = localizationContext.getString(com.lastwave.app.R.string.ui_quick_actions_c40810),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
                     IconButton(onClick = { showAccountMenu = false }) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Close")
+                        Icon(Icons.Rounded.Close, contentDescription = localizationContext.getString(com.lastwave.app.R.string.common_close))
                     }
                 }
 
@@ -686,7 +688,7 @@ fun MainShell(
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             Text(
-                                text = "Change profile picture",
+                                text = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.profile_picture_change),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                             )
@@ -701,7 +703,7 @@ fun MainShell(
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             Text(
-                                text = "Reset",
+                                text = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_reset),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = if (customProfileImage != null) {
                                     MaterialTheme.colorScheme.onSurface
@@ -743,8 +745,8 @@ fun MainShell(
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Settings", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text("App preferences and audio options", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.settings), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_app_preferences_and_audio_options_eaac9b), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -779,8 +781,8 @@ fun MainShell(
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Jam", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text("Listen together in real time", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.menu_quick_jam), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_listen_together_in_real_time_0a2db5), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -815,8 +817,8 @@ fun MainShell(
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Listening stats", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text("Your top artists, tracks & recaps", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_listening_stats_a760b2), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_your_top_artists_tracks_recaps_d01d70), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -867,8 +869,8 @@ fun MainShell(
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Cast", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text("Stream to TV or speaker", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.menu_cast_short), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_stream_to_tv_or_speaker_f06516), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -1238,6 +1240,8 @@ private fun MainTab.icon(selected: Boolean = true): ImageVector = when (this) {
 private fun JoinSupportDialog(
     onDismiss: () -> Unit,
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1269,12 +1273,12 @@ private fun JoinSupportDialog(
                     }
                     Column {
                         Text(
-                            text = "Join Support",
+                            text = localizationContext.getString(com.lastwave.app.R.string.ui_join_support_35b43b),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "Connect with us",
+                            text = localizationContext.getString(com.lastwave.app.R.string.ui_connect_with_us_65ac13),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold,
@@ -1287,7 +1291,7 @@ private fun JoinSupportDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Close",
+                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.common_close),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
                     )
@@ -1300,7 +1304,7 @@ private fun JoinSupportDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Get real-time assistance, report bugs, discover new releases, and connect directly with the developer community.",
+                    text = localizationContext.getString(com.lastwave.app.R.string.ui_get_real_time_assistance_report_bugs_discover_ne_37aa89),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1334,7 +1338,7 @@ private fun JoinSupportDialog(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.Send,
-                                    contentDescription = "Material You Channel",
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_material_you_channel_9c7649),
                                     tint = Color(0xFF24A1DE),
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1342,7 +1346,7 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Material You Apps",
+                                text = localizationContext.getString(com.lastwave.app.R.string.ui_material_you_apps_1673ab),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -1389,7 +1393,7 @@ private fun JoinSupportDialog(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.Send,
-                                    contentDescription = "Telegram Support",
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_telegram_support_a1c9e5),
                                     tint = Color(0xFF24A1DE),
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1397,13 +1401,13 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "ClashProjects Support",
+                                text = localizationContext.getString(com.lastwave.app.R.string.ui_clashprojects_support_4613e1),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "@clashprojects on Telegram",
+                                text = localizationContext.getString(com.lastwave.app.R.string.ui_clashprojects_on_telegram_3047ea),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1444,7 +1448,7 @@ private fun JoinSupportDialog(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Rounded.Group,
-                                    contentDescription = "Discord Support",
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.set_discord_support),
                                     tint = Color(0xFF5865F2),
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1452,13 +1456,13 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "LastWave Discord",
+                                text = localizationContext.getString(com.lastwave.app.R.string.ui_lastwave_discord_21ea25),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "Community & discussions",
+                                text = localizationContext.getString(com.lastwave.app.R.string.ui_community_discussions_c65821),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1479,7 +1483,7 @@ private fun JoinSupportDialog(
                 shape = RoundedCornerShape(14.dp),
             ) {
                 Text(
-                    text = "Close",
+                    text = localizationContext.getString(com.lastwave.app.R.string.common_close),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -1503,7 +1507,7 @@ private fun openMaterialYouChannel(context: android.content.Context) {
         runCatching { context.startActivity(genericTgIntent); true }.getOrDefault(false) ||
         runCatching { context.startActivity(webIntent); true }.getOrDefault(false)
     if (!success) {
-        android.widget.Toast.makeText(context, "No browser or Telegram app available", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_no_browser_or_telegram_app_available_524955), android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1522,7 +1526,7 @@ private fun openTelegramSupport(context: android.content.Context) {
         runCatching { context.startActivity(genericTgIntent); true }.getOrDefault(false) ||
         runCatching { context.startActivity(webIntent); true }.getOrDefault(false)
     if (!success) {
-        android.widget.Toast.makeText(context, "No browser or Telegram app available", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_no_browser_or_telegram_app_available_524955), android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1532,6 +1536,6 @@ private fun openDiscordSupport(context: android.content.Context) {
     }
     val success = runCatching { context.startActivity(discordIntent); true }.getOrDefault(false)
     if (!success) {
-        android.widget.Toast.makeText(context, "No browser available to open link", android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_no_browser_available_to_open_link_2fd17a), android.widget.Toast.LENGTH_SHORT).show()
     }
 }

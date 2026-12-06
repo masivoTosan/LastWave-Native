@@ -86,6 +86,8 @@ fun ExpressiveHeader(
     titleContent: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     val liquidGlass = LocalLiquidGlass.current
     val isGlass = liquidGlass && isLiquidGlassBackdropSupported()
     val isDark = LocalIsDarkTheme.current
@@ -168,7 +170,7 @@ fun ExpressiveHeader(
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                             ),
                         ) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = localizationContext.getString(com.lastwave.app.R.string.storage_back))
                         }
                         Spacer(Modifier.width(12.dp))
                     }

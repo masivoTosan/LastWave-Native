@@ -349,6 +349,8 @@ internal fun hapticClick(
 
 @Composable
 internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTranslucent: Boolean = false, design: com.lastwave.app.data.local.NowPlayingDesign = com.lastwave.app.data.local.NowPlayingDesign.CLASSIC) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     if (design != com.lastwave.app.data.local.NowPlayingDesign.CLASSIC) {
         ExpressiveTransportControls(design, state, player)
         return
@@ -419,7 +421,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Rounded.SkipPrevious,
-                    "Previous",
+                    localizationContext.getString(com.lastwave.app.R.string.desc_previous),
                     Modifier.size(if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = prevNudge.value },
                 )
             }
@@ -489,7 +491,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
                         label = "classicPlayLabel",
                     ) { isPlaying ->
                         Text(
-                            text = if (isPlaying) "Pause" else "Play",
+                            text = if (isPlaying) localizationContext.getString(com.lastwave.app.R.string.wave_widget_pause) else localizationContext.getString(com.lastwave.app.R.string.wave_widget_play),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = androidx.compose.material3.LocalContentColor.current,
@@ -523,7 +525,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Rounded.SkipNext,
-                    "Next",
+                    localizationContext.getString(com.lastwave.app.R.string.desc_next),
                     Modifier.size(if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = nextNudge.value },
                 )
             }
@@ -604,6 +606,8 @@ internal fun PlayerUtilityControls(
     onOpenAudioControls: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     val pillForeground = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f)
     val iconSize = if (isTranslucent) 19.dp else 20.dp
     val pillHeight = if (isTranslucent) 50.dp else 54.dp
@@ -627,7 +631,7 @@ internal fun PlayerUtilityControls(
         ) {
             PlayerModeButton(
                 active = state.shuffleEnabled,
-                description = if (state.shuffleEnabled) "Shuffle on" else "Shuffle off",
+                description = if (state.shuffleEnabled) localizationContext.getString(com.lastwave.app.R.string.ui_latest_785728cf2548) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_e59f975e2ba1),
                 icon = Icons.Rounded.Shuffle,
                 onClick = player::toggleShuffle,
                 background = Color.Transparent,
@@ -646,7 +650,7 @@ internal fun PlayerUtilityControls(
                 eqEnabled -> "Equalizer active"
                 autoEqEnabled -> "Auto EQ active"
                 isCustomAudio -> "Audio controls active"
-                else -> "Audio controls"
+                else -> localizationContext.getString(com.lastwave.app.R.string.ui_audio_controls_6f8f4c)
             }
             PlayerModeButton(
                 active = isCustomAudio,
@@ -664,9 +668,9 @@ internal fun PlayerUtilityControls(
             PlayerModeButton(
                 active = state.repeatMode != Player.REPEAT_MODE_OFF,
                 description = when (state.repeatMode) {
-                    Player.REPEAT_MODE_ONE -> "Repeat one"
-                    Player.REPEAT_MODE_ALL -> "Repeat all"
-                    else -> "Repeat off"
+                    Player.REPEAT_MODE_ONE -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_05f3dda51bf4)
+                    Player.REPEAT_MODE_ALL -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_7cce343d0975)
+                    else -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_c4d7b82af5ed)
                 },
                 icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
                 onClick = player::cycleRepeatMode,
@@ -698,6 +702,8 @@ internal fun DeckWaveform(
     cueMs: Long? = null,
     modifier: Modifier = Modifier,
 ) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.45f),
@@ -735,7 +741,7 @@ internal fun DeckWaveform(
                         )
                     }
                     Text(
-                        text = if (trackTitle.isNotBlank()) "$trackTitle \u2022 $trackArtist" else "Standby Deck Empty",
+                        text = if (trackTitle.isNotBlank()) localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (trackTitle).toString(), (trackArtist).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_standby_deck_empty_20011d),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -750,7 +756,7 @@ internal fun DeckWaveform(
                         color = Color(0xFFDDD6FE).copy(alpha = 0.25f),
                     ) {
                         Text(
-                            text = "ECHO FREEZE TAIL",
+                            text = localizationContext.getString(com.lastwave.app.R.string.ui_echo_freeze_tail_0f5576),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color(0xFFDDD6FE),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
@@ -762,7 +768,7 @@ internal fun DeckWaveform(
                         color = Color(0xFFFDE68A).copy(alpha = 0.25f),
                     ) {
                         Text(
-                            text = "KICK CUE +${cueMs}ms",
+                            text = localizationContext.getString(com.lastwave.app.R.string.ui_kick_cue_1_sms_adcc14, (cueMs).toString()),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color(0xFFFDE68A),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
@@ -915,18 +921,18 @@ internal fun DeckWaveform(
                         (30.0 * Math.pow(30.0, progress.toDouble())).roundToInt()
                     } else 30
                     Text(
-                        text = "HPF: ${hpfHz}Hz (Q=1.35)",
+                        text = localizationContext.getString(com.lastwave.app.R.string.ui_hpf_1_shz_q_1_35_eed9cc, (hpfHz).toString()),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = if (isBlending && progress >= 0.50f) "Bass: -18dB Cut" else "Bass: 0dB Unity",
+                        text = if (isBlending && progress >= 0.50f) localizationContext.getString(com.lastwave.app.R.string.ui_bass_18db_cut_510d4e) else localizationContext.getString(com.lastwave.app.R.string.ui_bass_0db_unity_79c538),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.50f) Color(0xFFF87171) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.50f) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = if (isBlending && progress >= 0.65f) "Tail: 55% Freeze" else "Tail: Dry",
+                        text = if (isBlending && progress >= 0.65f) localizationContext.getString(com.lastwave.app.R.string.ui_tail_55_freeze_31c31a) else localizationContext.getString(com.lastwave.app.R.string.ui_tail_dry_1ba926),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.65f) Color(0xFFC084FC) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.65f) FontWeight.Bold else FontWeight.Normal,
@@ -938,18 +944,18 @@ internal fun DeckWaveform(
                         } else 20000
                     } else 20000
                     Text(
-                        text = if (isBlending && progress <= 0.40f) "LPF: ${lpfHz}Hz" else "LPF: 20kHz Open",
+                        text = if (isBlending && progress <= 0.40f) localizationContext.getString(com.lastwave.app.R.string.ui_lpf_1_shz_185e8d, (lpfHz).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_lpf_20khz_open_af687b),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = if (isBlending) (if (progress < 0.50f) "Bass: -18dB Duck" else "Bass: 0dB Punch!") else "Bass: Ducked",
+                        text = if (isBlending) (if (progress < 0.50f) localizationContext.getString(com.lastwave.app.R.string.ui_bass_18db_duck_498bbe) else localizationContext.getString(com.lastwave.app.R.string.ui_bass_0db_punch_291cd6)) else localizationContext.getString(com.lastwave.app.R.string.ui_bass_ducked_2e22c1),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.50f) Color(0xFF34D399) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.50f) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = if ((cueMs ?: 0L) > 0L) "Cue: +${cueMs}ms" else "Cue: Beat 1",
+                        text = if ((cueMs ?: 0L) > 0L) localizationContext.getString(com.lastwave.app.R.string.ui_cue_1_sms_d31490, (cueMs).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_cue_beat_1_aafedb),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFFDE68A),
                     )
@@ -967,6 +973,8 @@ internal fun DeckWaveform(
  */
 @Composable
 internal fun YouTubeLikeButton(liked: Boolean?, onClick: () -> Unit, size: androidx.compose.ui.unit.Dp) {
+    val localizationContext = androidx.compose.ui.platform.LocalContext.current
+
     if (liked == null) return
     val playerForeground = LocalPlayerForeground.current
     val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
@@ -985,7 +993,7 @@ internal fun YouTubeLikeButton(liked: Boolean?, onClick: () -> Unit, size: andro
             Icon(
                 if (liked) androidx.compose.material.icons.Icons.Rounded.CheckCircle
                 else androidx.compose.material.icons.Icons.Rounded.AddCircleOutline,
-                contentDescription = if (liked) "Remove from YouTube Liked" else "Add to YouTube Liked",
+                contentDescription = if (liked) localizationContext.getString(com.lastwave.app.R.string.ui_remove_from_youtube_liked_387949) else localizationContext.getString(com.lastwave.app.R.string.ui_add_to_youtube_liked_b4c402),
                 modifier = Modifier.size(size * 0.5f),
             )
         }
