@@ -1928,6 +1928,11 @@ internal fun FullPlayer(
                                             .padding(horizontal = if (isVideoActive) 20.dp else 0.dp),
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                     ) {
+                                    // Consume only the existing gap so lyrics cannot overlap the artwork.
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth().offset(y = if (showMiniLyricsSlot) (-4).dp else (-8).dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) {
                                     NowPlayingMiniLyrics(
                                         enabled = showMiniLyricsSlot,
                                         trackKey = lyricsTrackKey(track),
@@ -2102,7 +2107,8 @@ internal fun FullPlayer(
                                     )
                                     Spacer(Modifier.height(12.dp))
                                     MainControls(state, player, isTranslucent = LocalLiquidGlass.current || showFullBleed, design = nowPlayingDesign)
-                                    Spacer(Modifier.height(22.dp))
+                                    }
+                                    Spacer(Modifier.height(14.dp))
                                     PlayerUtilityControls(
                                         state = state,
                                         player = player,
@@ -2202,6 +2208,7 @@ internal fun FullPlayer(
             needsUsbPermission = dac != null && dac.hasUsbPeripheral && !dac.usbPermissionGranted,
             onRequestUsbAccess = player::requestUsbPermission,
             onDismiss = { showSignalPath = false },
+            onDowngrade = player::downgradeCurrentToYoutube,
             onReleaseUsbAccess = if (signalPath.usbExclusiveActive) player::releaseExclusiveUsb else null,
             onEngageUsbAccess = if (canEngageUsb) player::engageExclusiveUsb else null,
             internalAvailability = internalAvailability,
