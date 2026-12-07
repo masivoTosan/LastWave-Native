@@ -267,7 +267,7 @@ fun FriendProfileScreen(
                                                 )
                                                 Spacer(Modifier.width(6.dp))
                                                 Text(
-                                                    localizationContext.getString(com.lastwave.app.R.string.ui_total_listen_duration_1_s_ae725d, (formatDuration(stats.timerBaseSeconds)).toString()),
+                                                    localizationContext.getString(com.lastwave.app.R.string.home_total_listen_duration_value, (formatDuration(stats.timerBaseSeconds)).toString()),
                                                     style = MaterialTheme.typography.labelMedium,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -575,7 +575,7 @@ private fun FriendNowPlayingBanner(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_latest_c1e08fddc37c),
+                            localizationContext.getString(com.lastwave.app.R.string.home_now_listening),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onPrimary,
@@ -700,7 +700,7 @@ private fun FriendStatsCard(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_total_scrobbles_45fd3f),
+                            localizationContext.getString(com.lastwave.app.R.string.home_total_scrobbles),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                         )
@@ -982,7 +982,7 @@ private fun FriendArtistRow(
                 )
                 if (artist.playCount > 0) {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_scrobbles_12e2b0, (formatCount(artist.playCount)).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.home_value_scrobbles, (formatCount(artist.playCount)).toString()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

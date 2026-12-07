@@ -82,7 +82,7 @@ class DiscoverViewModel @Inject constructor(
                 artworkRepository.enrichBatch((cached + batch).take(INITIAL_BATCH_SIZE).map { it.name to it.artist })
             } catch (e: Exception) {
                 if (_uiState.value.tracks.isEmpty()) {
-                    _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_recommendations_de4b4e)) }
+                    _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.discover_could_not_load_recommendations)) }
                 }
             }
         }
@@ -144,17 +144,17 @@ class DiscoverViewModel @Inject constructor(
                 val signature = playlistRepository.discoverSignature(tracks)
                 val existing = playlistRepository.findByDiscoverSignature(signature)
                 if (existing != null) {
-                    _uiState.update { it.copy(saveResultMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_already_saved_as_1_s_769f47, (existing.title).toString())) }
+                    _uiState.update { it.copy(saveResultMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.discover_already_saved_as_value, (existing.title).toString())) }
                     return@launch
                 }
                 val title = PlaylistNamer.generateUniqueName(playlistRepository.titles())
                 val subtitle = PlaylistNamer.subtitleFor("discover")
                 playlistRepository.save(title, subtitle, "discover", tracks, discoverSignature = signature)
-                _uiState.update { it.copy(saveResultMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_saved_as_1_s_1e0603, (title).toString())) }
+                _uiState.update { it.copy(saveResultMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.discover_saved_as_value, (title).toString())) }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (e: Exception) {
-                _uiState.update { it.copy(saveResultMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_save_playlist_try_again_e5b7d9)) }
+                _uiState.update { it.copy(saveResultMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_could_not_save_playlist_try_again)) }
             }
         }
     }

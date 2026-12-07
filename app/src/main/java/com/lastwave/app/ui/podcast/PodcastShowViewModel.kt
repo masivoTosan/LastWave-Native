@@ -62,7 +62,7 @@ class PodcastShowViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_this_podcast_right_now_c8a421),
+                            error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.podcast_could_not_load_this_podcast_right_now),
                         )
                     }
                     return@launch
@@ -83,7 +83,7 @@ class PodcastShowViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_this_podcast_tap_retry_204367),
+                        error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.podcast_could_not_load_this_podcast_tap_retry),
                     )
                 }
             }

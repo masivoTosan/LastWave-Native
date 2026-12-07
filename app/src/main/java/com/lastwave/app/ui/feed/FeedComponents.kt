@@ -362,7 +362,7 @@ internal fun FeedEmptyState(
         }
         Spacer(Modifier.height(20.dp))
         Text(
-            text = localizationContext.getString(com.lastwave.app.R.string.ui_find_your_next_favorite_2175b3),
+            text = localizationContext.getString(com.lastwave.app.R.string.feed_find_your_next_favorite),
             style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,

@@ -331,7 +331,7 @@ internal fun AppIconSelectorCard(
                 IconButton(onClick = { isExpanded = !isExpanded }) {
                     Icon(
                         imageVector = Icons.Rounded.KeyboardArrowDown,
-                        contentDescription = if (isExpanded) localizationContext.getString(com.lastwave.app.R.string.ui_latest_094365f6bb15) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_78df3765d50c),
+                        contentDescription = if (isExpanded) localizationContext.getString(com.lastwave.app.R.string.settings_collapse_app_icons) else localizationContext.getString(com.lastwave.app.R.string.settings_expand_app_icons),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.graphicsLayer { rotationZ = arrowRotation },
                     )
@@ -632,7 +632,7 @@ internal fun AboutCard(
                 color = MaterialTheme.colorScheme.primaryContainer,
             ) {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_version_1_s_d2f210, (versionName).toString()),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_version_value, (versionName).toString()),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontWeight = FontWeight.Medium,
@@ -650,7 +650,7 @@ internal fun AboutCard(
                 Spacer(Modifier.width(6.dp))
                 Image(
                     painter = painterResource(R.drawable.ic_flag_india),
-                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_india_967ce3),
+                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.settings_india),
                 )
             }
             Spacer(Modifier.height(14.dp))

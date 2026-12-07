@@ -182,12 +182,12 @@ fun YouTubeImportSheet(
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_import_youtube_playlist_a4ca7a),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_import_youtube_playlist),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_paste_playlist_link_or_browse_id_32b619),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_paste_playlist_link_or_browse_id),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -287,7 +287,7 @@ fun YouTubeImportSheet(
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
-                                localizationContext.getString(com.lastwave.app.R.string.ui_1_s_2_s_tracks_1525d0, (pl.author ?: "YouTube").toString(), (pl.trackCount).toString()),
+                                localizationContext.getString(com.lastwave.app.R.string.common_named_track_count, (pl.author ?: "YouTube").toString(), (pl.trackCount).toString()),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

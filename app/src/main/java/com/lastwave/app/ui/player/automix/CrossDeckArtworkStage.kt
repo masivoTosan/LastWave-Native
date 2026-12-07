@@ -92,7 +92,7 @@ fun CrossDeckArtworkStage(
                         .data(incomingArtworkUrl)
                         .crossfade(true)
                         .build(),
-                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_incoming_track_artwork_215061),
+                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_incoming_track_artwork),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -116,7 +116,7 @@ fun CrossDeckArtworkStage(
                     .data(currentArtworkUrl)
                     .crossfade(true)
                     .build(),
-                contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_current_track_artwork_f178f6),
+                contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_current_track_artwork),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )

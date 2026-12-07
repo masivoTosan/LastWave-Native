@@ -44,7 +44,7 @@ class YouTubeLoginViewModel @Inject constructor(
             com.lastwave.app.data.ytmusic.CookieNormalizer.normalize(rawText)
         } catch (e: Exception) {
             _uiState.update {
-                it.copy(errorMessage = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_invalid_cookies_make_sure_sapisid_is_present_1614de))
+                it.copy(errorMessage = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_invalid_cookies_make_sure_sapisid_is_present))
             }
             return
         }
@@ -68,7 +68,7 @@ class YouTubeLoginViewModel @Inject constructor(
         val hasSapisid = listOf("__Secure-3PAPISID=", "SAPISID=", "APISID=").any { it in cookies }
         if (!hasSapisid) {
             _uiState.update {
-                it.copy(errorMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_sign_in_incomplete_finish_signing_in_then_tap_i__ecab81))
+                it.copy(errorMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_sign_in_incomplete_finish_signing_in_then_tap_i_m_signed_in))
             }
             return
         }
@@ -136,14 +136,14 @@ class YouTubeLoginViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         verifying = false,
-                        errorMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_finish_connecting_1_s_9be13a, (e.localizedMessage ?: e.message).toString()),
+                        errorMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_could_not_finish_connecting_value, (e.localizedMessage ?: e.message).toString()),
                     )
                 }
             } catch (error: LinkageError) {
                 _uiState.update {
                     it.copy(
                         verifying = false,
-                        errorMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_youtube_music_sign_in_isn_t_supported_by_this_ro_cda9eb),
+                        errorMessage = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_youtube_music_sign_in_is_not_supported_by_this_rom),
                     )
                 }
             }

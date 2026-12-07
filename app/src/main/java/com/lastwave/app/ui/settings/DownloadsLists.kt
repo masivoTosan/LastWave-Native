@@ -159,7 +159,7 @@ internal fun DownloadedSongsList(
         if (activeDownloads.isNotEmpty()) {
             item {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_downloading_now_1_s_493bbb, (activeDownloads.size).toString()),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_downloading_now_value, (activeDownloads.size).toString()),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -187,7 +187,7 @@ internal fun DownloadedSongsList(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_songs_1_s_bf2106, (tracks.size).toString()),
+                        localizationContext.getString(com.lastwave.app.R.string.common_songs_value, (tracks.size).toString()),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -275,7 +275,7 @@ internal fun DownloadedSongsList(
                             modifier = Modifier.size(36.dp),
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_no_matching_downloaded_songs_f12941),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_no_matching_downloaded_songs),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -317,7 +317,7 @@ internal fun DownloadedArtistsList(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_artists_1_s_50446e, (artists.size).toString()),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_artists_value, (artists.size).toString()),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -380,7 +380,7 @@ internal fun DownloadedArtistsList(
                             Spacer(Modifier.height(2.dp))
                             val albumText = if (artist.albumCount > 0) "${artist.albumCount} album(s) \u2022 " else ""
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_2_s_song_s_3_s_bd0b2b, (albumText).toString(), (artist.tracks.size).toString(), (formatBytes(artist.totalSizeBytes)).toString()),
+                                text = localizationContext.getString(com.lastwave.app.R.string.settings_download_song_count_details, (albumText).toString(), (artist.tracks.size).toString(), (formatBytes(artist.totalSizeBytes)).toString()),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -428,7 +428,7 @@ internal fun DownloadedArtistsList(
                             modifier = Modifier.size(36.dp),
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_no_downloaded_artists_found_5d3714),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_no_downloaded_artists_found),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -532,7 +532,7 @@ internal fun DownloadedAlbumsList(
                             )
                             Spacer(Modifier.height(2.dp))
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_2_s_track_s_3_s_fb0a0a, (album.artist).toString(), (album.tracks.size).toString(), (formatBytes(album.totalSizeBytes)).toString()),
+                                text = localizationContext.getString(com.lastwave.app.R.string.settings_download_track_count_details, (album.artist).toString(), (album.tracks.size).toString(), (formatBytes(album.totalSizeBytes)).toString()),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -582,7 +582,7 @@ internal fun DownloadedAlbumsList(
                             modifier = Modifier.size(36.dp),
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_no_downloaded_albums_found_e3281c),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_no_downloaded_albums_found),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -661,7 +661,7 @@ internal fun ArtistDetailView(
                     Spacer(Modifier.height(4.dp))
 
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_downloaded_song_s_2_s_album_s_3_s_46eec9, (tracks.size).toString(), (albums.size).toString(), (formatBytes(totalSize)).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.settings_download_song_album_count, (tracks.size).toString(), (albums.size).toString(), (formatBytes(totalSize)).toString()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -748,7 +748,7 @@ internal fun ArtistDetailView(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_tracks_aece60, (album.tracks.size).toString()),
+                                    text = localizationContext.getString(com.lastwave.app.R.string.common_value_tracks, (album.tracks.size).toString()),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -762,7 +762,7 @@ internal fun ArtistDetailView(
         // Songs by this artist
         item {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_songs_1_s_bf2106, (tracks.size).toString()),
+                text = localizationContext.getString(com.lastwave.app.R.string.common_songs_value, (tracks.size).toString()),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -868,7 +868,7 @@ internal fun AlbumDetailView(
                     Spacer(Modifier.height(4.dp))
 
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_by_1_s_893358, (artistName).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.settings_by_value, (artistName).toString()),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
@@ -878,7 +878,7 @@ internal fun AlbumDetailView(
                     Spacer(Modifier.height(4.dp))
 
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_tracks_2_s_3_s_3110b9, (tracks.size).toString(), (formatDuration(totalDuration)).toString(), (formatBytes(totalSize)).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.settings_track_count_details, (tracks.size).toString(), (formatDuration(totalDuration)).toString(), (formatBytes(totalSize)).toString()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -919,7 +919,7 @@ internal fun AlbumDetailView(
         // Track List
         item {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_tracks_1_s_7c2f32, (tracks.size).toString()),
+                text = localizationContext.getString(com.lastwave.app.R.string.settings_tracks_value, (tracks.size).toString()),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

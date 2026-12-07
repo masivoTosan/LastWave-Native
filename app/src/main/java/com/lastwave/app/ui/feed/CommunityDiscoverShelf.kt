@@ -118,7 +118,7 @@ private fun CommunityPlaylistShelfItem(
     val preview = (state as? PlaylistPreviewState.Ready)?.preview
     val subtitle = listOfNotNull(
         item.playlist.author?.takeIf(String::isNotBlank), item.cardData?.viewsText,
-        preview?.songCount?.let { if (it == 1) localizationContext.getString(com.lastwave.app.R.string.ui_1_song_093990) else localizationContext.getString(com.lastwave.app.R.string.ui_1_s_songs_9b614d, (it).toString()) },
+        preview?.songCount?.let { if (it == 1) localizationContext.getString(com.lastwave.app.R.string.common_1_song) else localizationContext.getString(com.lastwave.app.R.string.common_value_songs, (it).toString()) },
     ).joinToString(" • ")
     ShelfCommunityPlaylistCard(
         playlistId = item.playlist.id,

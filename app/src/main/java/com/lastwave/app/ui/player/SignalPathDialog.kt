@@ -139,7 +139,7 @@ fun SignalPathDialog(
                     isLast = false,
                 ) {
                     Text(report.sourceLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_1_s_2_s_bit_edd157, (srcKHz).toString(), (srcBits).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_audio_format_bit_depth, (srcKHz).toString(), (srcBits).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                 }
 
                 // 2. DSP Stage
@@ -221,7 +221,7 @@ fun SignalPathDialog(
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Text(outRateKHz, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_1_s_bit_f051aa, (report.outputBits).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_value_bit, (report.outputBits).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
                     Text(stringResource(R.string.sig_flags), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline, fontWeight = FontWeight.SemiBold)
                     Text(
@@ -245,14 +245,14 @@ fun SignalPathDialog(
                     isLast = true,
                 ) {
                     Text(
-                        report.dacName ?: if (report.internalDirectActive) localizationContext.getString(com.lastwave.app.R.string.ui_internal_hi_res_dac_79d302) else localizationContext.getString(com.lastwave.app.R.string.ui_android_default_output_f59518),
+                        report.dacName ?: if (report.internalDirectActive) localizationContext.getString(com.lastwave.app.R.string.player_internal_hi_res_dac) else localizationContext.getString(com.lastwave.app.R.string.player_android_default_output),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             textDecoration = TextDecoration.Underline,
                         ),
                         fontWeight = FontWeight.Bold,
                     )
                     Text(outRateKHz, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_1_s_bit_f051aa, (report.outputBits).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_value_bit, (report.outputBits).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                 }
 
                 // Poweramp Fidelity & DSP Bottom Card
@@ -272,7 +272,7 @@ fun SignalPathDialog(
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_fidelity_410d7d),
+                                    localizationContext.getString(com.lastwave.app.R.string.player_fidelity),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -501,7 +501,7 @@ fun SignalPathDialog(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_latest_2d8347f7a72c))
+                        Text(localizationContext.getString(com.lastwave.app.R.string.player_release_usb_dac_exit_exclusive_mode))
                     }
                 } else if (!report.usbExclusiveActive && !needsUsbPermission && onEngageUsbAccess != null) {
                     Spacer(Modifier.height(8.dp))
@@ -512,7 +512,7 @@ fun SignalPathDialog(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_latest_ec1b8e6122a9))
+                        Text(localizationContext.getString(com.lastwave.app.R.string.player_use_exclusive_usb_dac))
                     }
                 }
                 Row(

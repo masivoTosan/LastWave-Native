@@ -110,7 +110,7 @@ fun JamStationsList(
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = localizationContext.getString(com.lastwave.app.R.string.ui_always_on_rooms_70423e),
+            text = localizationContext.getString(com.lastwave.app.R.string.jam_always_on_rooms),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.5.sp,
@@ -128,7 +128,7 @@ fun JamStationsList(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(station.title, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Text(
-                        text = counts[station.code]?.let { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_1_s_listening_2_s_0b08da, (it).toString(), (station.code).toString()) }
+                        text = counts[station.code]?.let { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.jam_listening_session_details, (it).toString(), (station.code).toString()) }
                             ?: "${station.blurb} · ${station.code}",
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -140,7 +140,7 @@ fun JamStationsList(
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = onAccent),
                 ) {
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_join_e0d731), fontWeight = FontWeight.Bold)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.jam_join), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -204,7 +204,7 @@ fun ReplyPreviewBar(
         )
         Column(modifier = Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 4.dp)) {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_replying_to_1_s_510012, (message.userName).toString()),
+                text = localizationContext.getString(com.lastwave.app.R.string.jam_replying_to_value, (message.userName).toString()),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = accent,
@@ -218,7 +218,7 @@ fun ReplyPreviewBar(
             )
         }
         IconButton(onClick = onCancel, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.Close, contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_cancel_reply_bd62d2), modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.Close, contentDescription = localizationContext.getString(com.lastwave.app.R.string.jam_cancel_reply), modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -247,16 +247,16 @@ fun HostActionButton(
     if (isRadio) {
         // Live stations have one admin and no co-hosts.
         TextButton(onClick = { onMakeAdmin(participant.userId) }, modifier = modifier) {
-            Text(localizationContext.getString(com.lastwave.app.R.string.ui_make_admin_84ec1c), fontSize = 12.sp, color = accent, fontWeight = FontWeight.Bold)
+            Text(localizationContext.getString(com.lastwave.app.R.string.jam_make_admin), fontSize = 12.sp, color = accent, fontWeight = FontWeight.Bold)
         }
         return
     }
     when {
         participant.isCoHost -> TextButton(onClick = { onRevoke(participant.userId) }, modifier = modifier) {
-            Text(localizationContext.getString(com.lastwave.app.R.string.ui_remove_host_decfda), fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+            Text(localizationContext.getString(com.lastwave.app.R.string.jam_remove_host), fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
         }
         coHostId.isEmpty() -> TextButton(onClick = { onGrant(participant.userId) }, modifier = modifier) {
-            Text(localizationContext.getString(com.lastwave.app.R.string.ui_make_host_105c99), fontSize = 12.sp, color = accent, fontWeight = FontWeight.Bold)
+            Text(localizationContext.getString(com.lastwave.app.R.string.jam_make_host), fontSize = 12.sp, color = accent, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -278,14 +278,14 @@ fun JamUpNext(
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            text = if (isAdmin) localizationContext.getString(com.lastwave.app.R.string.ui_up_next_your_queue_is_shared_31c476) else localizationContext.getString(com.lastwave.app.R.string.ui_up_next_admin_queue_3b66a7),
+            text = if (isAdmin) localizationContext.getString(com.lastwave.app.R.string.jam_up_next_your_queue_is_shared) else localizationContext.getString(com.lastwave.app.R.string.jam_up_next_admin_queue),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (queue.isEmpty()) {
-            Text(localizationContext.getString(com.lastwave.app.R.string.ui_nothing_queued_3ff488), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(localizationContext.getString(com.lastwave.app.R.string.jam_nothing_queued), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             queue.take(maxItems).forEachIndexed { i, t ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -299,7 +299,7 @@ fun JamUpNext(
                 }
             }
             if (queue.size > maxItems) {
-                Text(localizationContext.getString(com.lastwave.app.R.string.ui_1_s_more_c7228e, (queue.size - maxItems).toString()), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(localizationContext.getString(com.lastwave.app.R.string.jam_value_more, (queue.size - maxItems).toString()), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -312,7 +312,7 @@ fun JamCooldownHint(cooldownUntilMs: Long, modifier: Modifier = Modifier) {
 
     if (cooldownUntilMs <= 0L) return
     Text(
-        text = localizationContext.getString(com.lastwave.app.R.string.ui_pause_skip_locked_until_1_s_f09c17, (formatRetryClock(cooldownUntilMs)).toString()),
+        text = localizationContext.getString(com.lastwave.app.R.string.jam_pause_and_skip_locked_until_value, (formatRetryClock(cooldownUntilMs)).toString()),
         fontSize = 12.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier,

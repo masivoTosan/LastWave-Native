@@ -234,7 +234,7 @@ fun SyncedVideoPlayerDialog(
             .setDefaultRequestProperties(
                 mapOf(
                     "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_origin_44ab85) to "https://www.youtube.com",
+                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_origin) to "https://www.youtube.com",
                     "Referer" to "https://www.youtube.com",
                 )
             )
@@ -515,7 +515,7 @@ fun SyncedVideoPlayerDialog(
                             ) {
                                 Icon(
                                     Icons.Rounded.Search,
-                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_choose_a_different_video_6f0c50),
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_choose_a_different_video),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -784,7 +784,7 @@ fun SyncedVideoPlayerDialog(
                                     IconButton(
                                         onClick = { viewModel.openVideoPicker(track.title, track.artist, track.videoId, track.durationMs) },
                                     ) {
-                                        Icon(Icons.Rounded.Search, contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_choose_a_different_video_6f0c50), tint = Color.White)
+                                        Icon(Icons.Rounded.Search, contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_choose_a_different_video), tint = Color.White)
                                     }
                                     Spacer(Modifier.width(4.dp))
                                     // Fullscreen Quality Pill
@@ -873,7 +873,7 @@ fun SyncedVideoPlayerDialog(
                                 ) {
                                     Icon(
                                         Icons.Rounded.Replay10,
-                                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_extra_ca89903230),
+                                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_seek_back_ten_seconds),
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp).graphicsLayer { translationX = rewindNudge.value },
                                     )
@@ -934,7 +934,7 @@ fun SyncedVideoPlayerDialog(
                                 ) {
                                     Icon(
                                         Icons.Rounded.Forward10,
-                                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_extra_5497f42be1),
+                                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_seek_forward_ten_seconds),
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp).graphicsLayer { translationX = forwardNudge.value },
                                     )

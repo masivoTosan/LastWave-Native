@@ -283,7 +283,7 @@ private fun GenreDetailSheet(
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
                 Text(genre.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    if (state.isDiscoverMode) localizationContext.getString(com.lastwave.app.R.string.ui_discoveries_fresh_recommendations_56e74e) else localizationContext.getString(com.lastwave.app.R.string.ui_your_tracks_based_on_your_scrobbles_d8410e),
+                    if (state.isDiscoverMode) localizationContext.getString(com.lastwave.app.R.string.genre_discoveries_fresh_recommendations) else localizationContext.getString(com.lastwave.app.R.string.genre_your_tracks_based_on_your_scrobbles),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

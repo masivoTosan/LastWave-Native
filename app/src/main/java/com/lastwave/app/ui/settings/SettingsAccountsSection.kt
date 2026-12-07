@@ -299,12 +299,12 @@ internal fun YouTubeAccountRow(
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_youtube_music_account_70902a),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_youtube_music_account),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    accountName.ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_connected_c2f9b7) },
+                    accountName.ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_connected) },
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
@@ -367,19 +367,19 @@ internal fun SpotifyAccountRow(
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_spotify_account_56f3de),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_spotify_account),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_connected_sp_dc_e98b27),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_connected_sp_dc),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_tap_to_manage_session_1ef90b),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_tap_to_manage_session),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -498,7 +498,7 @@ internal fun LastFmIntegrationCard(
                     )
                     if (!isConnected) {
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_optional_stats_use_local_listening_when_disconne_a8a251),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_optional_stats_use_local_listening_when_disconnected),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -521,7 +521,7 @@ internal fun LastFmIntegrationCard(
                 when {
                     awaitingApproval || connecting -> {
                         com.lastwave.app.ui.common.ExpressiveLoadingIndicator(
-                            message = if (connecting) localizationContext.getString(com.lastwave.app.R.string.ui_connecting_to_last_fm_442d60) else localizationContext.getString(com.lastwave.app.R.string.ui_waiting_for_approval_in_the_browser_8fd5ea),
+                            message = if (connecting) localizationContext.getString(com.lastwave.app.R.string.settings_connecting_to_last_fm) else localizationContext.getString(com.lastwave.app.R.string.settings_waiting_for_approval_in_the_browser),
                         )
                         Spacer(Modifier.height(4.dp))
                         TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel)) }
@@ -534,8 +534,8 @@ internal fun LastFmIntegrationCard(
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text(stringResource(R.string.set_lfm_connect)) }
                         Text(
-                            if (hasApiKey) localizationContext.getString(com.lastwave.app.R.string.ui_approve_in_your_browser_you_can_disconnect_anyti_d76250)
-                            else localizationContext.getString(com.lastwave.app.R.string.ui_add_your_api_key_below_first_then_connect_3ddcdc),
+                            if (hasApiKey) localizationContext.getString(com.lastwave.app.R.string.settings_scrobbler_browser_approval_desc)
+                            else localizationContext.getString(com.lastwave.app.R.string.settings_add_your_api_key_below_first_then_connect),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -566,7 +566,7 @@ internal fun LastFmIntegrationCard(
                         )
                     }
                     TextButton(onClick = { showKeyForm = !showKeyForm }) {
-                        Text(if (showKeyForm) localizationContext.getString(com.lastwave.app.R.string.ui_hide_34d8b6) else if (hasApiKey) localizationContext.getString(com.lastwave.app.R.string.ui_change_64fbd9) else localizationContext.getString(com.lastwave.app.R.string.ui_add_key_49e644))
+                        Text(if (showKeyForm) localizationContext.getString(com.lastwave.app.R.string.settings_hide) else if (hasApiKey) localizationContext.getString(com.lastwave.app.R.string.settings_change) else localizationContext.getString(com.lastwave.app.R.string.settings_add_key))
                     }
                 }
                 if (showKeyForm) {

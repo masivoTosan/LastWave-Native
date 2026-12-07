@@ -56,6 +56,6 @@ fun OverflowMenuButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .width(26.dp)
             .height(32.dp),
     ) {
-        Icon(Icons.Rounded.MoreVert, contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_more_options_86c0a3), modifier = Modifier.size(18.dp))
+        Icon(Icons.Rounded.MoreVert, contentDescription = localizationContext.getString(com.lastwave.app.R.string.common_more_options), modifier = Modifier.size(18.dp))
     }
 }

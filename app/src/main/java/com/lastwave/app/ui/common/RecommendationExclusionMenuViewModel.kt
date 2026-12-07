@@ -32,17 +32,17 @@ class RecommendationExclusionMenuViewModel @Inject constructor(
             val message = try {
                 saved = discoverRepository.excludeFromRecommendations(track.title, track.artist)
                 when {
-                    !saved -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_could_not_exclude_this_song_please_try_again_ef2c60)
-                    !account.isConnected || track.videoId.isNullOrBlank() -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_song_excluded_from_recommendations_f0969b)
-                    innerTube.markNotInterested(track.videoId, account) -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_song_excluded_here_and_on_youtube_music_21c886)
-                    else -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_song_excluded_here_youtube_music_could_not_confi_af4481)
+                    !saved -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.common_could_not_exclude_this_song_please_try_again)
+                    !account.isConnected || track.videoId.isNullOrBlank() -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.common_song_excluded_from_recommendations)
+                    innerTube.markNotInterested(track.videoId, account) -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.common_song_excluded_here_and_on_youtube_music)
+                    else -> com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.common_song_excluded_here_youtube_music_could_not_confirm_this_change)
                 }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 android.util.Log.w("RecommendationExclusion", "Recommendation feedback failed", error)
-                if (saved) com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_song_excluded_here_could_not_update_youtube_musi_ed4f44)
-                else com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_could_not_exclude_this_song_please_try_again_ef2c60)
+                if (saved) com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.common_song_excluded_here_could_not_update_youtube_music_please_try_again)
+                else com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.common_could_not_exclude_this_song_please_try_again)
             }
             withContext(Dispatchers.Main) { Toast.makeText(context, message, Toast.LENGTH_LONG).show() }
         }

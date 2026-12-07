@@ -128,7 +128,7 @@ fun GenerateScreen(
             modifier = headerModifier,
             backdrop = headerBackdrop,
             title = localizationContext.getString(com.lastwave.app.R.string.nav_generator),
-            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_choose_a_mode_to_generate_a_playlist_2d7ee9),
+            subtitle = localizationContext.getString(com.lastwave.app.R.string.gen_choose_a_mode_to_generate_a_playlist),
             onBack = onBack,
         )
             },

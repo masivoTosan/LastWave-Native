@@ -80,7 +80,7 @@ fun PlaylistCover(
             }
             AsyncImage(
                 model = imageRequest,
-                contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_cover_7b0a7f, (playlist.title).toString()),
+                contentDescription = localizationContext.getString(com.lastwave.app.R.string.common_value_cover, (playlist.title).toString()),
                 contentScale = ContentScale.Crop,
                 placeholder = lastSuccessfulPainter,
                 error = lastSuccessfulPainter,

@@ -158,7 +158,7 @@ class AlbumViewModel @Inject constructor(
                 if (existing == null || !isAlbumCopy(existing, tracks)) {
                     playlistRepository.save(
                         title = data.title.ifBlank { "Album" },
-                        subtitle = com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.ui_1_s_2_s_tracks_1525d0, (data.artist.ifBlank { "YouTube Music" }).toString(), (tracks.size).toString()),
+                        subtitle = com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.common_named_track_count, (data.artist.ifBlank { "YouTube Music" }).toString(), (tracks.size).toString()),
                         mode = "custom",
                         tracks = tracks,
                     )

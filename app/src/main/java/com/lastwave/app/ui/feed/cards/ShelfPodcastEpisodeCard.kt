@@ -172,7 +172,7 @@ fun ShelfPodcastEpisodeCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.MoreVert,
-                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_more_options_86c0a3),
+                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.common_more_options),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                         modifier = Modifier.size(20.dp),
                     )

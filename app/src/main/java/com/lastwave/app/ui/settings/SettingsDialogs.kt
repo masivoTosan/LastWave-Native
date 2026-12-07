@@ -952,7 +952,7 @@ internal fun NowPlayingBackgroundDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_latest_69f370bcacff)) },
+        title = { Text(localizationContext.getString(com.lastwave.app.R.string.settings_now_playing_background)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 com.lastwave.app.data.local.NowPlayingBackgroundStyle.entries.forEach { style ->
@@ -983,7 +983,7 @@ internal fun NowPlayingMonetDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_latest_e92af859e5da)) },
+        title = { Text(localizationContext.getString(com.lastwave.app.R.string.player_background_monet_dynamic_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -999,7 +999,7 @@ internal fun NowPlayingMonetDialog(
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_12889f1d2754),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_monet_color_presets),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,

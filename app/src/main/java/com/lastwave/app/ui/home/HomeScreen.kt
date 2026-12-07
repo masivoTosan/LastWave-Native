@@ -192,7 +192,7 @@ fun HomeScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             ExpressiveHeader(
-                title = localizationContext.getString(com.lastwave.app.R.string.ui_statistics_2086b2),
+                title = localizationContext.getString(com.lastwave.app.R.string.common_statistics),
                 actions = {
                     HeaderActionIcon(Icons.Rounded.Search, localizationContext.getString(com.lastwave.app.R.string.wave_widget_search), onOpenSearch)
                     IconButton(onClick = onOpenSettings) {
@@ -210,7 +210,7 @@ fun HomeScreen(
                     friendsEnabled = uiState.statsSource == HomeStatsSource.LAST_FM,
                 )
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = localizationContext.getString(com.lastwave.app.R.string.ui_loading_your_listening_history_1518ad))
+                    com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = localizationContext.getString(com.lastwave.app.R.string.home_loading_your_listening_history))
                 }
             }
             return@Scaffold
@@ -260,7 +260,7 @@ fun HomeScreen(
                 if (showLocalBanner) localBanner()
             } else {
                 // Honest label: local Room aggregates are plays, not global scrobbles.
-                val headlineLabel = if (uiState.isLocalStatsMode && !uiState.isViewingFriend) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_plays_a6bc73) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_scrobbles_66915b)
+                val headlineLabel = if (uiState.isLocalStatsMode && !uiState.isViewingFriend) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_plays) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.home_scrobbles)
                 // Banner and card condense into one row as the list scrolls up,
                 // and open again when the list is scrolled back to its top.
                 CollapsingStatsHeader(

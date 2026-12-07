@@ -195,7 +195,7 @@ fun AlbumDetailScreen(
         when (val state = uiState) {
             is AlbumUiState.Loading -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ExpressiveLoadingIndicator(message = localizationContext.getString(com.lastwave.app.R.string.ui_loading_1_s_e69943, (albumTitle).toString()))
+                    ExpressiveLoadingIndicator(message = localizationContext.getString(com.lastwave.app.R.string.common_loading_value, (albumTitle).toString()))
                 }
             }
             is AlbumUiState.Error -> {
@@ -365,7 +365,7 @@ fun AlbumDetailScreen(
                                     ) {
                                         Icon(
                                             if (saveState.savedToLibrary) Icons.Rounded.Check else Icons.Rounded.BookmarkAdd,
-                                            contentDescription = if (saveState.savedToLibrary) localizationContext.getString(com.lastwave.app.R.string.ui_saved_to_library_8a3c7a) else localizationContext.getString(com.lastwave.app.R.string.ui_save_album_to_library_fa8aab),
+                                            contentDescription = if (saveState.savedToLibrary) localizationContext.getString(com.lastwave.app.R.string.common_saved_to_library) else localizationContext.getString(com.lastwave.app.R.string.album_save_album_to_library),
                                             modifier = Modifier.size(22.dp),
                                             tint = if (saveState.savedToLibrary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
                                         )
@@ -457,9 +457,9 @@ fun AlbumDetailScreen(
                                 !com.lastwave.app.util.ArtistHelper.isPlayCountOrStat(track.artist) &&
                                 !track.artist.equals(data.artist, ignoreCase = true)
                             ) {
-                                localizationContext.getString(com.lastwave.app.R.string.ui_final_492531908c98, (track.artist).toString(), (index + 1).toString())
+                                localizationContext.getString(com.lastwave.app.R.string.album_artist_track_number_format, (track.artist).toString(), (index + 1).toString())
                             } else {
-                                localizationContext.getString(com.lastwave.app.R.string.ui_track_1_s_f4bf73, (index + 1).toString())
+                                localizationContext.getString(com.lastwave.app.R.string.album_track_value, (index + 1).toString())
                             },
                             position = position,
                             isPlaying = isPlayingThis,
@@ -523,7 +523,7 @@ fun AlbumDetailScreen(
                             ) {
                                 Column(Modifier.padding(16.dp)) {
                                     Text(
-                                        text = localizationContext.getString(com.lastwave.app.R.string.ui_about_this_album_8d7604),
+                                        text = localizationContext.getString(com.lastwave.app.R.string.album_about_this_album),
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
@@ -544,7 +544,7 @@ fun AlbumDetailScreen(
                     if (data.otherAlbums.isNotEmpty()) {
                         item(key = "other_albums_header") {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_more_by_1_s_74556a, (data.artist).toString()),
+                                text = localizationContext.getString(com.lastwave.app.R.string.album_more_by_value, (data.artist).toString()),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(top = 10.dp),

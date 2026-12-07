@@ -423,7 +423,7 @@ internal fun AudioControlsSheet(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_volume_seamless_transitions_speed_5c1e43),
+                            text = localizationContext.getString(com.lastwave.app.R.string.player_volume_seamless_transitions_and_speed),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -470,7 +470,7 @@ internal fun AudioControlsSheet(
                                 modifier = Modifier.size(18.dp),
                             )
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_in_app_volume_26ff7f),
+                                text = localizationContext.getString(com.lastwave.app.R.string.player_in_app_volume),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -517,13 +517,13 @@ internal fun AudioControlsSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_speed_pitch_bdf451),
+                                text = localizationContext.getString(com.lastwave.app.R.string.player_speed_and_pitch),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = if (isLocked) localizationContext.getString(com.lastwave.app.R.string.ui_tempo_pitch_linked_b69fb2) else localizationContext.getString(com.lastwave.app.R.string.ui_independent_tempo_and_pitch_stretch_ef2ec6),
+                                text = if (isLocked) localizationContext.getString(com.lastwave.app.R.string.player_tempo_and_pitch_linked) else localizationContext.getString(com.lastwave.app.R.string.player_independent_tempo_and_pitch_stretch),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -545,7 +545,7 @@ internal fun AudioControlsSheet(
                                 },
                                 label = {
                                     Text(
-                                        if (isLocked) localizationContext.getString(com.lastwave.app.R.string.ui_linked_a089f6) else localizationContext.getString(com.lastwave.app.R.string.ui_free_75f527),
+                                        if (isLocked) localizationContext.getString(com.lastwave.app.R.string.player_linked) else localizationContext.getString(com.lastwave.app.R.string.player_free),
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.SemiBold,
                                     )
@@ -583,7 +583,7 @@ internal fun AudioControlsSheet(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.RestartAlt,
-                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_reset_speed_and_pitch_ab05ae),
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_reset_speed_and_pitch),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -599,7 +599,7 @@ internal fun AudioControlsSheet(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_playback_speed_3c0668),
+                                text = localizationContext.getString(com.lastwave.app.R.string.player_playback_speed),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -646,7 +646,7 @@ internal fun AudioControlsSheet(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_pitch_a6c2d0),
+                                text = localizationContext.getString(com.lastwave.app.R.string.player_pitch),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -745,14 +745,14 @@ internal fun AudioControlsSheet(
                             }
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    text = localizationContext.getString(com.lastwave.app.R.string.ui_music_haptics_8787ab),
+                                    text = localizationContext.getString(com.lastwave.app.R.string.common_music_haptics),
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 Text(
-                                    text = if (isUsbActive && hapticsConfig.enabled) localizationContext.getString(com.lastwave.app.R.string.ui_paused_usb_dac_exclusive_active_0c7410)
+                                    text = if (isUsbActive && hapticsConfig.enabled) localizationContext.getString(com.lastwave.app.R.string.player_paused_usb_dac_exclusive_active)
                                     else if (hapticsConfig.enabled) localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(hapticsConfig.mode.labelRes)).toString(), (androidx.compose.ui.res.stringResource(hapticsConfig.intensity.labelRes)).toString())
-                                    else localizationContext.getString(com.lastwave.app.R.string.ui_physical_rhythm_synchronization_via_haptic_motor_7d6725),
+                                    else localizationContext.getString(com.lastwave.app.R.string.player_physical_rhythm_synchronization_via_haptic_motor),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (isUsbActive && hapticsConfig.enabled) MaterialTheme.colorScheme.error
                                     else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -771,7 +771,7 @@ internal fun AudioControlsSheet(
                             thumbContent = if (hapticsConfig.enabled) {
                                 { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize)) }
                             } else null,
-                            modifier = Modifier.semantics { contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_music_haptics_8787ab) },
+                            modifier = Modifier.semantics { contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_music_haptics) },
                         )
                     }
 
@@ -790,7 +790,7 @@ internal fun AudioControlsSheet(
                                 ) {
                                     Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Text(
-                                        text = localizationContext.getString(com.lastwave.app.R.string.ui_haptics_suspended_while_bit_perfect_usb_dac_bypa_a9594c),
+                                        text = localizationContext.getString(com.lastwave.app.R.string.player_haptics_suspended_while_bit_perfect_usb_dac_bypass_is_active),
                                         style = MaterialTheme.typography.bodySmall,
                                     )
                                 }
@@ -799,7 +799,7 @@ internal fun AudioControlsSheet(
 
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_focus_mode_9a2af5),
+                                text = localizationContext.getString(com.lastwave.app.R.string.player_focus_mode),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -847,9 +847,9 @@ internal fun AudioControlsSheet(
                                             ) {
                                                 Text(
                                                     text = when (mode) {
-                                                        MusicHapticsMode.WHOLE_SONG -> localizationContext.getString(com.lastwave.app.R.string.ui_whole_song_c43a9a)
-                                                        MusicHapticsMode.BASS_AND_BEATS -> localizationContext.getString(com.lastwave.app.R.string.ui_bass_beats_bdd901)
-                                                        MusicHapticsMode.VOCALS_ONLY -> localizationContext.getString(com.lastwave.app.R.string.ui_vocals_only_337845)
+                                                        MusicHapticsMode.WHOLE_SONG -> localizationContext.getString(com.lastwave.app.R.string.player_whole_song)
+                                                        MusicHapticsMode.BASS_AND_BEATS -> localizationContext.getString(com.lastwave.app.R.string.settings_haptics_mode_bass_and_beats_title)
+                                                        MusicHapticsMode.VOCALS_ONLY -> localizationContext.getString(com.lastwave.app.R.string.player_vocals_only)
                                                     },
                                                     style = MaterialTheme.typography.bodyLarge,
                                                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
@@ -857,9 +857,9 @@ internal fun AudioControlsSheet(
                                                 if (isSelected) {
                                                     Text(
                                                         text = when (mode) {
-                                                            MusicHapticsMode.WHOLE_SONG -> localizationContext.getString(com.lastwave.app.R.string.ui_full_range_taps_and_rhythmic_textures_5d149f)
-                                                            MusicHapticsMode.BASS_AND_BEATS -> localizationContext.getString(com.lastwave.app.R.string.ui_deep_bass_drum_hits_40_130_hz_95e5be)
-                                                            MusicHapticsMode.VOCALS_ONLY -> localizationContext.getString(com.lastwave.app.R.string.ui_lead_vocal_phrasing_300_3_200_hz_453af1)
+                                                            MusicHapticsMode.WHOLE_SONG -> localizationContext.getString(com.lastwave.app.R.string.player_full_range_taps_and_rhythmic_textures)
+                                                            MusicHapticsMode.BASS_AND_BEATS -> localizationContext.getString(com.lastwave.app.R.string.player_deep_bass_and_drum_hits_40_130_hz)
+                                                            MusicHapticsMode.VOCALS_ONLY -> localizationContext.getString(com.lastwave.app.R.string.player_lead_vocal_phrasing_300_3_200_hz)
                                                         },
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -875,7 +875,7 @@ internal fun AudioControlsSheet(
 
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_intensity_0ad6e4),
+                                text = localizationContext.getString(com.lastwave.app.R.string.player_intensity),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -927,9 +927,9 @@ internal fun AudioControlsSheet(
                             }
                             Text(
                                 text = when (hapticsConfig.intensity) {
-                                    MusicHapticsIntensity.LIGHT -> localizationContext.getString(com.lastwave.app.R.string.ui_subtle_pulses_for_relaxed_listening_558b38)
-                                    MusicHapticsIntensity.MEDIUM -> localizationContext.getString(com.lastwave.app.R.string.ui_balanced_pulses_for_everyday_listening_c5a27d)
-                                    MusicHapticsIntensity.STRONG -> localizationContext.getString(com.lastwave.app.R.string.ui_full_strength_pulses_for_bass_drops_cf4d9c)
+                                    MusicHapticsIntensity.LIGHT -> localizationContext.getString(com.lastwave.app.R.string.player_subtle_pulses_for_relaxed_listening)
+                                    MusicHapticsIntensity.MEDIUM -> localizationContext.getString(com.lastwave.app.R.string.player_balanced_pulses_for_everyday_listening)
+                                    MusicHapticsIntensity.STRONG -> localizationContext.getString(com.lastwave.app.R.string.player_full_strength_pulses_for_bass_drops)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -955,12 +955,12 @@ internal fun AudioControlsSheet(
                                     modifier = Modifier.padding(start = 12.dp).size(24.dp),
                                 )
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_engine_routing_ec62b3), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                    Text(localizationContext.getString(com.lastwave.app.R.string.player_engine_routing), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                                     Text(
                                         text = when (hapticsConfig.engineMode) {
-                                            MusicHapticsEngineMode.AUTO -> if (isHardwareAvailable) localizationContext.getString(com.lastwave.app.R.string.ui_native_for_whole_song_dsp_for_filters_c3b5b8) else localizationContext.getString(com.lastwave.app.R.string.ui_precision_dsp_active_38660c)
-                                            MusicHapticsEngineMode.DSP_PRECISION -> localizationContext.getString(com.lastwave.app.R.string.ui_precision_dsp_active_38660c)
-                                            MusicHapticsEngineMode.HARDWARE_NATIVE -> if (isHardwareAvailable) localizationContext.getString(com.lastwave.app.R.string.ui_android_native_haptics_b16753) else localizationContext.getString(com.lastwave.app.R.string.ui_hardware_unavailable_using_dsp_0f6f6d)
+                                            MusicHapticsEngineMode.AUTO -> if (isHardwareAvailable) localizationContext.getString(com.lastwave.app.R.string.player_native_for_whole_song_dsp_for_filters) else localizationContext.getString(com.lastwave.app.R.string.player_precision_dsp_active)
+                                            MusicHapticsEngineMode.DSP_PRECISION -> localizationContext.getString(com.lastwave.app.R.string.player_precision_dsp_active)
+                                            MusicHapticsEngineMode.HARDWARE_NATIVE -> if (isHardwareAvailable) localizationContext.getString(com.lastwave.app.R.string.player_android_native_haptics) else localizationContext.getString(com.lastwave.app.R.string.player_hardware_unavailable_using_dsp)
                                         },
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1005,12 +1005,12 @@ internal fun AudioControlsSheet(
                             )
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_pause_on_battery_saver_7a7b95),
+                                    localizationContext.getString(com.lastwave.app.R.string.player_pause_on_battery_saver),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Medium,
                                 )
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_suspend_haptics_to_save_power_c6d508),
+                                    localizationContext.getString(com.lastwave.app.R.string.player_suspend_haptics_to_save_power),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -1023,7 +1023,7 @@ internal fun AudioControlsSheet(
                                 thumbContent = if (hapticsConfig.pauseOnBatterySaver) {
                                     { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize)) }
                                 } else null,
-                                modifier = Modifier.semantics { contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_pause_on_battery_saver_7a7b95) },
+                                modifier = Modifier.semantics { contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_pause_on_battery_saver) },
                             )
                         }
                     }

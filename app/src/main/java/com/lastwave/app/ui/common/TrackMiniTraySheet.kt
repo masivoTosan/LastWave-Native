@@ -258,7 +258,7 @@ fun TrackMiniTraySheet(
                 if (!data.album.isNullOrBlank()) {
                     add { pos ->
                         val album = data.album
-                        MiniTrayRow(Icons.Rounded.Album, localizationContext.getString(com.lastwave.app.R.string.ui_go_to_album_e2d3b3), position = pos) {
+                        MiniTrayRow(Icons.Rounded.Album, localizationContext.getString(com.lastwave.app.R.string.common_go_to_album), position = pos) {
                             artistAlbumViewModel.openAlbum(album, data.artist)
                             onDismiss()
                         }
@@ -267,7 +267,7 @@ fun TrackMiniTraySheet(
                 // 7. Go to artist (one row per artist, like the full sheet)
                 for (art in splitArtists) {
                     add { pos ->
-                        MiniTrayRow(Icons.Rounded.Person, localizationContext.getString(com.lastwave.app.R.string.ui_go_to_artist_1_s_130128, (art).toString()), position = pos) {
+                        MiniTrayRow(Icons.Rounded.Person, localizationContext.getString(com.lastwave.app.R.string.common_go_to_artist_value, (art).toString()), position = pos) {
                             artistAlbumViewModel.openArtist(art)
                             onDismiss()
                         }

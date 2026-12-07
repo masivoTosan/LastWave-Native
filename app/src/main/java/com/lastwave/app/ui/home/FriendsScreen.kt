@@ -84,8 +84,8 @@ fun FriendsScreen(
         ExpressiveHeader(
             modifier = headerModifier,
             backdrop = headerBackdrop,
-            title = localizationContext.getString(com.lastwave.app.R.string.ui_friends_c11d5e),
-            subtitle = if (friends.isNotEmpty()) localizationContext.getString(com.lastwave.app.R.string.ui_long_press_a_friend_to_pin_a3c79d) else null,
+            title = localizationContext.getString(com.lastwave.app.R.string.home_friends),
+            subtitle = if (friends.isNotEmpty()) localizationContext.getString(com.lastwave.app.R.string.home_long_press_a_friend_to_pin) else null,
             onBack = onBack,
         )
             },
@@ -131,10 +131,10 @@ fun FriendsScreen(
             ) {
             when {
                 isLoading -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                    com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = localizationContext.getString(com.lastwave.app.R.string.ui_loading_friends_0e28dc))
+                    com.lastwave.app.ui.common.ExpressiveLoadingIndicator(message = localizationContext.getString(com.lastwave.app.R.string.home_loading_friends))
                 }
                 friends.isEmpty() -> Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_no_friends_found_on_this_last_fm_account_0509c0),
+                    localizationContext.getString(com.lastwave.app.R.string.home_no_friends_found_on_this_last_fm_account),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp),
@@ -144,8 +144,8 @@ fun FriendsScreen(
                     ExpressiveGroup(rowCount = rowCount) { index, position ->
                         if (isViewingFriend && index == 0) {
                             ExpressiveGroupTrackRow(
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_back_to_my_profile_333fa4),
-                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_view_your_own_data_again_5d8724),
+                                title = localizationContext.getString(com.lastwave.app.R.string.home_back_to_my_profile),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.home_view_your_own_data_again),
                                 position = position,
                                 onClick = {
                                     viewModel.returnToOwnProfile()

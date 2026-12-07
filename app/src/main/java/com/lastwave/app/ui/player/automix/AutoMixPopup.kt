@@ -304,7 +304,7 @@ internal fun AutoMixPopupHost(
                                 IconButton(onClick = ui::dismiss) {
                                     Icon(
                                         Icons.Rounded.Close,
-                                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_close_automix_716393),
+                                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_close_automix),
                                         tint = StudioContent.copy(alpha = 0.7f),
                                         modifier = Modifier.size(20.dp),
                                     )

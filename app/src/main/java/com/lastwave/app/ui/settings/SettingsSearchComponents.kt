@@ -479,7 +479,7 @@ internal fun SettingsSearchResultsList(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_setting_2_s_found_1e2fcd, (results.size).toString(), (if (results.size == 1) "" else "s").toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.settings_search_result_count, (results.size).toString(), (if (results.size == 1) "" else "s").toString()),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,

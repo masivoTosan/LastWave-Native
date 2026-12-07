@@ -108,7 +108,7 @@ private fun AppUpdateDialog(
                     Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_update_arrived_6c8cda), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(localizationContext.getString(com.lastwave.app.R.string.update_update_arrived), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         Text(
                             buildString {
                                 append("v${info.latestVersion}")
@@ -126,7 +126,7 @@ private fun AppUpdateDialog(
 
                 val linkColor = MaterialTheme.colorScheme.primary
                 val notes = remember(info.releaseNotes, linkColor) {
-                    releaseNotesText(info.releaseNotes.ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_no_release_notes_were_published_for_this_version_e1ec6c) }, linkColor)
+                    releaseNotesText(info.releaseNotes.ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.update_no_release_notes_were_published_for_this_version) }, linkColor)
                 }
                 Surface(
                     shape = RoundedCornerShape(16.dp),
@@ -160,7 +160,7 @@ private fun AppUpdateDialog(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = skipThisVersion, onCheckedChange = { skipThisVersion = it })
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_don_t_show_again_for_this_version_0f31ca), style = MaterialTheme.typography.bodyMedium)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.update_do_not_show_again_for_this_version), style = MaterialTheme.typography.bodyMedium)
                 }
 
                 Row(
@@ -169,7 +169,7 @@ private fun AppUpdateDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextButton(onClick = onOpenGitHub) { Text("GitHub") }
-                    TextButton(onClick = { onClose(skipThisVersion) }) { Text(localizationContext.getString(com.lastwave.app.R.string.ui_remind_me_later_bebc1c)) }
+                    TextButton(onClick = { onClose(skipThisVersion) }) { Text(localizationContext.getString(com.lastwave.app.R.string.update_remind_me_later)) }
                     val downloading = info.downloadProgress != null
                     Button(
                         onClick = if (downloading) onCancelDownload else onUpdate,
@@ -178,10 +178,10 @@ private fun AppUpdateDialog(
                     ) {
                         Text(
                             when {
-                                downloading -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_fca5fb64cf00, (info.downloadProgress).toString())
-                                info.isInstalling -> localizationContext.getString(com.lastwave.app.R.string.ui_installing_8d2788)
-                                info.readyToInstall -> localizationContext.getString(com.lastwave.app.R.string.ui_install_fd6c3e)
-                                else -> localizationContext.getString(com.lastwave.app.R.string.ui_update_now_c4cbac)
+                                downloading -> localizationContext.getString(com.lastwave.app.R.string.update_cancel_value_percent, (info.downloadProgress).toString())
+                                info.isInstalling -> localizationContext.getString(com.lastwave.app.R.string.update_installing)
+                                info.readyToInstall -> localizationContext.getString(com.lastwave.app.R.string.update_install)
+                                else -> localizationContext.getString(com.lastwave.app.R.string.update_update_now)
                             },
                         )
                     }

@@ -114,7 +114,7 @@ fun YouTubeLoginScreen(
         ) {
         ExpressiveHeader(
             title = localizationContext.getString(com.lastwave.app.R.string.settings_connect_yt),
-            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_sign_in_with_your_google_account_6049f9),
+            subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_sign_in_with_your_google_account),
             onBack = onBack,
             actions = {
                 FilledTonalIconButton(
@@ -278,7 +278,7 @@ fun YouTubeLoginScreen(
                             }
                         }
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_connected_c2f9b7),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_connected),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -314,7 +314,7 @@ fun YouTubeLoginScreen(
                     )
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_lastwave_never_sees_your_password_sign_in_happen_575dd0),
+                        localizationContext.getString(com.lastwave.app.R.string.youtube_login_password_privacy_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -348,7 +348,7 @@ fun YouTubeLoginScreen(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_cookie_login_92f196),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_cookie_login_title),
                             maxLines = 1,
                         )
                     }
@@ -375,7 +375,7 @@ fun YouTubeLoginScreen(
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_after_signing_in_or_connecting_cookies_you_ll_be_bf6a31),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_after_signing_in_or_connecting_cookies_you_ll_be_returned_here_automatically),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 )

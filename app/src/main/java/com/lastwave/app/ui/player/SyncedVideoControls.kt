@@ -166,13 +166,13 @@ internal fun VideoCandidatePickerDialog(
         VideoPickerUiState.Hidden -> Unit
         VideoPickerUiState.Loading -> AlertDialog(
             onDismissRequest = viewModel::dismissVideoPicker,
-            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_find_the_right_video_a3018c)) },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.player_find_the_right_video)) },
             text = {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(12.dp))
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_searching_youtube_for_1_s_bf29c8, (track.title).toString()))
+                        Text(localizationContext.getString(com.lastwave.app.R.string.player_searching_youtube_for_value, (track.title).toString()))
                     }
                     Spacer(Modifier.height(12.dp))
                     VideoLinkInput(
@@ -186,17 +186,17 @@ internal fun VideoCandidatePickerDialog(
         )
         is VideoPickerUiState.Error -> AlertDialog(
             onDismissRequest = viewModel::dismissVideoPicker,
-            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_video_search_failed_a31e57)) },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.player_video_search_failed)) },
             text = { Text(picker.message) },
             confirmButton = { TextButton(onClick = viewModel::dismissVideoPicker) { Text(localizationContext.getString(com.lastwave.app.R.string.pl_scrobble_auth_ok)) } },
         )
         is VideoPickerUiState.Results -> AlertDialog(
             onDismissRequest = viewModel::dismissVideoPicker,
-            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_choose_a_video_11124d)) },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.player_choose_a_video)) },
             text = {
                 Column {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_pick_the_correct_upload_for_1_s_your_choice_is_s_78b954, (track.title).toString()),
+                        localizationContext.getString(com.lastwave.app.R.string.player_pick_the_correct_upload_for_value_your_choice_is_saved_for_this_song, (track.title).toString()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -209,7 +209,7 @@ internal fun VideoCandidatePickerDialog(
                     Spacer(Modifier.height(4.dp))
                     if (picker.candidates.isEmpty()) {
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_no_likely_matches_found_paste_the_exact_youtube__724f3a),
+                            localizationContext.getString(com.lastwave.app.R.string.player_no_likely_matches_found_paste_the_exact_youtube_link_above),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     } else {
@@ -235,7 +235,7 @@ internal fun VideoCandidatePickerDialog(
                                             buildString {
                                                 append(candidate.channel)
                                                 candidate.durationSeconds?.let { append(" • ").append(formatTime(it * 1_000L)) }
-                                                append(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_likely_match_80eee9))
+                                                append(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_likely_match))
                                             },
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -274,17 +274,17 @@ internal fun VideoLinkInput(
             onValueChange = onVideoLinkChange,
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            label = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_youtube_video_link_or_id_df191e)) },
+            label = { Text(localizationContext.getString(com.lastwave.app.R.string.player_youtube_video_link_or_id)) },
             placeholder = { Text("https://youtu.be/…") },
             supportingText = {
-                Text(if (pastedVideoId == null) localizationContext.getString(com.lastwave.app.R.string.ui_paste_a_youtube_link_or_11_character_video_id_f94366) else localizationContext.getString(com.lastwave.app.R.string.ui_video_id_1_s_4b4f65, (pastedVideoId).toString()))
+                Text(if (pastedVideoId == null) localizationContext.getString(com.lastwave.app.R.string.player_paste_a_youtube_link_or_11_character_video_id) else localizationContext.getString(com.lastwave.app.R.string.player_video_id_value, (pastedVideoId).toString()))
             },
         )
         TextButton(
             onClick = onUseLink,
             enabled = pastedVideoId != null,
             modifier = Modifier.align(Alignment.End),
-        ) { Text(localizationContext.getString(com.lastwave.app.R.string.ui_use_this_link_92ec2b)) }
+        ) { Text(localizationContext.getString(com.lastwave.app.R.string.player_use_this_link)) }
     }
 }
 
@@ -394,7 +394,7 @@ internal fun VideoQualityDialog(
                 val isAutoSelected = selectedHeight == null || selectedHeight <= 0
                 QualityOptionRow(
                     label = stringResource(R.string.video_quality_auto_recommended),
-                    subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_best_for_smooth_sync_2f02cb, (bundle.defaultStream.displayQuality).toString()),
+                    subtitle = localizationContext.getString(com.lastwave.app.R.string.player_value_best_for_smooth_sync, (bundle.defaultStream.displayQuality).toString()),
                     isSelected = isAutoSelected,
                     onClick = {
                         onSelectQuality(null)
@@ -415,11 +415,11 @@ internal fun VideoQualityDialog(
                         val stream = bundle.availableStreams.firstOrNull { it.height == h }
                         val label = stream?.displayQuality ?: "${h}p"
                         val subtitle = when {
-                            h >= 2160 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_ultra_hd_4k_8141f1)
-                            h >= 1440 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_quad_hd_2k_1d3242)
-                            h >= 1080 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_full_hd_777e37)
-                            h >= 720 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_high_definition_627ef7)
-                            else -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_definition_a55bde)
+                            h >= 2160 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_ultra_hd_4k)
+                            h >= 1440 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_quad_hd_2k)
+                            h >= 1080 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_full_hd)
+                            h >= 720 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_high_definition)
+                            else -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_standard_definition)
                         }
                         QualityOptionRow(
                             label = label,

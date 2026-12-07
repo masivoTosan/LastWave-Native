@@ -216,9 +216,9 @@ internal fun DownloadFilterControls(
                 placeholder = {
                     Text(
                         when (selectedTab) {
-                            DownloadTab.SONGS -> localizationContext.getString(com.lastwave.app.R.string.ui_search_songs_artists_albums_54bb0c)
-                            DownloadTab.ARTISTS -> localizationContext.getString(com.lastwave.app.R.string.ui_search_downloaded_artists_cb16c9)
-                            DownloadTab.ALBUMS -> localizationContext.getString(com.lastwave.app.R.string.ui_search_downloaded_albums_1d92c6)
+                            DownloadTab.SONGS -> localizationContext.getString(com.lastwave.app.R.string.settings_search_songs_artists_albums)
+                            DownloadTab.ARTISTS -> localizationContext.getString(com.lastwave.app.R.string.settings_search_downloaded_artists)
+                            DownloadTab.ALBUMS -> localizationContext.getString(com.lastwave.app.R.string.settings_search_downloaded_albums)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1,

@@ -1194,7 +1194,7 @@ internal fun FullPlayer(
                             ) {
                                 Icon(
                                     if (currentTab != FullPlayerTab.NOW_PLAYING) Icons.Rounded.ArrowBack else Icons.Rounded.ExpandMore,
-                                    if (currentTab != FullPlayerTab.NOW_PLAYING) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_back_to_player_a153c9) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_a5a19fb93a92),
+                                    if (currentTab != FullPlayerTab.NOW_PLAYING) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_back_to_player) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_minimize_player),
                                     modifier = Modifier.size(26.dp),
                                 )
                             }
@@ -1225,9 +1225,9 @@ internal fun FullPlayer(
                             ) {
                                 Text(
                                     when (currentTab) {
-                                        FullPlayerTab.NOW_PLAYING -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_586fa7a8e5c4)
-                                        FullPlayerTab.LYRICS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_d034e658de60)
-                                        FullPlayerTab.QUEUE -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_b594f3f82099)
+                                        FullPlayerTab.NOW_PLAYING -> localizationContext.getString(com.lastwave.app.R.string.common_now_playing_heading)
+                                        FullPlayerTab.LYRICS -> localizationContext.getString(com.lastwave.app.R.string.player_lyrics)
+                                        FullPlayerTab.QUEUE -> localizationContext.getString(com.lastwave.app.R.string.player_playing_queue)
                                     },
                                     style = MaterialTheme.typography.labelMedium,
                                     color = if (isThemeLight) Color(0xFF222226) else Color.White.copy(alpha = 0.95f),
@@ -1289,7 +1289,7 @@ internal fun FullPlayer(
                                     ) {
                                         Icon(
                                             Icons.Rounded.FullscreenExit,
-                                            contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_review_270905be86),
+                                            contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_minimize_video_to_16_9),
                                             modifier = Modifier.size(22.dp),
                                         )
                                     }
@@ -2147,7 +2147,7 @@ internal fun FullPlayer(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_tap_to_retry_4f95ef),
+                                    localizationContext.getString(com.lastwave.app.R.string.player_tap_to_retry),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f),
                                 )
@@ -2156,7 +2156,7 @@ internal fun FullPlayer(
                                 onClick = hapticClick(action = player::clearError),
                                 modifier = Modifier.size(28.dp),
                             ) {
-                                Icon(Icons.Rounded.Close, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_dismiss_error_347aaa), modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.Close, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_dismiss_error), modifier = Modifier.size(18.dp))
                             }
                         }
                     }

@@ -154,7 +154,7 @@ fun VolumeSlider(
             ) {
                 Icon(
                     imageVector = if (displayFraction <= 0.001f) Icons.Rounded.VolumeMute else Icons.Rounded.VolumeDown,
-                    contentDescription = if (displayFraction <= 0.001f) localizationContext.getString(com.lastwave.app.R.string.ui_unmute_7044c3) else localizationContext.getString(com.lastwave.app.R.string.ui_mute_0f0973),
+                    contentDescription = if (displayFraction <= 0.001f) localizationContext.getString(com.lastwave.app.R.string.player_unmute) else localizationContext.getString(com.lastwave.app.R.string.player_mute),
                     tint = iconColor,
                     modifier = Modifier.size(20.dp),
                 )
@@ -264,7 +264,7 @@ fun VolumeSlider(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.VolumeUp,
-                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_max_volume_5bdfcc),
+                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_max_volume),
                     tint = iconColor,
                     modifier = Modifier.size(20.dp),
                 )

@@ -25,18 +25,18 @@ internal val Context.internalDirectDataStore: DataStore<Preferences> by preferen
 enum class UsbVolumeMode(val id: String, @androidx.annotation.StringRes val titleRes: Int, @androidx.annotation.StringRes val subtitleRes: Int) {
     AUTO(
         id = "auto",
-        titleRes = com.lastwave.app.R.string.ui_usb_3fb9c314d1de,
-        subtitleRes = com.lastwave.app.R.string.ui_usb_d9521aad52dc,
+        titleRes = com.lastwave.app.R.string.settings_usb_volume_auto_title,
+        subtitleRes = com.lastwave.app.R.string.settings_usb_volume_auto_desc,
     ),
     SOFTWARE(
         id = "software",
-        titleRes = com.lastwave.app.R.string.ui_usb_ca482873a59a,
+        titleRes = com.lastwave.app.R.string.settings_usb_volume_software_title,
         subtitleRes = com.lastwave.app.R.string.settings_force_sw_volume_on,
     ),
     FIXED(
         id = "fixed",
-        titleRes = com.lastwave.app.R.string.ui_usb_c9cd18535321,
-        subtitleRes = com.lastwave.app.R.string.ui_usb_a38bf17fbf8b,
+        titleRes = com.lastwave.app.R.string.settings_usb_volume_fixed_title,
+        subtitleRes = com.lastwave.app.R.string.settings_usb_volume_fixed_desc,
     ),
     ;
 

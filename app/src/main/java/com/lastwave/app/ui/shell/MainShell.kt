@@ -357,7 +357,7 @@ fun MainShell(
             },
             title = {
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_get_better_recommendations_a03e6e),
+                    text = localizationContext.getString(com.lastwave.app.R.string.profile_get_better_recommendations),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
@@ -365,7 +365,7 @@ fun MainShell(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_log_in_to_youtube_music_or_create_a_free_account_fb4572),
+                        text = localizationContext.getString(com.lastwave.app.R.string.youtube_login_personalization_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -382,7 +382,7 @@ fun MainShell(
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_don_t_show_again_d9afd5),
+                            text = localizationContext.getString(com.lastwave.app.R.string.profile_do_not_show_again),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
@@ -397,7 +397,7 @@ fun MainShell(
                     },
                     shapes = ButtonDefaults.shapes(),
                 ) {
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_take_me_to_yt_music_login_7e0c32))
+                    Text(localizationContext.getString(com.lastwave.app.R.string.profile_take_me_to_yt_music_login))
                 }
             },
             dismissButton = {
@@ -407,7 +407,7 @@ fun MainShell(
                         promptDismissedThisSession = true
                     },
                 ) {
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_ok_thanks_b3d641))
+                    Text(localizationContext.getString(com.lastwave.app.R.string.profile_ok_thanks))
                 }
             },
         )
@@ -660,7 +660,7 @@ fun MainShell(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_quick_actions_c40810),
+                        text = localizationContext.getString(com.lastwave.app.R.string.common_quick_actions),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -748,7 +748,7 @@ fun MainShell(
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(localizationContext.getString(com.lastwave.app.R.string.settings), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_app_preferences_and_audio_options_eaac9b), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.profile_app_preferences_and_audio_options), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -784,7 +784,7 @@ fun MainShell(
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(localizationContext.getString(com.lastwave.app.R.string.menu_quick_jam), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_listen_together_in_real_time_0a2db5), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.common_listen_together_in_real_time), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -819,8 +819,8 @@ fun MainShell(
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_listening_stats_a760b2), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_your_top_artists_tracks_recaps_d01d70), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.common_listening_stats), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.profile_your_top_artists_tracks_and_recaps), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -872,7 +872,7 @@ fun MainShell(
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(localizationContext.getString(com.lastwave.app.R.string.menu_cast_short), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_stream_to_tv_or_speaker_f06516), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.profile_stream_to_tv_or_speaker), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -1284,12 +1284,12 @@ private fun JoinSupportDialog(
                     }
                     Column {
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_join_support_35b43b),
+                            text = localizationContext.getString(com.lastwave.app.R.string.profile_join_support),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_connect_with_us_65ac13),
+                            text = localizationContext.getString(com.lastwave.app.R.string.profile_connect_with_us),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold,
@@ -1315,7 +1315,7 @@ private fun JoinSupportDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_get_real_time_assistance_report_bugs_discover_ne_37aa89),
+                    text = localizationContext.getString(com.lastwave.app.R.string.settings_community_support_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1349,7 +1349,7 @@ private fun JoinSupportDialog(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.Send,
-                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_material_you_channel_9c7649),
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.profile_material_you_channel),
                                     tint = Color(0xFF24A1DE),
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1357,7 +1357,7 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_material_you_apps_1673ab),
+                                text = localizationContext.getString(com.lastwave.app.R.string.profile_material_you_apps),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -1404,7 +1404,7 @@ private fun JoinSupportDialog(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.Send,
-                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_telegram_support_a1c9e5),
+                                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.profile_telegram_support),
                                     tint = Color(0xFF24A1DE),
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1412,13 +1412,13 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_clashprojects_support_4613e1),
+                                text = localizationContext.getString(com.lastwave.app.R.string.profile_clashprojects_support),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_clashprojects_on_telegram_3047ea),
+                                text = localizationContext.getString(com.lastwave.app.R.string.profile_clashprojects_on_telegram),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1467,13 +1467,13 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_lastwave_discord_21ea25),
+                                text = localizationContext.getString(com.lastwave.app.R.string.profile_lastwave_discord),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = localizationContext.getString(com.lastwave.app.R.string.ui_community_discussions_c65821),
+                                text = localizationContext.getString(com.lastwave.app.R.string.profile_community_and_discussions),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1518,7 +1518,7 @@ private fun openMaterialYouChannel(context: android.content.Context) {
         runCatching { context.startActivity(genericTgIntent); true }.getOrDefault(false) ||
         runCatching { context.startActivity(webIntent); true }.getOrDefault(false)
     if (!success) {
-        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_no_browser_or_telegram_app_available_524955), android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.profile_no_browser_or_telegram_app_available), android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1537,7 +1537,7 @@ private fun openTelegramSupport(context: android.content.Context) {
         runCatching { context.startActivity(genericTgIntent); true }.getOrDefault(false) ||
         runCatching { context.startActivity(webIntent); true }.getOrDefault(false)
     if (!success) {
-        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_no_browser_or_telegram_app_available_524955), android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.profile_no_browser_or_telegram_app_available), android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1547,6 +1547,6 @@ private fun openDiscordSupport(context: android.content.Context) {
     }
     val success = runCatching { context.startActivity(discordIntent); true }.getOrDefault(false)
     if (!success) {
-        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.ui_no_browser_available_to_open_link_2fd17a), android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.lastwave.app.util.AppLocaleManager.wrap(context).getString(com.lastwave.app.R.string.profile_no_browser_available_to_open_link), android.widget.Toast.LENGTH_SHORT).show()
     }
 }

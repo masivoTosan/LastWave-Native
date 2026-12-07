@@ -89,7 +89,7 @@ fun ListeningStatsScreen(
                 .adaptiveContentWidth(maxWidth = 860.dp),
             header = { headerModifier, headerBackdrop ->
                 ExpressiveHeader(
-                    title = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_listening_stats_a760b2),
+                    title = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_listening_stats),
                     subtitle = androidx.compose.ui.res.stringResource(state.selectedSource.labelRes),
                     onBack = onBack,
                     backdrop = headerBackdrop,
@@ -163,7 +163,7 @@ fun ListeningStatsScreen(
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SummaryStatCard(
-                            label = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_plays_a6bc73),
+                            label = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_plays),
                             value = (if (state.totalsAreLowerBounds) "≥" else "") + state.totalPlays,
                             modifier = Modifier.weight(1f),
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -251,7 +251,7 @@ fun ListeningStatsScreen(
                 if (state.timelineBars.isNotEmpty()) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_listening_timeline_88101f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            Text(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.stats_listening_timeline), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(listOf(TimelineMetric.PLAY_COUNT, TimelineMetric.LISTENING_TIME)) { metric ->
                                     StatsFilterChip(androidx.compose.ui.res.stringResource(metric.labelRes), state.selectedTimelineMetric == metric, onClick = {
@@ -298,11 +298,11 @@ fun ListeningStatsScreen(
                             Text("Session insights", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 HabitItemRow("Sessions", "${habits.totalSessions} (${habits.sessionsPerDay}/day)", Icons.Rounded.History, Modifier.weight(1f))
-                                HabitItemRow(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_avg_session_87fc8c), habits.avgSessionLabel, Icons.Rounded.Timer, Modifier.weight(1f))
+                                HabitItemRow(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.stats_average_session_short), habits.avgSessionLabel, Icons.Rounded.Timer, Modifier.weight(1f))
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 HabitItemRow("Longest", habits.longestSessionLabel, Icons.Rounded.TrendingUp, Modifier.weight(1f))
-                                HabitItemRow(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_best_day_d62946), "${habits.mostActiveDay} · ${habits.peakTimelineSlot}", Icons.Rounded.CalendarMonth, Modifier.weight(1f))
+                                HabitItemRow(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.stats_best_day), "${habits.mostActiveDay} · ${habits.peakTimelineSlot}", Icons.Rounded.CalendarMonth, Modifier.weight(1f))
                             }
                         }
                     }

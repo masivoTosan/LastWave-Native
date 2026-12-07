@@ -266,7 +266,7 @@ fun NewReleasesScreen(
                                     val subtitle = listOfNotNull(
                                         track.artist.takeIf(String::isNotBlank),
                                         track.album?.takeIf(String::isNotBlank),
-                                    ).joinToString(" \u2022 ").ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_new_release_69a2ac) }
+                                    ).joinToString(" \u2022 ").ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.new_releases_new_release) }
 
                                     ExpressiveGroupTrackRow(
                                         title = track.title,
@@ -357,7 +357,7 @@ fun NewReleasesScreen(
                                             contentAlignment = Alignment.Center,
                                         ) {
                                             Text(
-                                                localizationContext.getString(com.lastwave.app.R.string.ui_you_re_all_caught_up_65a724),
+                                                localizationContext.getString(com.lastwave.app.R.string.new_releases_you_re_all_caught_up),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )

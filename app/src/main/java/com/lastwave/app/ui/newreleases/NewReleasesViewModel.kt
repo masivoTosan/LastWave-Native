@@ -57,12 +57,12 @@ class NewReleasesViewModel @Inject constructor(
                 val tracks = repository.fetchInitialBatch()
                 _uiState.update { it.copy(isLoading = false, isRefreshing = false,
                     tracks = tracks, endReached = !repository.hasMore,
-                    error = if (tracks.isEmpty()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_no_new_releases_available_right_now_ba89a8) else null) }
+                    error = if (tracks.isEmpty()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.new_releases_no_new_releases_available_right_now) else null) }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 _uiState.update { it.copy(isLoading = false, isRefreshing = false,
-                    error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_new_releases_tap_retry_d67bae)) }
+                    error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.new_releases_could_not_load_new_releases_tap_retry)) }
             }
         }
     }
@@ -81,7 +81,7 @@ class NewReleasesViewModel @Inject constructor(
                 throw error
             } catch (error: Exception) {
                 _uiState.update { it.copy(isLoadingMore = false,
-                    error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_more_releases_tap_retry_4daa6f)) }
+                    error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.new_releases_could_not_load_more_releases_tap_retry)) }
             }
         }
     }

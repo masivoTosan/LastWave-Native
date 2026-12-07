@@ -116,11 +116,11 @@ fun ModulesScreen(
     if (showAddonDialog) {
         AlertDialog(
             onDismissRequest = { showAddonDialog = false },
-            title = { Text(if (editingAddonId == null) localizationContext.getString(com.lastwave.app.R.string.ui_add_streaming_addon_056a61) else localizationContext.getString(com.lastwave.app.R.string.ui_edit_streaming_addon_17e925)) },
+            title = { Text(if (editingAddonId == null) localizationContext.getString(com.lastwave.app.R.string.settings_add_streaming_addon) else localizationContext.getString(com.lastwave.app.R.string.settings_edit_streaming_addon)) },
             text = {
                 Column {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_enter_the_url_of_your_personal_addon_service_e_g_887706),
+                        localizationContext.getString(com.lastwave.app.R.string.mod_service_url_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -177,12 +177,12 @@ fun ModulesScreen(
             // --- Section 1: HTTP Addons ---
             item {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_streaming_addons_0af2dc),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_streaming_addons),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_take_requests_directly_from_personal_or_communit_333674),
+                    localizationContext.getString(com.lastwave.app.R.string.mod_parallel_sources_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -211,7 +211,7 @@ fun ModulesScreen(
                             Spacer(Modifier.width(14.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    addon.name.ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_http_addon_b91a5b) },
+                                    addon.name.ifBlank { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_http_addon) },
                                     fontWeight = FontWeight.Bold,
                                     style = MaterialTheme.typography.titleMedium,
                                 )
@@ -233,9 +233,9 @@ fun ModulesScreen(
                         val statusText = when (health) {
                             is AddonHealth.Ok -> health.info?.takeIf { it.isNotBlank() }
                                 ?.let { localizationContext.getString(com.lastwave.app.R.string.addon_active_connected_info, it) } ?: localizationContext.getString(com.lastwave.app.R.string.addon_active_connected)
-                            is AddonHealth.Unreachable -> localizationContext.getString(com.lastwave.app.R.string.ui_unreachable_1_s_87847a, health.reason)
-                            is AddonHealth.Rejected -> localizationContext.getString(com.lastwave.app.R.string.ui_rejected_1_s_a54c84, health.reason)
-                            null -> if (addon.enabled) localizationContext.getString(com.lastwave.app.R.string.ui_enabled_df174a) else localizationContext.getString(com.lastwave.app.R.string.ui_disabled_f4f447)
+                            is AddonHealth.Unreachable -> localizationContext.getString(com.lastwave.app.R.string.settings_unreachable_value, health.reason)
+                            is AddonHealth.Rejected -> localizationContext.getString(com.lastwave.app.R.string.settings_rejected_value, health.reason)
+                            null -> if (addon.enabled) localizationContext.getString(com.lastwave.app.R.string.settings_enabled) else localizationContext.getString(com.lastwave.app.R.string.settings_disabled)
                         }
                         val statusColor = when (health) {
                             is AddonHealth.Ok -> MaterialTheme.colorScheme.primary
@@ -377,12 +377,12 @@ fun ModulesScreen(
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
-                                localizationContext.getString(com.lastwave.app.R.string.ui_add_streaming_addon_056a61),
+                                localizationContext.getString(com.lastwave.app.R.string.settings_add_streaming_addon),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                if (httpAddons.isEmpty()) localizationContext.getString(com.lastwave.app.R.string.ui_connect_to_your_personal_or_custom_addon_server__d35be0) else localizationContext.getString(com.lastwave.app.R.string.ui_add_another_concurrent_streaming_addon_server_e2a4f8),
+                                if (httpAddons.isEmpty()) localizationContext.getString(com.lastwave.app.R.string.settings_connect_to_your_personal_or_custom_addon_server_url) else localizationContext.getString(com.lastwave.app.R.string.settings_add_another_concurrent_streaming_addon_server),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }

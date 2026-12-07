@@ -9,14 +9,14 @@
     <string name="player_buttons_mosaic_desc">Asymmetric rounded playback buttons</string>
     <string name="player_buttons_focus_desc">Compact tonal playback buttons</string>
     <string name="player_buttons_gallery_desc">Soft square playback buttons</string>
-    <string name="ui_review_270905be86">Minimize video to 16:9</string>
-    <string name="ui_review_e49578edcf">Accent color</string>
-    <string name="ui_review_e920dc691a">%1$s · presets and custom colors</string>
-    <string name="ui_review_2cd9114184">%1$s (%2$s)</string>
-    <string name="ui_review_1e43e14610">Import Last.fm scrobbles into ListenBrainz</string>
-    <string name="ui_review_0e01e72043">Mini lyrics</string>
-    <string name="ui_review_61e1a4fb70">Show the current synced lyric line above the song title</string>
-    <string name="ui_review_9fa9d684e8">Show When Paused</string>
-    <string name="ui_review_b923fe797b">Keep a Paused card on your Discord profile for up to 10 minutes</string>
-    <string name="ui_review_826c17f0d8">%1$s active days this week · %2$sd streak</string>
+    <string name="player_minimize_video_to_16_9">Minimize video to 16:9</string>
+    <string name="settings_accent_color_label">Accent color</string>
+    <string name="settings_value_presets_and_custom_colors">%1$s · presets and custom colors</string>
+    <string name="settings_value_with_detail">%1$s (%2$s)</string>
+    <string name="settings_import_last_fm_scrobbles_into_listenbrainz">Import Last.fm scrobbles into ListenBrainz</string>
+    <string name="settings_mini_lyrics">Mini lyrics</string>
+    <string name="settings_show_the_current_synced_lyric_line_above_the_song_title">Show the current synced lyric line above the song title</string>
+    <string name="settings_show_when_paused">Show When Paused</string>
+    <string name="settings_keep_a_paused_card_on_your_discord_profile_for_up_to_10_minutes">Keep a Paused card on your Discord profile for up to 10 minutes</string>
+    <string name="stats_weekly_active_days_streak">%1$s active days this week · %2$sd streak</string>
 </resources>

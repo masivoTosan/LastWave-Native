@@ -185,7 +185,7 @@ internal fun ActiveDownloadCard(
                     )
                     Text(
                         text = if (download.isWaitingForConnection) {
-                            localizationContext.getString(com.lastwave.app.R.string.ui_latest_ed0414b11c23, (download.artist).toString(), (download.progressPercent).toString())
+                            localizationContext.getString(com.lastwave.app.R.string.settings_value_waiting_for_connection_value_percent_saved, (download.artist).toString(), (download.progressPercent).toString())
                         } else {
                             "${download.artist} \u2022 ${download.formatBadge} \u2022 ${download.progressPercent}%"
                         },

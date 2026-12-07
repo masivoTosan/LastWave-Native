@@ -267,13 +267,13 @@ fun DownloadsScreen(
             }
 
             val headerTitle = when (currentSubView) {
-                is DownloadSubView.Root -> localizationContext.getString(com.lastwave.app.R.string.ui_downloads_a862c2)
+                is DownloadSubView.Root -> localizationContext.getString(com.lastwave.app.R.string.common_downloads)
                 is DownloadSubView.ArtistDetail -> currentSubView.artistName
                 is DownloadSubView.AlbumDetail -> currentSubView.albumTitle
             }
 
             val headerSubtitle = when (currentSubView) {
-                is DownloadSubView.Root -> localizationContext.getString(com.lastwave.app.R.string.ui_extra_c93e6ff593, (tracks.size).toString(), (artists.size).toString(), (totalSizeText).toString())
+                is DownloadSubView.Root -> localizationContext.getString(com.lastwave.app.R.string.dl_song_artist_storage_summary, (tracks.size).toString(), (artists.size).toString(), (totalSizeText).toString())
                 is DownloadSubView.ArtistDetail -> {
                     val aTracks = tracks.filter {
                         it.artist.equals(currentSubView.artistName, ignoreCase = true) ||

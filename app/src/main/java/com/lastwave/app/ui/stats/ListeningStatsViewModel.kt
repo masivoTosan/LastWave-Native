@@ -706,7 +706,7 @@ class ListeningStatsViewModel @Inject constructor(
             ConsistencyScoreData(
                 score = rawScore,
                 rating = rating,
-                subtitle = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_review_826c17f0d8, (recentActiveDays).toString(), (streak).toString()),
+                subtitle = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.stats_weekly_active_days_streak, (recentActiveDays).toString(), (streak).toString()),
                 avgSessionMinutes = avgMin,
                 activeDaysThisWeek = recentActiveDays,
                 streakDays = streak,

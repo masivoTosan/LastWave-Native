@@ -72,7 +72,7 @@ fun ShelfFeaturedCard(
         modifier.width(cardWidth).aspectRatio(1f).clip(RoundedCornerShape(8.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .cardPressable(onClick = onClick, onLongClick = onLongClick)
-            .semantics { contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_play_1_s_2_s_4714b6, (title).toString(), (artist).toString()) },
+            .semantics { contentDescription = localizationContext.getString(com.lastwave.app.R.string.feed_play_value_value, (title).toString(), (artist).toString()) },
     ) {
         Icon(fallbackIcon, null, Modifier.size(64.dp).align(Alignment.Center),
             tint = MaterialTheme.colorScheme.onSurfaceVariant)

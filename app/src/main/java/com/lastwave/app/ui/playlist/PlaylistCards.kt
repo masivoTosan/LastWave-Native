@@ -472,8 +472,8 @@ internal fun DownloadsHeroCard(
     val localizationContext = androidx.compose.ui.platform.LocalContext.current
 
     LibraryHeroCard(
-        title = localizationContext.getString(com.lastwave.app.R.string.ui_downloads_a862c2),
-        subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else localizationContext.getString(com.lastwave.app.R.string.ui_0_tracks_5ab8a8),
+        title = localizationContext.getString(com.lastwave.app.R.string.common_downloads),
+        subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else localizationContext.getString(com.lastwave.app.R.string.pl_no_tracks),
         icon = Icons.Rounded.Download,
         shape = shape,
         onClick = onClick,
@@ -495,7 +495,7 @@ internal fun LocalSongsHeroCard(
 
     val isThisPlaylistPlaying = isPlaying && playbackSource == playlist.title
     LibraryHeroCard(
-        title = localizationContext.getString(com.lastwave.app.R.string.ui_local_songs_350153),
+        title = localizationContext.getString(com.lastwave.app.R.string.pl_local_songs),
         subtitle = if (playlist.tracks.isNotEmpty()) {
             stringResource(R.string.pd_track_count, playlist.tracks.size)
         } else {

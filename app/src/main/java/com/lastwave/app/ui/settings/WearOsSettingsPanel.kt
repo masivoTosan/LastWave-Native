@@ -60,7 +60,7 @@ internal fun WearOsSettingsPanel(viewModel: SettingsViewModel) {
                             Checkbox(checked = checked, onCheckedChange = null)
                             Column(Modifier.weight(1f)) {
                                 Text(item.title, style = MaterialTheme.typography.bodyLarge)
-                                Text(localizationContext.getString(com.lastwave.app.R.string.ui_1_s_tracks_aece60, (item.trackCount).toString()), style = MaterialTheme.typography.bodySmall,
+                                Text(localizationContext.getString(com.lastwave.app.R.string.common_value_tracks, (item.trackCount).toString()), style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }

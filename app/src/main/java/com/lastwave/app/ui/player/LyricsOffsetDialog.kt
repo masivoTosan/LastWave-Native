@@ -46,12 +46,12 @@ fun LyricsOffsetDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_nudges_the_highlight_when_a_provider_s_timestamp_e220e6),
+                    localizationContext.getString(com.lastwave.app.R.string.lyrics_offset_adjustment_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    if (draftMs == 0L) localizationContext.getString(com.lastwave.app.R.string.ui_latest_256c50b22bf6) else "${if (draftMs > 0) "+" else ""}$draftMs ms",
+                    if (draftMs == 0L) localizationContext.getString(com.lastwave.app.R.string.player_timing_offset_off) else "${if (draftMs > 0) "+" else ""}$draftMs ms",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )

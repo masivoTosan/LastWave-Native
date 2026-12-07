@@ -287,7 +287,7 @@ internal fun AccentPresetGrid(
             row.forEach { preset ->
                 if (preset == null) {
                     ColorTile(
-                        label = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_c5c5533844c5),
+                        label = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_mono),
                         selected = monoSelected,
                         modifier = Modifier.weight(1f),
                         onClick = onPickMono,

@@ -62,7 +62,7 @@ fun LyricsStyleDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_style_635601),
+                        text = localizationContext.getString(com.lastwave.app.R.string.common_lyrics_style),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,

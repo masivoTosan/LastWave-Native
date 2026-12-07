@@ -248,9 +248,9 @@ internal fun formatTimer(context: android.content.Context, totalSeconds: Long): 
     val m = (totalSeconds % 3600) / 60
     val s = totalSeconds % 60
     return when {
-        d > 0 -> context.getString(com.lastwave.app.R.string.ui_1_sd_2_sh_3_sm_0bde2a, d, h, m)
-        h > 0 -> context.getString(com.lastwave.app.R.string.ui_1_sh_2_sm_3_ss_b61806, h, m, s)
-        else -> context.getString(com.lastwave.app.R.string.ui_1_sm_2_ss_99d2fa, m, s)
+        d > 0 -> context.getString(com.lastwave.app.R.string.home_duration_days_hours_minutes, d, h, m)
+        h > 0 -> context.getString(com.lastwave.app.R.string.home_duration_hours_minutes_seconds, h, m, s)
+        else -> context.getString(com.lastwave.app.R.string.home_duration_minutes_seconds, m, s)
     }
 }
 
@@ -346,7 +346,7 @@ internal fun MixHeader(sortMode: HomeSortMode, onSortModeChange: (HomeSortMode) 
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
-            localizationContext.getString(com.lastwave.app.R.string.ui_list_a1fffa),
+            localizationContext.getString(com.lastwave.app.R.string.home_list),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.align(Alignment.CenterVertically),
@@ -411,15 +411,15 @@ internal fun MixHeader(sortMode: HomeSortMode, onSortModeChange: (HomeSortMode) 
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSortModeChange(HomeSortMode.RECENT); menuOpen = false
                 }
-                SortOption(Icons.Rounded.BarChart, localizationContext.getString(com.lastwave.app.R.string.ui_most_played_e70fff), sortMode == HomeSortMode.MOST_PLAYED) {
+                SortOption(Icons.Rounded.BarChart, localizationContext.getString(com.lastwave.app.R.string.home_most_played), sortMode == HomeSortMode.MOST_PLAYED) {
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSortModeChange(HomeSortMode.MOST_PLAYED); menuOpen = false
                 }
-                SortOption(Icons.Rounded.DateRange, localizationContext.getString(com.lastwave.app.R.string.ui_last_7_days_652292), sortMode == HomeSortMode.LAST_7_DAYS) {
+                SortOption(Icons.Rounded.DateRange, localizationContext.getString(com.lastwave.app.R.string.home_last_7_days), sortMode == HomeSortMode.LAST_7_DAYS) {
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSortModeChange(HomeSortMode.LAST_7_DAYS); menuOpen = false
                 }
-                SortOption(Icons.Rounded.CalendarMonth, localizationContext.getString(com.lastwave.app.R.string.ui_last_30_days_611886), sortMode == HomeSortMode.LAST_30_DAYS) {
+                SortOption(Icons.Rounded.CalendarMonth, localizationContext.getString(com.lastwave.app.R.string.home_last_30_days), sortMode == HomeSortMode.LAST_30_DAYS) {
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSortModeChange(HomeSortMode.LAST_30_DAYS); menuOpen = false
                 }
@@ -427,7 +427,7 @@ internal fun MixHeader(sortMode: HomeSortMode, onSortModeChange: (HomeSortMode) 
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSortModeChange(HomeSortMode.TOP_ARTISTS); menuOpen = false
                 }
-                SortOption(Icons.Rounded.Album, localizationContext.getString(com.lastwave.app.R.string.ui_top_albums_0db744), sortMode == HomeSortMode.TOP_ALBUMS) {
+                SortOption(Icons.Rounded.Album, localizationContext.getString(com.lastwave.app.R.string.home_top_albums), sortMode == HomeSortMode.TOP_ALBUMS) {
                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSortModeChange(HomeSortMode.TOP_ALBUMS); menuOpen = false
                 }

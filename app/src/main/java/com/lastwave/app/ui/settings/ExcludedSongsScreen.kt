@@ -95,7 +95,7 @@ fun ExcludedSongsScreen(
             modifier = headerModifier,
             backdrop = headerBackdrop,
             title = localizationContext.getString(com.lastwave.app.R.string.settings_excluded_songs),
-            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_song_2_s_hidden_from_recommendations_e827c6, (exclusions.size).toString(), (if (exclusions.size == 1) "" else "s").toString()),
+            subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_value_song_value_hidden_from_recommendations, (exclusions.size).toString(), (if (exclusions.size == 1) "" else "s").toString()),
             onBack = onBack,
         )
             },
@@ -126,12 +126,12 @@ fun ExcludedSongsScreen(
                         }
                     }
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_no_excluded_songs_e4d528),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_no_excluded_songs),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_songs_you_mark_don_t_recommend_again_will_appear_f982ef),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_excluded_songs_empty_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -171,10 +171,10 @@ private fun ExcludedSongRow(
 
     val legacyParts = exclusion.trackKey.split('|', limit = 2)
     val title = exclusion.trackName.ifBlank {
-        legacyParts.firstOrNull().orEmpty().legacyDisplayName(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_unknown_song_840fc7))
+        legacyParts.firstOrNull().orEmpty().legacyDisplayName(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_unknown_song))
     }
     val artist = exclusion.artistName.ifBlank {
-        legacyParts.getOrNull(1).orEmpty().legacyDisplayName(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_unknown_artist_9566f8))
+        legacyParts.getOrNull(1).orEmpty().legacyDisplayName(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_unknown_artist))
     }
     val date = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
         .format(Date(exclusion.excludedAtMillis))
@@ -210,7 +210,7 @@ private fun ExcludedSongRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_93c1cb0e52c2, (artist).toString(), (date).toString()),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_value_excluded_value, (artist).toString(), (date).toString()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

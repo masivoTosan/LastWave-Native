@@ -88,7 +88,7 @@ class PodcastsViewModel @Inject constructor(
                         isLoading = false,
                         isRefreshing = false,
                         shelves = shelves,
-                        error = if (shelves.isEmpty()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_no_podcasts_available_right_now_13f9e9) else null,
+                        error = if (shelves.isEmpty()) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.podcast_no_podcasts_available_right_now) else null,
                     )
                 }
             } catch (cancellation: CancellationException) {
@@ -98,7 +98,7 @@ class PodcastsViewModel @Inject constructor(
                     it.copy(
                         isLoading = false,
                         isRefreshing = false,
-                        error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_podcasts_tap_retry_f29b6f),
+                        error = error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.podcast_could_not_load_podcasts_tap_retry),
                     )
                 }
             }

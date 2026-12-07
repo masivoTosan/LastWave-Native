@@ -88,7 +88,7 @@ fun LoginScreen(
                 restoreReadError = null
                 onRestoreBackupAndSignIn(it)
             }.onFailure {
-                restoreReadError = it.message ?: localizationContext.getString(com.lastwave.app.R.string.ui_could_not_read_this_backup_779200)
+                restoreReadError = it.message ?: localizationContext.getString(com.lastwave.app.R.string.auth_could_not_read_this_backup)
             }
         }
     }

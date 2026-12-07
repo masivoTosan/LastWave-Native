@@ -402,7 +402,7 @@ fun PlaylistScreen(
                     onValueChange = { searchQuery = it },
                     placeholder = {
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_search_playlists_d8a78e),
+                            localizationContext.getString(com.lastwave.app.R.string.pl_search_playlists),
                             style = MaterialTheme.typography.bodyMedium,
                             maxLines = 1,
                         )
@@ -587,7 +587,7 @@ fun PlaylistScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Text(
-                                        localizationContext.getString(com.lastwave.app.R.string.ui_playlist_saved_5b33dd),
+                                        localizationContext.getString(com.lastwave.app.R.string.pl_playlist_saved),
                                         modifier = Modifier.padding(14.dp),
                                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                                         fontWeight = FontWeight.Medium,

@@ -755,7 +755,7 @@ fun SettingsScreen(
                     null, SettingsTab.ROOT -> {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_482968d49ded))
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_collaboration_and_social))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
                                         icon = Icons.Rounded.Group,
@@ -763,7 +763,7 @@ fun SettingsScreen(
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                         title = stringResource(R.string.settings_jam_title),
                                         subtitle = if (jamUiState.isConnected) {
-                                            localizationContext.getString(com.lastwave.app.R.string.ui_in_session_1_s_2_s_listening_together_19841b, (jamUiState.roomCode).toString(), (jamUiState.participants.size).toString())
+                                            localizationContext.getString(com.lastwave.app.R.string.settings_in_session_value_value_listening_together, (jamUiState.roomCode).toString(), (jamUiState.participants.size).toString())
                                         } else {
                                             stringResource(R.string.settings_jam_sub)
                                         },
@@ -776,7 +776,7 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_services_add_ons_efd5ed))
+                                SectionLabel(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_services_and_add_ons))
                                 SettingsGroup(rowCount = 3) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -814,7 +814,7 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_playback_ui_b8b96f))
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_playback_and_ui))
                                 SettingsGroup(rowCount = 3) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -842,7 +842,7 @@ fun SettingsScreen(
                                             title = stringResource(R.string.set_cat_lib),
                                             subtitle = run {
                                                 val count = downloadCount
-                                                if (count > 0) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_0fcfa495c0e4, (count).toString()) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_cat_lib_sub)
+                                                if (count > 0) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_value_songs_downloaded_imports_home_layout, (count).toString()) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_cat_lib_sub)
                                             },
                                             onClick = { activeTab = SettingsTab.LIBRARY },
                                             position = position,
@@ -854,7 +854,7 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_system_about_178f7b))
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_system_and_about))
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -871,7 +871,7 @@ fun SettingsScreen(
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.set_cat_about),
-                                            subtitle = if (updateInfo.isUpdateAvailable) localizationContext.getString(com.lastwave.app.R.string.ui_update_available_1_s_v_2_s_21d820, (updateInfo.latestVersion).toString(), (appVersionName(context)).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_15ae61e92cd1, (appVersionName(context)).toString()),
+                                            subtitle = if (updateInfo.isUpdateAvailable) localizationContext.getString(com.lastwave.app.R.string.settings_update_available_value_v_value, (updateInfo.latestVersion).toString(), (appVersionName(context)).toString()) else localizationContext.getString(com.lastwave.app.R.string.settings_v_value_language_community_source_code, (appVersionName(context)).toString()),
                                             onClick = { activeTab = SettingsTab.ABOUT },
                                             position = position,
                                         )
@@ -957,14 +957,14 @@ fun SettingsScreen(
                     val cellularQualitySubtitle = streamingQualityLabel(misc.cellularStreamingQuality)
                     val downloadQualitySubtitle = when (misc.downloadQuality) {
                         DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME -> stringResource(R.string.settings_download_quality_select)
-                        28 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_dolby_atmos_spatial_immersive_audio_2f5f0a)
-                        27 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_24_bit_192_khz_flac_ac7214)
-                        7 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_24_bit_96_khz_flac_16a8a0)
-                        6 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_cd_lossless_16_bit_44_1_khz_flac_619436)
-                        5 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_320_kbps_mp3_641dd6)
-                        4 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_data_saver_96_kbps_he_aac_d57fc0)
+                        28 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_dolby_atmos_spatial_immersive_audio)
+                        27 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_hi_res_24_bit_192_khz_flac)
+                        7 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_hi_res_24_bit_96_khz_flac)
+                        6 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_cd_lossless_16_bit_44_1_khz_flac)
+                        5 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_standard_320_kbps_mp3)
+                        4 -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_data_saver_96_kbps_he_aac)
                         -1 -> "YouTube Music (AAC / Opus)"
-                        else -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_24_bit_192_khz_flac_ac7214)
+                        else -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_hi_res_24_bit_192_khz_flac)
                     }
 
                     val isIgnored = BatteryOptimizationHelper.isIgnoringBatteryOptimizations(context)
@@ -974,7 +974,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.Wifi,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_wi_fi_streaming_quality_a32d59),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_wifi_streaming_quality_label),
                                 subtitle = wifiQualitySubtitle,
                                 onClick = {
                                     editingCellularQuality = false
@@ -989,7 +989,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.SignalCellularAlt,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_cellular_streaming_quality_5d5aaa),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_cellular_streaming_quality_label),
                                 subtitle = cellularQualitySubtitle,
                                 onClick = {
                                     editingCellularQuality = true
@@ -1005,7 +1005,7 @@ fun SettingsScreen(
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_download_quality),
-                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_lossless_youtube_e14ac2, (downloadQualitySubtitle).toString()),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_value_lossless_and_youtube, (downloadQualitySubtitle).toString()),
                                 onClick = { showDownloadQualityDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.download_quality"),
@@ -1016,7 +1016,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.HighQuality,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_playback_start_c39d34),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_playback_start),
                                 subtitle = androidx.compose.ui.res.stringResource(misc.hiResStart.titleRes),
                                 onClick = { showHiResStartDialog = true },
                                 position = position,
@@ -1029,15 +1029,15 @@ fun SettingsScreen(
                                 icon = QualityGlyphs.AutoMix,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_automix_b42afb),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_automix),
                                 subtitle = if (hfSettings.autoMixEnabled) {
                                     if (hfSettings.durationMode == com.lastwave.app.playback.automix.api.TransitionDurationMode.AUTO) {
-                                        localizationContext.getString(com.lastwave.app.R.string.ui_active_phrase_matched_transition_auto_c98cb5)
+                                        localizationContext.getString(com.lastwave.app.R.string.settings_active_phrase_matched_transition_auto)
                                     } else {
-                                        localizationContext.getString(com.lastwave.app.R.string.ui_active_custom_dj_blend_1_ss_acad23, (hfSettings.targetDurationSeconds).toString())
+                                        localizationContext.getString(com.lastwave.app.R.string.settings_active_custom_dj_blend_value_s, (hfSettings.targetDurationSeconds).toString())
                                     }
                                 } else {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_beat_matched_mixes_when_the_songs_allow_clean_fa_6b4ef9)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_beat_matched_mixes_when_the_songs_allow_clean_fades_when_not)
                                 },
                                 checked = hfSettings.autoMixEnabled,
                                 onCheckedChange = viewModel::setAutoMixEnabled,
@@ -1060,11 +1060,11 @@ fun SettingsScreen(
                                 icon = QualityGlyphs.MusicHaptics,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_music_haptics_8787ab),
+                                title = localizationContext.getString(com.lastwave.app.R.string.common_music_haptics),
                                 subtitle = if (misc.musicHapticsEnabled) {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_physical_rhythm_synchronization_via_phone_s_hapt_65e538)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_physical_rhythm_synchronization_via_phone_s_haptic_motor_active)
                                 } else {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_physical_rhythm_synchronization_via_phone_s_hapt_3c49e1)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_physical_rhythm_synchronization_via_phone_s_haptic_motor)
                                 },
                                 checked = misc.musicHapticsEnabled,
                                 onCheckedChange = viewModel::setMusicHapticsEnabled,
@@ -1077,11 +1077,11 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.QueuePlayNext,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_autoplay_similar_songs_bde9eb),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_autoplay_similar_songs),
                                 subtitle = if (misc.autoplaySimilarEnabled) {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_when_the_queue_ends_keep_playing_similar_songs_0f8b69)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_when_the_queue_ends_keep_playing_similar_songs)
                                 } else {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_stop_when_the_queue_ends_nothing_is_added_automa_2fadbb)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_stop_when_the_queue_ends_nothing_is_added_automatically)
                                 } ,
                                 checked = misc.autoplaySimilarEnabled,
                                 onCheckedChange = viewModel::setAutoplaySimilarEnabled,
@@ -1095,9 +1095,9 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_crossfade),
                                 subtitle = if (misc.crossfadeEnabled && misc.isBitPerfectEnabled) {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_paused_while_bit_perfect_is_enabled_afc9b1)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_paused_while_bit_perfect_is_enabled)
                                 } else if (misc.crossfadeEnabled) {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_smooth_transition_between_tracks_1_s_sec_39d1d4, (misc.crossfadeSeconds).toString())
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_smooth_transition_between_tracks_value_sec, (misc.crossfadeSeconds).toString())
                                 } else {
                                     localizationContext.getString(com.lastwave.app.R.string.settings_crossfade_sub)
                                 },
@@ -1170,7 +1170,7 @@ fun SettingsScreen(
 
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_7fd0256f177b))
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_output_and_loudness))
                     val loudnessSubtitle = when (loudness.mode) {
                         LoudnessMode.TRACK -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_loud_row_track)
                         LoudnessMode.ALBUM -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.set_loud_row_album)
@@ -1276,7 +1276,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.VolumeDown,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_4c9c90c2c904),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_usb_dac_volume_mode),
                                 subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(usbVolumeMode.titleRes)).toString(), (androidx.compose.ui.res.stringResource(usbVolumeMode.subtitleRes)).toString()),
                                 onClick = { showUsbVolumeModeDialog = true },
                                 position = position,
@@ -1326,8 +1326,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.Tune,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_479895a85e7b),
-                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(misc.dsdOutputMode.titleRes)).toString(), (if (misc.dsdOutputMode == com.lastwave.app.data.local.DsdOutputMode.NATIVE) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_ea1000a5770a) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_27011e6ad3dc)).toString()),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_dsd_output_mode),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (androidx.compose.ui.res.stringResource(misc.dsdOutputMode.titleRes)).toString(), (if (misc.dsdOutputMode == com.lastwave.app.data.local.DsdOutputMode.NATIVE) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_direct_bit_perfect_stream_to_usb_dacs) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_decimate_to_32_bit_float_pcm)).toString()),
                                 onClick = { showDsdOutputModeDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.dsd_output_mode"),
@@ -1473,8 +1473,8 @@ fun SettingsScreen(
                                         icon = Icons.Rounded.ColorLens,
                                         iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        title = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_review_e49578edcf),
-                                        subtitle = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_review_e920dc691a, (theme?.accentColorHex ?: "#006B58").toString()),
+                                        title = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_accent_color_label),
+                                        subtitle = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_value_presets_and_custom_colors, (theme?.accentColorHex ?: "#006B58").toString()),
                                         onClick = { activeTab = SettingsTab.ACCENT },
                                         position = position,
                                         isHighlighted = highlightedSettingId == "appearance.accent_preset",
@@ -1562,7 +1562,7 @@ fun SettingsScreen(
                     SettingsTab.LYRICS -> {
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_2fe452fd06a0))
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_lyrics_and_sync))
                     SettingsGroup(rowCount = 8) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
@@ -1579,7 +1579,7 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_style_635601),
+                                title = localizationContext.getString(com.lastwave.app.R.string.common_lyrics_style),
                                 subtitle = androidx.compose.ui.res.stringResource(misc.lyricsStyle.displayNameRes),
                                 onClick = { showLyricsStyleDialog = true },
                                 position = position,
@@ -1591,9 +1591,9 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = localizationContext.getString(com.lastwave.app.R.string.set_lyrics_wbw),
                                 subtitle = if (misc.wordByWordLyrics) {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_9b7ae0beb2dd)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_real_time_syllable_sync_and_karaoke_highlight)
                                 } else {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_c634047d799a)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_line_by_line_synced_lyrics)
                                 },
                                 checked = misc.wordByWordLyrics,
                                 onCheckedChange = viewModel::setWordByWordLyrics,
@@ -1604,8 +1604,8 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.FormatListBulleted,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_4eeda7b1a898),
-                                subtitle = if (misc.lyricsCentered) localizationContext.getString(com.lastwave.app.R.string.ui_latest_3ba28b28fd9e) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_2e4ab7c64222),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_lyrics_center_alignment_label),
+                                subtitle = if (misc.lyricsCentered) localizationContext.getString(com.lastwave.app.R.string.settings_centered_on_screen) else localizationContext.getString(com.lastwave.app.R.string.settings_aligned_by_singer_side),
                                 checked = misc.lyricsCentered,
                                 onCheckedChange = viewModel::setLyricsCentered,
                                 position = position,
@@ -1674,7 +1674,7 @@ fun SettingsScreen(
             }
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_final_1dd5399ba3e7))
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_display_and_offline))
                     SettingsGroup(rowCount = 5) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
@@ -1758,14 +1758,14 @@ fun SettingsScreen(
                     SettingsTab.NOW_PLAYING -> {
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_final_0fc1dcf5a57f))
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_background_and_colors))
                     SettingsGroup(rowCount = 4) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
                                 icon = Icons.Rounded.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_69f370bcacff),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_now_playing_background),
                                 subtitle = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (localizationContext.getString(misc.nowPlayingBackgroundStyle.titleRes)).toString(), (localizationContext.getString(misc.nowPlayingBackgroundStyle.subtitleRes)).toString()),
                                 onClick = { showNowPlayingBackgroundDialog = true },
                                 position = position,
@@ -1775,10 +1775,10 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.ColorLens,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_latest_e92af859e5da),
+                                title = localizationContext.getString(com.lastwave.app.R.string.player_background_monet_dynamic_title),
                                 subtitle = when (misc.nowPlayingMonetMode) {
                                     com.lastwave.app.data.local.NowPlayingMonetMode.CUSTOM ->
-                                        com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_review_2cd9114184, (localizationContext.getString(misc.nowPlayingMonetMode.titleRes)).toString(), (misc.nowPlayingMonetColorHex).toString())
+                                        com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_value_with_detail, (localizationContext.getString(misc.nowPlayingMonetMode.titleRes)).toString(), (misc.nowPlayingMonetColorHex).toString())
                                     else -> localizationContext.getString(misc.nowPlayingMonetMode.titleRes)
                                 },
                                 onClick = { showNowPlayingMonetDialog = true },
@@ -1816,7 +1816,7 @@ fun SettingsScreen(
             }
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_1ea53587ab9e))
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_controls_and_layout))
                     SettingsGroup(rowCount = 4) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
@@ -1846,11 +1846,11 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = localizationContext.getString(com.lastwave.app.R.string.ui_button_now_playing_505d89),
+                                title = localizationContext.getString(com.lastwave.app.R.string.settings_button_now_playing),
                                 subtitle = if (misc.buttonNowPlayingEnabled) {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_0c35535a5f80)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_floating_button_mode_active_card_hidden)
                                 } else {
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_308713de6f86)
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_classic_bottom_now_playing_card)
                                 },
                                 checked = misc.buttonNowPlayingEnabled,
                                 onCheckedChange = viewModel::setButtonNowPlayingEnabled,
@@ -1934,15 +1934,15 @@ fun SettingsScreen(
                     val ytConnected = ytConnection.isConnected
                     val syncSubtitle = when (val sync = ytSyncState) {
                         is com.lastwave.app.data.ytmusic.YtSyncState.Running ->
-                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_syncing_1_s_2_s_3_s_8aa728, (sync.current).toString(), (sync.total).toString(), (sync.label).toString())
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_sync_playlist_progress, (sync.current).toString(), (sync.total).toString(), (sync.label).toString())
                         is com.lastwave.app.data.ytmusic.YtSyncState.Completed ->
-                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_9af73f1dfc8d, (relativeTime(sync.atMillis)).toString())
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_playlists_mirror_to_your_account_synced_value, (relativeTime(sync.atMillis)).toString())
                         is com.lastwave.app.data.ytmusic.YtSyncState.Failed ->
-                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_last_pass_failed_will_retry_automatically_9bf960)
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_last_pass_failed_will_retry_automatically)
                         else ->
-                            if (!ytConnected) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_connect_an_account_first_1e0e59)
-                            else if (ytSyncEnabled) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_selected_playlists_mirror_to_your_account_24_7_e49395) + lastSyncSuffix(ytLastSyncAt)
-                            else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_keep_your_yt_music_library_in_sync_with_lastwave_5654aa)
+                            if (!ytConnected) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_connect_an_account_first)
+                            else if (ytSyncEnabled) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_selected_playlists_mirror_to_your_account_24_7) + lastSyncSuffix(ytLastSyncAt)
+                            else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_keep_your_yt_music_library_in_sync_with_lastwave)
                     }
                     // Display name of the active channel: the picked entry when
                     // the channel list was loaded, otherwise the stored name.
@@ -2122,8 +2122,8 @@ fun SettingsScreen(
                                                 icon = QualityGlyphs.Spotify,
                                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                                title = localizationContext.getString(com.lastwave.app.R.string.ui_connect_spotify_account_e9e3f8),
-                                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_sign_in_to_enable_official_spotify_canvas_video__5e24f2),
+                                                title = localizationContext.getString(com.lastwave.app.R.string.settings_connect_spotify_account),
+                                                subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_sign_in_to_enable_official_spotify_canvas_video_loops_and_library_sync),
                                                 onClick = onOpenSpotifyLogin,
                                                 position = position,
                                                 isHighlighted = (highlightedSettingId == "spotify.account"),
@@ -2133,8 +2133,8 @@ fun SettingsScreen(
                                             icon = Icons.Rounded.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_your_spotify_playlists_ea794e),
-                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_import_your_spotify_playlists_and_liked_songs_in_a0627e),
+                                            title = localizationContext.getString(com.lastwave.app.R.string.settings_your_spotify_playlists),
+                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_import_your_spotify_playlists_and_liked_songs_into_this_app_s_library),
                                             onClick = onOpenExternalImport,
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "spotify.import"),
@@ -2143,8 +2143,8 @@ fun SettingsScreen(
                                             icon = Icons.Rounded.VideoLibrary,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_spotify_canvas_looping_background_videos_bb0707),
-                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_fetch_and_play_spotify_s_looping_visual_videos_i_9e469f),
+                                            title = localizationContext.getString(com.lastwave.app.R.string.settings_spotify_canvas_looping_background_videos),
+                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_fetch_and_play_spotify_s_looping_visual_videos_in_background),
                                             checked = spotifyCanvasEnabled,
                                             onCheckedChange = viewModel::setSpotifyCanvasEnabled,
                                             position = position,
@@ -2154,8 +2154,8 @@ fun SettingsScreen(
                                             icon = Icons.Rounded.Star,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            title = localizationContext.getString(com.lastwave.app.R.string.ui_prefer_spotify_canvas_033107),
-                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_ask_spotify_first_before_apple_music_tidal_and_c_2a6e9d),
+                                            title = localizationContext.getString(com.lastwave.app.R.string.settings_prefer_spotify_canvas),
+                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_ask_spotify_first_before_apple_music_tidal_and_community_artwork),
                                             checked = spotifyPreferCanvas,
                                             onCheckedChange = viewModel::setSpotifyPreferCanvas,
                                             position = position,
@@ -2201,14 +2201,14 @@ fun SettingsScreen(
 
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_session_token_12f1f7))
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_session_token))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
                                         icon = Icons.Rounded.Key,
                                         iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                        title = localizationContext.getString(com.lastwave.app.R.string.ui_import_sp_dc_token_8f640f),
-                                        subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_paste_a_session_cookie_from_your_browser_instead_50b7ce),
+                                        title = localizationContext.getString(com.lastwave.app.R.string.settings_import_sp_dc_token),
+                                        subtitle = localizationContext.getString(com.lastwave.app.R.string.settings_paste_a_session_cookie_from_your_browser_instead_of_signing_in_here),
                                         onClick = onOpenSpotifyTokenImport,
                                         position = position,
                                         isHighlighted = (highlightedSettingId == "spotify.token"),
@@ -2222,7 +2222,7 @@ fun SettingsScreen(
                         if (scrobblerPage == null) {
                             item {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_statistics_2086b2))
+                                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.common_statistics))
                                     SettingsGroup(rowCount = 1) { _, position ->
                                         val providerSubtitle = when (activeStatsProvider) {
                                             com.lastwave.app.ui.home.HomeStatsSource.LOCAL -> localizationContext.getString(activeStatsProvider.labelRes)
@@ -2273,7 +2273,7 @@ fun SettingsScreen(
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = page.title,
                                             subtitle = when {
-                                                page == ScrobblerSettingsPage.TRANSFER -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_review_1e43e14610)
+                                                page == ScrobblerSettingsPage.TRANSFER -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_import_last_fm_scrobbles_into_listenbrainz)
                                                 updating -> stringResource(R.string.set_scrobbler_connecting, page.title)
                                                 connected && username.isNotBlank() -> stringResource(R.string.set_scrobbler_connected, username)
                                                 connected -> stringResource(R.string.pl_yt_connected)
@@ -2354,7 +2354,7 @@ fun SettingsScreen(
                     SettingsTab.LIBRARY -> {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_latest_1c7c4636358c))
+                                SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_home_and_organization))
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
@@ -2649,13 +2649,13 @@ fun SettingsScreen(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = localizationContext.getString(com.lastwave.app.R.string.ui_update_available_101090),
+                                        text = localizationContext.getString(com.lastwave.app.R.string.settings_update_available),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     )
                                     Text(
-                                        text = localizationContext.getString(com.lastwave.app.R.string.ui_version_1_s_is_ready_to_install_3e7515, (updateInfo.latestVersion).toString()),
+                                        text = localizationContext.getString(com.lastwave.app.R.string.settings_version_value_is_ready_to_install, (updateInfo.latestVersion).toString()),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
                                     )
@@ -2690,15 +2690,15 @@ fun SettingsScreen(
                                 icon = Icons.Rounded.CloudDownload,
                                 iconContainer = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = if (updateInfo.isUpdateAvailable) localizationContext.getString(com.lastwave.app.R.string.ui_update_ready_1_s_d72b0e, (updateInfo.latestVersion).toString()) else localizationContext.getString(com.lastwave.app.R.string.settings_check_updates),
+                                title = if (updateInfo.isUpdateAvailable) localizationContext.getString(com.lastwave.app.R.string.settings_update_ready_value, (updateInfo.latestVersion).toString()) else localizationContext.getString(com.lastwave.app.R.string.settings_check_updates),
                                 subtitle = when {
-                                    updateInfo.isChecking -> localizationContext.getString(com.lastwave.app.R.string.ui_checking_github_releases_3d176d)
+                                    updateInfo.isChecking -> localizationContext.getString(com.lastwave.app.R.string.settings_checking_github_releases)
                                     updateInfo.isUpdateAvailable -> {
                                         val fileName = updateInfo.downloadFileName
-                                        if (!fileName.isNullOrBlank()) localizationContext.getString(com.lastwave.app.R.string.ui_tap_to_download_1_s_e9b304, (fileName).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_tap_to_download_new_version_fc6c54)
+                                        if (!fileName.isNullOrBlank()) localizationContext.getString(com.lastwave.app.R.string.settings_tap_to_download_value, (fileName).toString()) else localizationContext.getString(com.lastwave.app.R.string.settings_tap_to_download_new_version)
                                     }
                                     !updateInfo.message.isNullOrBlank() -> updateInfo.message.orEmpty()
-                                    else -> localizationContext.getString(com.lastwave.app.R.string.ui_current_version_1_s_ce4652, (appVersionName(context)).toString())
+                                    else -> localizationContext.getString(com.lastwave.app.R.string.settings_current_version_value, (appVersionName(context)).toString())
                                 },
                                 onClick = {
                                     if (updateInfo.isUpdateAvailable) {
@@ -2744,7 +2744,7 @@ fun SettingsScreen(
                     }
 
                     Spacer(Modifier.height(14.dp))
-                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.ui_more_from_us_146449))
+                    SectionLabel(localizationContext.getString(com.lastwave.app.R.string.settings_more_from_us_title))
                     Spacer(Modifier.height(8.dp))
                     MoreFromUsCard(
                         onOpenUrl = { url ->
@@ -2828,8 +2828,8 @@ fun SettingsScreen(
     if (showSpotifyDisconnectConfirm) {
         AlertDialog(
             onDismissRequest = { showSpotifyDisconnectConfirm = false },
-            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_disconnect_spotify_1b03fb)) },
-            text = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_this_will_remove_your_spotify_session_and_log_yo_be18d8)) },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.settings_disconnect_spotify)) },
+            text = { Text(localizationContext.getString(com.lastwave.app.R.string.settings_spotify_disconnect_confirmation)) },
             confirmButton = {
                 TextButton(onClick = {
                     showSpotifyDisconnectConfirm = false
@@ -2870,13 +2870,13 @@ fun SettingsScreen(
     if (state.showRestoreConfirm) {        val isPlaylistMirror = state.pendingRestoreKind == PendingRestoreKind.PLAYLIST_MIRROR
         AlertDialog(
             onDismissRequest = viewModel::dismissRestoreConfirm,
-            title = { Text(if (isPlaylistMirror) localizationContext.getString(com.lastwave.app.R.string.ui_sync_playlist_json_fe98e9) else localizationContext.getString(com.lastwave.app.R.string.ui_restore_backup_7da131)) },
+            title = { Text(if (isPlaylistMirror) localizationContext.getString(com.lastwave.app.R.string.settings_sync_playlist_json) else localizationContext.getString(com.lastwave.app.R.string.settings_restore_backup)) },
             text = {
                 Text(
                     if (isPlaylistMirror) {
-                        localizationContext.getString(com.lastwave.app.R.string.ui_this_will_merge_1_s_playlist_s_from_the_local_js_46185d, (state.pendingRestorePlaylistCount ?: 0).toString())
+                        localizationContext.getString(com.lastwave.app.R.string.pl_import_merge_backup_confirmation, (state.pendingRestorePlaylistCount ?: 0).toString())
                     } else {
-                        localizationContext.getString(com.lastwave.app.R.string.ui_this_will_replace_your_current_data_with_1_s_pla_53debd, (state.pendingRestorePlaylistCount ?: 0).toString())
+                        localizationContext.getString(com.lastwave.app.R.string.settings_backup_replace_confirmation, (state.pendingRestorePlaylistCount ?: 0).toString())
                     },
                 )
             },
@@ -3041,7 +3041,7 @@ fun SettingsScreen(
             text = {
                 Column {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_last_fm_only_allows_scrobbling_through_a_signed__577625),
+                        localizationContext.getString(com.lastwave.app.R.string.auth_lastfm_password_privacy_desc),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(16.dp))
@@ -3283,14 +3283,14 @@ fun SettingsScreen(
             Triple(
                 CELLULAR_QUALITY_AUTO,
                 com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.video_quality_auto),
-                com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_adapts_to_your_connection_up_to_your_wi_fi_quali_357711) to "AUTO",
+                com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_adapts_to_your_connection_up_to_your_wi_fi_quality) to "AUTO",
             ).takeIf { editingCellularQuality },
-            Triple(28, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_atmos), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_spatial_immersive_audio_master_audio_9fcbc0) to "ATMOS"),
-            Triple(27, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_lossless_13a296), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_up_to_24_bit_192_khz_lossless_flac_13f26d) to "HI-RES"),
+            Triple(28, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_atmos), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_spatial_immersive_audio_master_audio) to "ATMOS"),
+            Triple(27, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_hi_res_lossless), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_up_to_24_bit_192_khz_lossless_flac) to "HI-RES"),
             Triple(6, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_cd), "16-bit / 44.1 kHz • Lossless FLAC" to "CD"),
-            Triple(5, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_quality_c8e06b), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_up_to_320_kbps_mp3_aac_78ebf5) to "320 kbps"),
+            Triple(5, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_standard_quality), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_up_to_320_kbps_mp3_aac) to "320 kbps"),
             Triple(-1, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_section_youtube), "128-256 kbps • YouTube Music AAC / Opus stream" to "YOUTUBE"),
-            Triple(4, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_saver), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_low_bitrate_audio_to_reduce_mobile_data_use_aa2d0b) to "DATA SAVER"),
+            Triple(4, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_saver), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_low_bitrate_audio_to_reduce_mobile_data_use) to "DATA SAVER"),
         )
         val selectedQuality = if (editingCellularQuality) misc.cellularStreamingQuality else misc.wifiStreamingQuality
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -3342,12 +3342,12 @@ fun SettingsScreen(
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text(
-                            if (editingCellularQuality) localizationContext.getString(com.lastwave.app.R.string.ui_cellular_streaming_quality_5d5aaa) else localizationContext.getString(com.lastwave.app.R.string.ui_wi_fi_streaming_quality_a32d59),
+                            if (editingCellularQuality) localizationContext.getString(com.lastwave.app.R.string.settings_cellular_streaming_quality_label) else localizationContext.getString(com.lastwave.app.R.string.settings_wifi_streaming_quality_label),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_choose_the_preferred_quality_for_this_connection_1dca05),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_choose_the_preferred_quality_for_this_connection),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3355,7 +3355,7 @@ fun SettingsScreen(
                 }
 
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_youtube_music_plays_strictly_as_is_never_upgrade_4295f2),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_streaming_quality_fallback_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -3441,7 +3441,7 @@ fun SettingsScreen(
     if (showHiResStartDialog) {
         AlertDialog(
             onDismissRequest = { showHiResStartDialog = false },
-            title = { Text(localizationContext.getString(com.lastwave.app.R.string.ui_playback_start_c39d34)) },
+            title = { Text(localizationContext.getString(com.lastwave.app.R.string.settings_playback_start)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     com.lastwave.app.data.local.HiResStart.entries.forEach { mode ->
@@ -3465,12 +3465,12 @@ fun SettingsScreen(
 
     if (showDownloadQualityDialog) {
         val downloadTiers = listOf(
-            Triple(DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME, stringResource(R.string.settings_download_quality_select), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_8fd06bd973a3) to "SELECT"),
-            Triple(28, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_atmos), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_spatial_immersive_audio_master_audio_9fcbc0) to "ATMOS"),
-            Triple(27, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_audio_max_800e03), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_up_to_24_bit_192_khz_studio_master_flac_eb7ef4) to "24-BIT / 192k"),
-            Triple(7, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_hi_res_audio_038fb9), "24-bit / 96 kHz • Studio FLAC" to "24-BIT / 96k"),
+            Triple(DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME, stringResource(R.string.settings_download_quality_select), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_choose_a_quality_before_each_download) to "SELECT"),
+            Triple(28, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_atmos), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_spatial_immersive_audio_master_audio) to "ATMOS"),
+            Triple(27, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_hi_res_audio_max), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_up_to_24_bit_192_khz_studio_master_flac) to "24-BIT / 192k"),
+            Triple(7, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_hi_res_audio), "24-bit / 96 kHz • Studio FLAC" to "24-BIT / 96k"),
             Triple(6, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_cd), "16-bit / 44.1 kHz • Bit-Exact CD FLAC" to "16-BIT / 44.1k"),
-            Triple(5, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_standard_quality_c8e06b), "320 kbps • High-Bitrate MP3 / AAC" to "320 kbps"),
+            Triple(5, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_standard_quality), "320 kbps • High-Bitrate MP3 / AAC" to "320 kbps"),
             Triple(4, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_saver), "96 kbps • High Efficiency AAC" to "96 kbps"),
             Triple(-1, com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_section_youtube), "128-256 kbps • YouTube Music AAC / Opus stream" to "YOUTUBE"),
         )
@@ -3528,7 +3528,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_select_offline_audio_resolution_bit_depth_175a33),
+                            localizationContext.getString(com.lastwave.app.R.string.settings_select_offline_audio_resolution_and_bit_depth),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3536,7 +3536,7 @@ fun SettingsScreen(
                 }
 
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_youtube_music_downloads_strictly_as_is_never_upg_53f2ab),
+                    localizationContext.getString(com.lastwave.app.R.string.settings_download_quality_fallback_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -3713,7 +3713,7 @@ fun SettingsScreen(
                                 color = if (emphasized) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
                             ) {
                                 Text(
-                                    text = detail.value ?: if (detail.checked == true) localizationContext.getString(com.lastwave.app.R.string.ui_enabled_df174a) else localizationContext.getString(com.lastwave.app.R.string.ui_disabled_f4f447),
+                                    text = detail.value ?: if (detail.checked == true) localizationContext.getString(com.lastwave.app.R.string.settings_enabled) else localizationContext.getString(com.lastwave.app.R.string.settings_disabled),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = if (emphasized) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,

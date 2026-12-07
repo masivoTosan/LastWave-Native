@@ -1,7 +1,7 @@
 name: Validate Android localization
 on:
   push:
-    branches: ['i18n/review-clean-20261206']
+    branches: ['i18n/resource-names-20261207']
 permissions:
   contents: read
 jobs:

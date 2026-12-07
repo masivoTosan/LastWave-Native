@@ -432,7 +432,7 @@ internal fun PodcastGuestEmptyState(
             modifier = Modifier.size(40.dp),
         )
         Text(
-            text = localizationContext.getString(com.lastwave.app.R.string.ui_discover_personalized_podcasts_and_shows_4b12d8),
+            text = localizationContext.getString(com.lastwave.app.R.string.feed_discover_personalized_podcasts_and_shows),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -441,7 +441,7 @@ internal fun PodcastGuestEmptyState(
             onClick = onLoginClick,
             shape = RoundedCornerShape(20.dp),
         ) {
-            Text(localizationContext.getString(com.lastwave.app.R.string.ui_log_in_to_youtube_music_95e278))
+            Text(localizationContext.getString(com.lastwave.app.R.string.feed_log_in_to_youtube_music))
         }
     }
 }
@@ -570,7 +570,7 @@ internal fun SpotlightHeroCard(
                             modifier = Modifier.size(12.dp),
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_latest_7e52d8e4fbcc),
+                            localizationContext.getString(com.lastwave.app.R.string.feed_artist_spotlight),
                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
@@ -669,7 +669,7 @@ internal fun SpotlightHeroCard(
                     ) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(
-                                localizationContext.getString(com.lastwave.app.R.string.ui_view_artist_16bfcc),
+                                localizationContext.getString(com.lastwave.app.R.string.feed_view_artist),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,

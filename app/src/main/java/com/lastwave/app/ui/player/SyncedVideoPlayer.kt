@@ -364,7 +364,7 @@ fun SongVideoPillSwitcher(
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_video_bc17c1),
+                        text = localizationContext.getString(com.lastwave.app.R.string.player_video),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = if (isVideoActive) FontWeight.Bold else FontWeight.Medium,
                         color = if (isVideoActive) Color.White else Color.White.copy(alpha = 0.65f),
@@ -424,7 +424,7 @@ fun SyncedCoverVideoPlayer(
     val activeStream = (uiState as? SyncedVideoUiState.Ready)?.activeStream
     val requestHeaders = activeStream?.requestHeaders ?: mapOf(
         "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0",
-        com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_origin_44ab85) to "https://www.youtube.com",
+        com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_origin) to "https://www.youtube.com",
         "Referer" to "https://www.youtube.com/watch?v=${activeStream?.videoId ?: track.videoId}",
     )
 
@@ -739,7 +739,7 @@ fun SyncedCoverVideoPlayer(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Rounded.FastRewind, null, tint = Color.White, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(4.dp))
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_extra_ca89903230), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_seek_back_ten_seconds), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
         }
@@ -763,7 +763,7 @@ fun SyncedCoverVideoPlayer(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(4.dp))
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_extra_5497f42be1), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_seek_forward_ten_seconds), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
         }
@@ -831,7 +831,7 @@ fun SyncedCoverVideoPlayer(
                     ) {
                         Icon(Icons.Rounded.Search, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(5.dp))
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_choose_video_547ac0), color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Text(localizationContext.getString(com.lastwave.app.R.string.player_choose_video), color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -899,7 +899,7 @@ fun SyncedCoverVideoPlayer(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Rounded.Close,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_close_video_show_album_art_c8f833),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_close_video_show_album_art),
                             tint = Color.White,
                             modifier = Modifier.size(18.dp),
                         )
@@ -961,7 +961,7 @@ fun SyncedCoverVideoPlayer(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         Icons.Rounded.PlayArrow,
-                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_play_music_ec21b7),
+                        contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_play_music),
                         tint = Color.White,
                         modifier = Modifier.size(30.dp),
                     )
@@ -1032,7 +1032,7 @@ fun FullscreenLandscapeVideoStage(
     val activeStream = (uiState as? SyncedVideoUiState.Ready)?.activeStream
     val requestHeaders = activeStream?.requestHeaders ?: mapOf(
         "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0",
-        com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_origin_44ab85) to "https://www.youtube.com",
+        com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_origin) to "https://www.youtube.com",
         "Referer" to "https://www.youtube.com/watch?v=${activeStream?.videoId ?: track.videoId}",
     )
 
@@ -1287,7 +1287,7 @@ fun FullscreenLandscapeVideoStage(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Rounded.FastRewind, null, tint = Color.White, modifier = Modifier.size(32.dp))
                     Spacer(Modifier.height(6.dp))
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_extra_ca89903230), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_seek_back_ten_seconds), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
         }
@@ -1311,7 +1311,7 @@ fun FullscreenLandscapeVideoStage(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(32.dp))
                     Spacer(Modifier.height(6.dp))
-                    Text(localizationContext.getString(com.lastwave.app.R.string.ui_extra_5497f42be1), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(localizationContext.getString(com.lastwave.app.R.string.player_seek_forward_ten_seconds), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
         }
@@ -1345,7 +1345,7 @@ fun FullscreenLandscapeVideoStage(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Rounded.ExpandMore,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_minimize_to_now_playing_e59acc),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_minimize_to_now_playing),
                             tint = Color.White,
                             modifier = Modifier.size(26.dp),
                         )
@@ -1413,7 +1413,7 @@ fun FullscreenLandscapeVideoStage(
                     modifier = Modifier.size(36.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.Search, contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_choose_a_different_video_6f0c50), tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Search, contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_choose_a_different_video), tint = Color.White, modifier = Modifier.size(18.dp))
                     }
                 }
 
@@ -1460,7 +1460,7 @@ fun FullscreenLandscapeVideoStage(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Rounded.Close,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_close_video_91e08c),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_close_video),
                             tint = Color.White,
                             modifier = Modifier.size(20.dp),
                         )
@@ -1516,7 +1516,7 @@ fun FullscreenLandscapeVideoStage(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Rounded.Replay10,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_extra_ca89903230),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_seek_back_ten_seconds),
                             tint = Color.White,
                             modifier = Modifier.size(30.dp).graphicsLayer { translationX = rewindNudge.value },
                         )
@@ -1578,7 +1578,7 @@ fun FullscreenLandscapeVideoStage(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Rounded.Forward10,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_extra_5497f42be1),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_seek_forward_ten_seconds),
                             tint = Color.White,
                             modifier = Modifier.size(30.dp).graphicsLayer { translationX = forwardNudge.value },
                         )
@@ -1659,7 +1659,7 @@ fun FullscreenLandscapeVideoStage(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Rounded.FullscreenExit,
-                                contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_exit_fullscreen_f604d9),
+                                contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_exit_fullscreen),
                                 tint = Color.White,
                                 modifier = Modifier.size(20.dp),
                             )

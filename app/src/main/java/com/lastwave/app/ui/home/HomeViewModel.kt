@@ -926,7 +926,7 @@ class HomeViewModel @Inject constructor(
             val self = currentCoroutineContext()[Job]
             try {
                 if (!tryLoadLocalStats("", _uiState.value.isLastFmConnected)) {
-                    _uiState.update { it.copy(isLoading = false, isRefreshing = false, error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_local_stats_9fcdc1)) }
+                    _uiState.update { it.copy(isLoading = false, isRefreshing = false, error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.home_could_not_load_local_stats)) }
                 }
             } finally {
                 if (profileLoadJob === self && _uiState.value.isRefreshing) {
@@ -967,7 +967,7 @@ class HomeViewModel @Inject constructor(
                     if (recovered) return@launch
                 }
                 if (!tryLoadLocalStats(session.username, isConnected = connected)) {
-                    _uiState.update { it.copy(isRefreshing = false, error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_local_stats_9fcdc1)) }
+                    _uiState.update { it.copy(isRefreshing = false, error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.home_could_not_load_local_stats)) }
                 }
             }
             return
@@ -1190,7 +1190,7 @@ class HomeViewModel @Inject constructor(
                             topTracksOverall = emptyList(),
                             isLocalStatsMode = true,
                             isLastFmConnected = connected,
-                            error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_local_stats_9fcdc1),
+                            error = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.home_could_not_load_local_stats),
                         )
                     }
                 }
@@ -1222,11 +1222,11 @@ class HomeViewModel @Inject constructor(
                     if (isOwnProfile) {
                         if (!tryLoadLocalStats(username, isConnected = connected)) {
                             _uiState.update {
-                                it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_that_profile_621d46))
+                                it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.home_could_not_load_that_profile))
                             }
                         }
                     } else {
-                        _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_that_profile_621d46)) }
+                        _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.home_could_not_load_that_profile)) }
                     }
                 },
             )

@@ -120,7 +120,7 @@ internal fun PlayerLikeButton(
             }
             .semantics {
                 selected = liked
-                contentDescription = if (liked) localizationContext.getString(com.lastwave.app.R.string.ui_unlike_song_b50354) else localizationContext.getString(com.lastwave.app.R.string.ui_like_song_0d3fb3)
+                contentDescription = if (liked) localizationContext.getString(com.lastwave.app.R.string.player_unlike_song) else localizationContext.getString(com.lastwave.app.R.string.player_like_song)
             }
             .graphicsLayer {
                 scaleX = pressScale

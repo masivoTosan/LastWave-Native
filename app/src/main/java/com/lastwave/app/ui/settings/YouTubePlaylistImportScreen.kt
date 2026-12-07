@@ -128,7 +128,7 @@ fun YouTubePlaylistImportScreen(
     val keyboard = LocalSoftwareKeyboardController.current
     val haptic = LocalHapticFeedback.current
 
-    val quickPills = listOf("Top Hits 2024", "Pop Classics", "Lofi Chill", "Hip Hop Gold", com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_workout_energy_d523b6), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_deep_focus_b568dd))
+    val quickPills = listOf("Top Hits 2024", "Pop Classics", "Lofi Chill", "Hip Hop Gold", com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_workout_energy), com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_deep_focus))
 
     // CSV Document Picker Launcher
     val csvPickerLauncher = rememberLauncherForActivityResult(
@@ -264,7 +264,7 @@ fun YouTubePlaylistImportScreen(
                                 ) {
                                     CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                                     Text(
-                                        localizationContext.getString(com.lastwave.app.R.string.ui_loading_1_s_s_playlists_56ec09, (state.ytAccountName).toString()),
+                                        localizationContext.getString(com.lastwave.app.R.string.settings_loading_value_s_playlists, (state.ytAccountName).toString()),
                                         style = MaterialTheme.typography.bodyMedium,
                                     )
                                 }
@@ -309,7 +309,7 @@ fun YouTubePlaylistImportScreen(
                         else -> {
                             item {
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_latest_0aeef3df6700, (state.libraryPlaylists.size).toString()),
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_value_playlist_s_on_your_account_pick_any_to_import, (state.libraryPlaylists.size).toString()),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -426,7 +426,7 @@ fun YouTubePlaylistImportScreen(
                     } else if (state.searchResults.isNotEmpty()) {
                         item {
                             Text(
-                                localizationContext.getString(com.lastwave.app.R.string.ui_found_1_s_playlists_ea3fff, (state.searchResults.size).toString()),
+                                localizationContext.getString(com.lastwave.app.R.string.settings_found_value_playlists, (state.searchResults.size).toString()),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -471,12 +471,12 @@ fun YouTubePlaylistImportScreen(
                                 verticalArrangement = Arrangement.spacedBy(14.dp),
                             ) {
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_paste_playlist_link_7943d7),
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_paste_playlist_link),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                 )
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_paste_any_youtube_or_youtube_music_playlist_url__680293),
+                                    localizationContext.getString(com.lastwave.app.R.string.pl_youtube_import_full_playlist_hint),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -564,14 +564,14 @@ fun YouTubePlaylistImportScreen(
                                 }
 
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_import_from_playlist_file_fc0836),
+                                    localizationContext.getString(com.lastwave.app.R.string.settings_import_from_playlist_file),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     textAlign = TextAlign.Center,
                                 )
 
                                 Text(
-                                    localizationContext.getString(com.lastwave.app.R.string.ui_import_csv_tsv_m3u_m3u8_or_txt_files_for_txt_use_d42557),
+                                    localizationContext.getString(com.lastwave.app.R.string.pl_import_supported_files_hint),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center,
@@ -675,7 +675,7 @@ fun YouTubePlaylistImportScreen(
                     Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_import_1_s_selected_playlist_s_b9baa9, (state.selectedPlaylistIds.size).toString()),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_import_value_selected_playlist_s, (state.selectedPlaylistIds.size).toString()),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -754,7 +754,7 @@ private fun YouTubePlaylistCard(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (playlist.author ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_section_youtube)).toString(), (playlist.trackCountText ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_playlist_cd95b4)).toString()),
+                    text = localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (playlist.author ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.settings_section_youtube)).toString(), (playlist.trackCountText ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.common_playlist)).toString()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -822,7 +822,7 @@ private fun PlaylistPreviewModal(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_1_s_2_s_tracks_1525d0, (preview.author ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_youtube)).toString(), (preview.trackCount).toString()),
+                        localizationContext.getString(com.lastwave.app.R.string.common_named_track_count, (preview.author ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.menu_quality_youtube)).toString(), (preview.trackCount).toString()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -830,7 +830,7 @@ private fun PlaylistPreviewModal(
             }
 
             Text(
-                localizationContext.getString(com.lastwave.app.R.string.ui_tracklist_preview_d7e6f0),
+                localizationContext.getString(com.lastwave.app.R.string.settings_tracklist_preview),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
             )

@@ -69,7 +69,7 @@ fun LyricsSizeDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    localizationContext.getString(com.lastwave.app.R.string.ui_adjust_the_scale_of_lyrics_in_both_modern_karaok_0a9fa6),
+                    localizationContext.getString(com.lastwave.app.R.string.player_adjust_the_scale_of_lyrics_in_both_modern_karaoke_and_classic_lyrics_views),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -111,7 +111,7 @@ fun LyricsSizeDialog(
                         verticalArrangement = Arrangement.spacedBy((6f * draftScale).dp),
                     ) {
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_preview_4bf306),
+                            localizationContext.getString(com.lastwave.app.R.string.player_preview),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         )

@@ -417,9 +417,9 @@ fun FeedScreen(
                 Box(Modifier.padding(top = listTopInset)) {
                 FeedEmptyState(
                     message = if (state.error != null) {
-                        localizationContext.getString(com.lastwave.app.R.string.ui_we_couldn_t_load_your_recommendations_try_again__8e72b7)
+                        localizationContext.getString(com.lastwave.app.R.string.feed_we_could_not_load_your_recommendations_try_again_or_find_something_in_search)
                     } else {
-                        localizationContext.getString(com.lastwave.app.R.string.ui_search_for_a_favorite_or_explore_something_new_y_7b9f8e)
+                        localizationContext.getString(com.lastwave.app.R.string.feed_search_for_a_favorite_or_explore_something_new_your_music_starts_here)
                     },
                     onRetry = viewModel::loadFeed,
                     onOpenSearch = onOpenSearch,
@@ -1088,8 +1088,8 @@ fun FeedScreen(
                                             shape = getContainerShape("preview_queues"),
                                         ) {
                                             FeedSectionHeader(
-                                                title = localizationContext.getString(com.lastwave.app.R.string.ui_preview_queues_cffa81),
-                                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_your_recent_listening_sessions_99d303),
+                                                title = localizationContext.getString(com.lastwave.app.R.string.feed_preview_queues),
+                                                subtitle = localizationContext.getString(com.lastwave.app.R.string.feed_your_recent_listening_sessions),
                                                 onLongClick = { sectionMenuTarget = "preview_queues" to "Preview Queues" },
                                             )
                                             FeedMediaRow(
@@ -1101,7 +1101,7 @@ fun FeedScreen(
                                                     ) { pq ->
                                                         FeedMediaCard(
                                                             title = pq.title,
-                                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_songs_9b614d, (pq.tracks.size).toString()),
+                                                            subtitle = localizationContext.getString(com.lastwave.app.R.string.common_value_songs, (pq.tracks.size).toString()),
                                                             artworkUrl = pq.artworkUrl,
                                                             fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
                                                             badgeText = "QUEUE",
@@ -1649,13 +1649,13 @@ fun FeedScreen(
                                             }
                                         }
                                         Text(
-                                            text = localizationContext.getString(com.lastwave.app.R.string.ui_all_home_sections_are_hidden_6de6e0),
+                                            text = localizationContext.getString(com.lastwave.app.R.string.feed_all_home_sections_are_hidden),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface,
                                         )
                                         Text(
-                                            text = localizationContext.getString(com.lastwave.app.R.string.ui_customize_and_re_enable_sections_in_settings_lib_391186),
+                                            text = localizationContext.getString(com.lastwave.app.R.string.feed_customize_and_re_enable_sections_in_settings_library_and_content_home_sections),
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1794,7 +1794,7 @@ fun FeedScreen(
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                if (isPinned) localizationContext.getString(com.lastwave.app.R.string.ui_unpin_from_top_9427d8) else localizationContext.getString(com.lastwave.app.R.string.ui_pin_at_the_top_960e57),
+                                if (isPinned) localizationContext.getString(com.lastwave.app.R.string.feed_unpin_from_top) else localizationContext.getString(com.lastwave.app.R.string.feed_pin_at_the_top),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                             )
@@ -1820,7 +1820,7 @@ fun FeedScreen(
                                 tint = MaterialTheme.colorScheme.error,
                             )
                             Text(
-                                localizationContext.getString(com.lastwave.app.R.string.ui_hide_section_642f79),
+                                localizationContext.getString(com.lastwave.app.R.string.feed_hide_section),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.error,

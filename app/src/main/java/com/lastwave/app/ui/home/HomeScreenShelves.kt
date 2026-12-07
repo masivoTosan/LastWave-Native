@@ -348,7 +348,7 @@ internal fun HomeNowPlayingBanner(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_latest_586fa7a8e5c4),
+                            localizationContext.getString(com.lastwave.app.R.string.common_now_playing_heading),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onPrimary,

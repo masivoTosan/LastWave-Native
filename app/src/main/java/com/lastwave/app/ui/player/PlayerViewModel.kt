@@ -727,7 +727,7 @@ class PlayerViewModel @Inject constructor(
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: Exception) {
-                    LyricsResult.Error(error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_lyrics_360572))
+                    LyricsResult.Error(error.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_could_not_load_lyrics))
                 }
                 coroutineContext.ensureActive()
                 if (result is LyricsResult.Success || _lyricsState.value !is LyricsUiState.Success) {
@@ -889,10 +889,10 @@ class PlayerViewModel @Inject constructor(
                     ytMusicLibraryManager.refresh()
                     refreshCustomPlaylists()
                 }
-                _toastMessage.emit(if (anyAdded) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_added_to_playlist_1edb4f) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_add_to_playlist_2d5b31))
+                _toastMessage.emit(if (anyAdded) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_added_to_playlist) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_could_not_add_to_playlist))
             } catch (e: Exception) {
                 android.util.Log.e("PlayerViewModel", "Error adding track to playlists", e)
-                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_add_to_playlist_2d5b31))
+                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_could_not_add_to_playlist))
             }
         }
     }
@@ -925,7 +925,7 @@ class PlayerViewModel @Inject constructor(
             runCatching {
                 val playlist = playlistRepository.createCustom(title)
                 playlistRepository.addTrack(playlist.id, track.toGeneratedTrack())
-                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_added_to_playlist_1edb4f))
+                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_added_to_playlist))
             }
         }
     }
@@ -941,7 +941,7 @@ class PlayerViewModel @Inject constructor(
                         added = true
                     }
                 }
-                _toastMessage.emit(if (added) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_added_to_offline_playlist_556f70) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_already_in_offline_playlist_7a3916))
+                _toastMessage.emit(if (added) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_added_to_offline_playlist) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_already_in_offline_playlist))
             }
         }
     }
@@ -953,7 +953,7 @@ class PlayerViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching {
                 localOfflineRepository.createPlaylist(clean, listOf(url))
-                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_added_to_offline_playlist_556f70))
+                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_added_to_offline_playlist))
             }
         }
     }
@@ -962,13 +962,13 @@ class PlayerViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val liked = trackLikeController.toggle(track)
-                _toastMessage.emit(if (liked) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_added_to_liked_songs_3ca337) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_removed_from_liked_songs_6950fe))
+                _toastMessage.emit(if (liked) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_added_to_liked_songs) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_removed_from_liked_songs))
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (error: Exception) {
                 android.util.Log.e("PlayerViewModel", "Like toggle failed", error)
                 // emit, not tryEmit: this flow has no buffer, so tryEmit was always dropped.
-                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_update_liked_songs_90ae54))
+                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_could_not_update_liked_songs))
             }
         }
     }
@@ -981,7 +981,7 @@ class PlayerViewModel @Inject constructor(
                 throw cancellation
             } catch (error: Exception) {
                 android.util.Log.e("PlayerViewModel", "Like failed", error)
-                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_update_liked_songs_90ae54))
+                _toastMessage.emit(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_could_not_update_liked_songs))
             }
         }
     }

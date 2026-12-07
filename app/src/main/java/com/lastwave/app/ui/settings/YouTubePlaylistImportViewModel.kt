@@ -189,7 +189,7 @@ class YouTubePlaylistImportViewModel @Inject constructor(
                     it.copy(
                         searchResults = results,
                         isSearching = false,
-                        errorMessage = if (results.isEmpty()) com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.ui_no_playlists_found_for_1_s_a5a39c, (clean).toString()) else null,
+                        errorMessage = if (results.isEmpty()) com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.settings_no_playlists_found_for_value, (clean).toString()) else null,
                     )
                 }
             } catch (e: Exception) {
@@ -232,9 +232,9 @@ class YouTubePlaylistImportViewModel @Inject constructor(
                         it.copy(
                             isPreviewLoading = false,
                             errorMessage = if (_uiState.value.ytConnected) {
-                                com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_this_playlist_if_it_s_not_yours_ch_f3cf45)
+                                com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.settings_could_not_load_this_playlist_if_it_s_not_yours_check_that_sharing_is_enabled)
                             } else {
-                                com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_playlist_songs_public_unlisted_lin_fd7fa3)
+                                com.lastwave.app.util.AppLocaleManager.wrap(appContext).getString(com.lastwave.app.R.string.pl_import_load_failed_account_hint)
                             },
                         )
                     }

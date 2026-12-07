@@ -436,7 +436,7 @@ internal fun QueuePanel(
                 )
                 if (state.queue.isNotEmpty()) {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_latest_fdf4e57682bb, (state.currentIndex.coerceAtLeast(0) + 1).toString()),
+                        localizationContext.getString(com.lastwave.app.R.string.player_value_playing, (state.currentIndex.coerceAtLeast(0) + 1).toString()),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.70f),
                     )
@@ -448,12 +448,12 @@ internal fun QueuePanel(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.AllInclusive,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_unlimited_queue_7c8e6b),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_unlimited_queue),
                             tint = Color.White.copy(alpha = 0.55f),
                             modifier = Modifier.size(13.dp),
                         )
                         Text(
-                            localizationContext.getString(com.lastwave.app.R.string.ui_unlimited_b8bef3),
+                            localizationContext.getString(com.lastwave.app.R.string.player_unlimited),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.55f),
                         )
@@ -473,7 +473,7 @@ internal fun QueuePanel(
             ) {
                 Icon(
                     Icons.Rounded.Visibility,
-                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_scroll_to_current_song_552966),
+                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_scroll_to_current_song),
                     tint = Color.White.copy(alpha = 0.90f),
                 )
             }
@@ -496,7 +496,7 @@ internal fun QueuePanel(
             ) {
                 Icon(
                     imageVector = if (isQueueLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
-                    contentDescription = if (isQueueLocked) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_unlock_queue_7da814) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_lock_queue_f20e02),
+                    contentDescription = if (isQueueLocked) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_unlock_queue) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_lock_queue),
                     modifier = Modifier.size(22.dp),
                 )
             }
@@ -768,7 +768,7 @@ internal fun QueuePanel(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_removed_2ebeac, (removed.first.title).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.player_value_removed, (removed.first.title).toString()),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
@@ -789,7 +789,7 @@ internal fun QueuePanel(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                     ) {
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_undo_39fc72),
+                            text = localizationContext.getString(com.lastwave.app.R.string.player_undo),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                         )

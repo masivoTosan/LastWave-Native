@@ -1126,7 +1126,7 @@ fun LocalMusicHub(
                                 pair.forEach { artist ->
                                     LocalSquareGridCard(
                                         title = artist.name,
-                                        subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_albums_2_s_07f02d, (artist.albumCount).toString(), (pluralStringCountSongs(localizationContext, artist.tracks.size)).toString()),
+                                        subtitle = localizationContext.getString(com.lastwave.app.R.string.pl_artist_album_track_count, (artist.albumCount).toString(), (pluralStringCountSongs(localizationContext, artist.tracks.size)).toString()),
                                         trackName = artist.tracks.firstOrNull()?.name ?: artist.name,
                                         trackArtist = artist.name,
                                         artworkUrl = artist.artworkUrl,
@@ -1151,7 +1151,7 @@ fun LocalMusicHub(
                             val firstTrack = artist.tracks.firstOrNull()
                             ExpressiveGroupTrackRow(
                                 title = artist.name,
-                                subtitle = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_albums_2_s_07f02d, (artist.albumCount).toString(), (pluralStringCountSongs(localizationContext, artist.tracks.size)).toString()),
+                                subtitle = localizationContext.getString(com.lastwave.app.R.string.pl_artist_album_track_count, (artist.albumCount).toString(), (pluralStringCountSongs(localizationContext, artist.tracks.size)).toString()),
                                 position = groupPositionFor(index, filteredArtists.size),
                                 onClick = {
                                     detailRoute = LocalDetailRoute.Artist(artist.key, artist.name)
@@ -1538,7 +1538,7 @@ fun LocalMusicHub(
                         label = stringResource(R.string.local_play_next),
                         onClick = {
                             viewModel.playNext(selectedTracks)
-                            Toast.makeText(context, localizationContext.getString(com.lastwave.app.R.string.ui_1_s_queued_next_bd1e22, (selectedTracks.size).toString()), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, localizationContext.getString(com.lastwave.app.R.string.pl_value_queued_next, (selectedTracks.size).toString()), Toast.LENGTH_SHORT).show()
                             selectedUrls = emptySet()
                         },
                     )
@@ -1635,7 +1635,7 @@ fun LocalMusicHub(
             onDismiss = { batchOfflinePlaylistTargetTracks = null },
             onPickPlaylist = { playlistId ->
                 viewModel.addTracksToOfflinePlaylist(playlistId, tracksToAdd)
-                Toast.makeText(context, localizationContext.getString(com.lastwave.app.R.string.ui_added_1_s_tracks_79e02c, (tracksToAdd.size).toString()), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, localizationContext.getString(com.lastwave.app.R.string.pl_added_value_tracks, (tracksToAdd.size).toString()), Toast.LENGTH_SHORT).show()
                 batchOfflinePlaylistTargetTracks = null
                 selectedUrls = emptySet()
             },
@@ -1826,7 +1826,7 @@ private fun LocalHeroHeader(
                 val subtitleParts = buildList {
                     add(pluralStringCountSongs(localizationContext, tracks.size))
                     if (totalMs > 0L) add(formatTotalDuration(localizationContext, totalMs))
-                    if (detailRoute == null && safFolderCount > 0) add(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_extra_643c518477, (safFolderCount).toString()))
+                    if (detailRoute == null && safFolderCount > 0) add(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.pl_value_folders, (safFolderCount).toString()))
                     if (detailRoute == null && storageBytes > 0L) add(formatBytes(storageBytes))
                 }
                 Text(
@@ -2712,10 +2712,10 @@ private fun buildAlbumGroups(localizationContext: Context, tracks: List<Generate
                 { it.name.lowercase() },
             ),
         )
-        val displayTitle = sorted.firstNotNullOfOrNull { it.album?.trim()?.takeIf(String::isNotBlank) } ?: localizationContext.getString(com.lastwave.app.R.string.ui_unknown_album_d46bfb)
+        val displayTitle = sorted.firstNotNullOfOrNull { it.album?.trim()?.takeIf(String::isNotBlank) } ?: localizationContext.getString(com.lastwave.app.R.string.pl_unknown_album)
         val displayArtist = sorted.firstNotNullOfOrNull {
             it.albumArtist?.trim()?.takeIf(String::isNotBlank) ?: it.artist.trim().takeIf(String::isNotBlank)
-        } ?: localizationContext.getString(com.lastwave.app.R.string.ui_unknown_artist_5bf8da)
+        } ?: localizationContext.getString(com.lastwave.app.R.string.pl_unknown_artist)
         val art = sorted.firstNotNullOfOrNull { it.artworkUrl?.takeIf(String::isNotBlank) }
         LocalAlbumGroup(
             key = key,
@@ -2736,7 +2736,7 @@ private fun buildArtistGroups(localizationContext: Context, tracks: List<Generat
         val sorted = list.sortedBy { it.name.lowercase() }
         val displayName = sorted.firstNotNullOfOrNull {
             it.albumArtist?.trim()?.takeIf(String::isNotBlank) ?: it.artist.trim().takeIf(String::isNotBlank)
-        } ?: localizationContext.getString(com.lastwave.app.R.string.ui_unknown_artist_5bf8da)
+        } ?: localizationContext.getString(com.lastwave.app.R.string.pl_unknown_artist)
         val albumCount = sorted.map { albumKeyOf(it) }.distinct().size
         val art = sorted.firstNotNullOfOrNull { it.artworkUrl?.takeIf(String::isNotBlank) }
         LocalArtistGroup(
@@ -2805,7 +2805,7 @@ private fun buildFolderGroups(
             }
             else -> LocalFolderGroup(
                 key = key,
-                title = localizationContext.getString(com.lastwave.app.R.string.ui_device_audio_3458df),
+                title = localizationContext.getString(com.lastwave.app.R.string.pl_device_audio),
                 subtitle = "MediaStore",
                 safUri = null,
                 tracks = list,
@@ -2833,4 +2833,4 @@ private fun formatTotalDuration(localizationContext: Context, totalMs: Long): St
 }
 
 private fun pluralStringCountSongs(localizationContext: Context, count: Int): String =
-    if (count == 1) localizationContext.getString(com.lastwave.app.R.string.ui_1_song_093990) else localizationContext.getString(com.lastwave.app.R.string.ui_1_s_songs_9b614d, count)
+    if (count == 1) localizationContext.getString(com.lastwave.app.R.string.common_1_song) else localizationContext.getString(com.lastwave.app.R.string.common_value_songs, count)

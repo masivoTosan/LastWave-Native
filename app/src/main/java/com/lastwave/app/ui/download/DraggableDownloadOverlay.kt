@@ -175,7 +175,7 @@ fun DraggableDownloadOverlay(
 
                         Icon(
                             imageVector = Icons.Rounded.Download,
-                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_downloads_in_progress_0ff031),
+                            contentDescription = localizationContext.getString(com.lastwave.app.R.string.dl_downloads_in_progress),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .size(24.dp)

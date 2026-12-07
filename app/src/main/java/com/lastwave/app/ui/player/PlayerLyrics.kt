@@ -232,7 +232,7 @@ internal fun PlayerInlineLyrics(
                         meaningful.isNotEmpty() && meaningful.count { it.isRtl } > meaningful.size / 2
                     }
                     val isAppleMusic = remember(target.source) {
-                        target.source?.contains(localizationContext.getString(com.lastwave.app.R.string.ui_mode_52c5438944), ignoreCase = true) == true
+                        target.source?.contains(localizationContext.getString(com.lastwave.app.R.string.lyrics_provider_apple_music_title), ignoreCase = true) == true
                     }
                     val currentTextStyle = LocalTextStyle.current
                     val useAppFont = MaterialTheme.typography.bodyLarge.fontFamily != FontFamily.Default
@@ -342,9 +342,9 @@ internal fun PlayerLyricsActions(
         ui.shareRequestLineIndex = null
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        LyricsGlassButton(Icons.Rounded.Fullscreen, localizationContext.getString(com.lastwave.app.R.string.ui_fullscreen_lyrics_2f35af), onOpenFullLyrics)
+        LyricsGlassButton(Icons.Rounded.Fullscreen, localizationContext.getString(com.lastwave.app.R.string.player_fullscreen_lyrics), onOpenFullLyrics)
         Spacer(Modifier.width(10.dp))
-        LyricsGlassButton(Icons.Rounded.MoreVert, localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_options_5fa2b6)) { showOptions = true }
+        LyricsGlassButton(Icons.Rounded.MoreVert, localizationContext.getString(com.lastwave.app.R.string.player_lyrics_options)) { showOptions = true }
     }
     if (showOptions) {
         LyricsOptionsMenuDialog(

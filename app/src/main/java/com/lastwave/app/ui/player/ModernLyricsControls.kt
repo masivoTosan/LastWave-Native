@@ -348,7 +348,7 @@ internal fun ModernLyricsControls(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_latest_a1cb8ade616e, ((currentDisplayScale * 100).roundToInt()).toString()),
+                            text = localizationContext.getString(com.lastwave.app.R.string.player_lyrics_size_value_percent, ((currentDisplayScale * 100).roundToInt()).toString()),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = playerForeground.copy(alpha = 0.90f),
@@ -444,7 +444,7 @@ internal fun ModernLyricsControls(
                 ) {
                     Icon(
                         if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
-                        contentDescription = if (isFullscreen) localizationContext.getString(com.lastwave.app.R.string.ui_latest_d2e82d27bdec) else localizationContext.getString(com.lastwave.app.R.string.ui_fullscreen_lyrics_2f35af),
+                        contentDescription = if (isFullscreen) localizationContext.getString(com.lastwave.app.R.string.player_exit_fullscreen_lyrics) else localizationContext.getString(com.lastwave.app.R.string.player_fullscreen_lyrics),
                         modifier = Modifier.size(24.dp),
                         tint = playerForeground.copy(alpha = 0.90f),
                     )
@@ -479,7 +479,7 @@ internal fun ModernLyricsControls(
             ) {
                 Icon(
                     Icons.Rounded.MoreVert,
-                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_options_5fa2b6),
+                    contentDescription = localizationContext.getString(com.lastwave.app.R.string.player_lyrics_options),
                     modifier = Modifier.size(24.dp),
                     tint = playerForeground.copy(alpha = 0.90f),
                 )
@@ -778,7 +778,7 @@ internal fun LyricsOptionsMenuDialog(
                         }
                     }
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_options_5fa2b6),
+                        text = localizationContext.getString(com.lastwave.app.R.string.player_lyrics_options),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -833,7 +833,7 @@ internal fun LyricsOptionsMenuDialog(
                 var localScale by remember(lyricsFontScale) { mutableFloatStateOf(lyricsFontScale) }
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_text_size_3cc6e1), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                        Text(localizationContext.getString(com.lastwave.app.R.string.player_text_size), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                         Text(
                             "${(localScale * 100).roundToInt()}%",
                             style = MaterialTheme.typography.titleMedium,
@@ -882,9 +882,9 @@ internal fun LyricsOptionsMenuDialog(
                 val onCenteredChange = alignment.onCenteredChange
                 if (onCenteredChange != null) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_alignment_7f8c51), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                        Text(localizationContext.getString(com.lastwave.app.R.string.player_alignment), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            listOf(false to com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.video_quality_auto), true to com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_center_a23911)).forEachIndexed { index, (centered, label) ->
+                            listOf(false to com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.video_quality_auto), true to com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_center)).forEachIndexed { index, (centered, label) ->
                                 val selected = alignment.centered == centered
                                 LyricsOptionsPill(
                                     selected = selected,
@@ -907,7 +907,7 @@ internal fun LyricsOptionsMenuDialog(
 
                 LyricsOptionsRow(
                     Icons.Rounded.Palette,
-                    localizationContext.getString(com.lastwave.app.R.string.ui_lyrics_style_635601),
+                    localizationContext.getString(com.lastwave.app.R.string.common_lyrics_style),
                     onClick = { showStyleDialog = true },
                 ) {
                     Text(
@@ -953,7 +953,7 @@ internal fun LyricsOptionsMenuDialog(
                 if (onOpenLyricsOffset != null) {
                     LyricsOptionsRow(
                         Icons.Rounded.Timer,
-                        localizationContext.getString(com.lastwave.app.R.string.ui_sync_offset_dd9f6f),
+                        localizationContext.getString(com.lastwave.app.R.string.player_sync_offset),
                         onClick = {
                             onDismiss()
                             onOpenLyricsOffset()

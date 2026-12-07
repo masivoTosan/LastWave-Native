@@ -362,7 +362,7 @@ internal fun YouTubeChannelSheet(
 
                 else -> {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_each_channel_keeps_its_own_sync_mirrors_switchin_16cb9f),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_youtube_channel_sync_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 12.dp),
@@ -473,7 +473,7 @@ internal fun YouTubeLibraryVisibilitySheet(
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.set_yt_shown_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_choose_which_account_playlists_appear_in_lastwav_dfe359),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_choose_which_account_playlists_appear_in_lastwave),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -533,7 +533,7 @@ internal fun YouTubeLibraryVisibilitySheet(
                                 Column(Modifier.weight(1f)) {
                                     Text(playlist.title, fontWeight = FontWeight.SemiBold, maxLines = 1)
                                     Text(
-                                        playlist.trackCountText ?: playlist.author ?: localizationContext.getString(com.lastwave.app.R.string.ui_youtube_music_playlist_ccc4ea),
+                                        playlist.trackCountText ?: playlist.author ?: localizationContext.getString(com.lastwave.app.R.string.settings_youtube_music_playlist),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1,
@@ -605,12 +605,12 @@ internal fun SyncPlaylistsSheet(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_sync_playlists_4df049),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_sync_playlists),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_choose_which_playlists_mirror_to_youtube_music_c971db),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_choose_which_playlists_mirror_to_youtube_music),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -632,7 +632,7 @@ internal fun SyncPlaylistsSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        localizationContext.getString(com.lastwave.app.R.string.ui_no_playlists_in_your_library_yet_e995db),
+                        localizationContext.getString(com.lastwave.app.R.string.settings_no_playlists_in_your_library_yet),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -685,7 +685,7 @@ internal fun SyncPlaylistsSheet(
                                         maxLines = 1,
                                     )
                                     Text(
-                                        localizationContext.getString(com.lastwave.app.R.string.ui_1_s_tracks_aece60, (playlist.tracks.size).toString()),
+                                        localizationContext.getString(com.lastwave.app.R.string.common_value_tracks, (playlist.tracks.size).toString()),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

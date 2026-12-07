@@ -423,7 +423,7 @@ fun SearchScreen(
                                 )
                                 Spacer(Modifier.width(16.dp))
                                 Text(
-                                    text = localizationContext.getString(com.lastwave.app.R.string.ui_search_for_1_s_3852f8, (state.query.trim()).toString()),
+                                    text = localizationContext.getString(com.lastwave.app.R.string.search_search_for_value, (state.query.trim()).toString()),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.SemiBold,
@@ -791,13 +791,13 @@ private fun TopResultCard(
                 ) {
                     Text(
                         when (tab) {
-                            SearchTab.TRACKS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_707898b97d3b)
-                            SearchTab.LOCAL -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_ed8822bae3b0)
-                            SearchTab.PODCASTS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_ba8ab322b1ae)
-                            SearchTab.ARTISTS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_be0d5a034206)
-                            SearchTab.ALBUMS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_0d328d9f32fc)
-                            SearchTab.PLAYLISTS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_6d6a5dd06f6b)
-                            SearchTab.USERS -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_6eb0c61201a9)
+                            SearchTab.TRACKS -> localizationContext.getString(com.lastwave.app.R.string.search_top_song)
+                            SearchTab.LOCAL -> localizationContext.getString(com.lastwave.app.R.string.search_local_match)
+                            SearchTab.PODCASTS -> localizationContext.getString(com.lastwave.app.R.string.search_top_podcast)
+                            SearchTab.ARTISTS -> localizationContext.getString(com.lastwave.app.R.string.search_top_artist)
+                            SearchTab.ALBUMS -> localizationContext.getString(com.lastwave.app.R.string.search_top_album)
+                            SearchTab.PLAYLISTS -> localizationContext.getString(com.lastwave.app.R.string.search_top_playlist)
+                            SearchTab.USERS -> localizationContext.getString(com.lastwave.app.R.string.search_user)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.ExtraBold,

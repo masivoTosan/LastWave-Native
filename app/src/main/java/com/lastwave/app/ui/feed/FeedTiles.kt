@@ -366,7 +366,7 @@ internal fun InfiniteRadioHero(
                     }
                 }
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_infinite_radio_839559),
+                    text = localizationContext.getString(com.lastwave.app.R.string.feed_infinite_radio),
                     style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, letterSpacing = (-0.4).sp),
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -375,7 +375,7 @@ internal fun InfiniteRadioHero(
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_an_endless_station_shaped_by_your_listening_6f37ca),
+                    text = localizationContext.getString(com.lastwave.app.R.string.feed_an_endless_station_shaped_by_your_listening),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

@@ -40,17 +40,17 @@ class UiLocalizationTest {
 
     @Test fun arabicFallsBackToEnglishForNewResourcesAndKeepsRtl() {
         val arabic = AppLocaleManager.wrapWithTag(base, "ar")
-        assertThat(arabic.getString(R.string.ui_quick_actions_c40810)).isEqualTo("Quick Actions")
+        assertThat(arabic.getString(R.string.common_quick_actions)).isEqualTo("Quick Actions")
         assertThat(arabic.resources.configuration.layoutDirection).isEqualTo(View.LAYOUT_DIRECTION_RTL)
     }
 
     @Test fun returningToSystemDoesNotKeepPreviousChineseContext() {
         val chinese = AppLocaleManager.wrapWithTag(base, "zh-CN")
-        assertThat(chinese.getString(R.string.ui_quick_actions_c40810)).isEqualTo("快捷操作")
+        assertThat(chinese.getString(R.string.common_quick_actions)).isEqualTo("快捷操作")
         val system = AppLocaleManager.wrapWithTag(chinese, "system")
         assertThat(system.resources.configuration.locales.toLanguageTags())
             .isEqualTo(Resources.getSystem().configuration.locales.toLanguageTags())
-        assertThat(system.getString(R.string.ui_quick_actions_c40810)).isEqualTo("Quick Actions")
+        assertThat(system.getString(R.string.common_quick_actions)).isEqualTo("Quick Actions")
     }
 
     @Test fun listeningTimerUsesSelectedLanguage() {

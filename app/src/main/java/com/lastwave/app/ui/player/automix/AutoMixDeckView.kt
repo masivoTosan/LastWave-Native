@@ -106,7 +106,7 @@ internal fun AutoMixDeckView(
                     // Own layer: the playhead redraws every frame without re-recording the waveforms.
                     Canvas(
                         Modifier.fillMaxSize().graphicsLayer().semantics {
-                            contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_transition_waveform_1_s_into_2_s_eb9507, (view.outgoing.title).toString(), (view.incoming.title).toString())
+                            contentDescription = com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_transition_waveform_track_names, (view.outgoing.title).toString(), (view.incoming.title).toString())
                         },
                     ) {
                         drawMix(view)
@@ -124,12 +124,12 @@ internal fun AutoMixDeckView(
                 ) {
                     SpectrumLabel(localizationContext.getString(com.lastwave.app.R.string.autoeq_bass), BassColor)
                     Spacer(Modifier.width(12.dp))
-                    SpectrumLabel(localizationContext.getString(com.lastwave.app.R.string.ui_mid_9a6af7), MidColor)
+                    SpectrumLabel(localizationContext.getString(com.lastwave.app.R.string.player_mid), MidColor)
                     Spacer(Modifier.width(12.dp))
-                    SpectrumLabel(localizationContext.getString(com.lastwave.app.R.string.ui_air_ddd068), AirColor)
+                    SpectrumLabel(localizationContext.getString(com.lastwave.app.R.string.player_air), AirColor)
                     Spacer(Modifier.weight(1f))
                     Text(
-                        view.bars?.let { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_latest_7eff572237b5, (it).toString()) }.orEmpty() + "${(view.overlapMs / 1_000.0).roundToInt()} s",
+                        view.bars?.let { com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.player_value_bars, (it).toString()) }.orEmpty() + "${(view.overlapMs / 1_000.0).roundToInt()} s",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Normal),
                         color = StudioContent.copy(alpha = 0.7f),
                     )
@@ -208,7 +208,7 @@ private fun WaveformNotice(status: WaveformPreviewStatus, modifier: Modifier) {
     Box(modifier, contentAlignment = Alignment.Center) {
         if (status == WaveformPreviewStatus.LOADING) {
             Text(
-                localizationContext.getString(com.lastwave.app.R.string.ui_preparing_waveform_d78864),
+                localizationContext.getString(com.lastwave.app.R.string.player_preparing_waveform),
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Normal),
                 color = StudioContent.copy(alpha = 0.55f),
                 modifier = Modifier.background(StudioPlot.copy(alpha = 0.9f), RoundedCornerShape(4.dp)).padding(8.dp),

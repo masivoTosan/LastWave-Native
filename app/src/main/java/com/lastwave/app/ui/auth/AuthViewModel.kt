@@ -63,7 +63,7 @@ class AuthViewModel @Inject constructor(
         pendingRestoreContent = null
         val url = authRepository.authUrl()
         if (url == null) {
-            _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_add_your_last_fm_api_key_in_settings_integration_9eb276))
+            _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_add_your_last_fm_api_key_in_settings_integrations_first))
             return
         }
         _webAuthState.value = WebAuthState.AwaitingApproval(url)
@@ -77,7 +77,7 @@ class AuthViewModel @Inject constructor(
             if (res.isSuccess) {
                 _webAuthState.value = WebAuthState.Idle
             } else {
-                _webAuthState.value = WebAuthState.Error(res.exceptionOrNull()?.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_sign_in_failed_108b93))
+                _webAuthState.value = WebAuthState.Error(res.exceptionOrNull()?.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_sign_in_failed))
             }
         }
     }
@@ -87,17 +87,17 @@ class AuthViewModel @Inject constructor(
             is BackupCheck.Valid -> {
                 val url = authRepository.authUrl()
                 if (url == null) {
-                    _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_add_your_last_fm_api_key_in_settings_integration_9eb276))
+                    _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_add_your_last_fm_api_key_in_settings_integrations_first))
                     return
                 }
                 pendingRestoreContent = content
                 _webAuthState.value = WebAuthState.AwaitingApproval(url)
             }
             BackupCheck.UnsupportedSchema -> {
-                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_this_backup_was_created_by_a_newer_lastwave_vers_06a6c7))
+                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_this_backup_was_created_by_a_newer_lastwave_version))
             }
             BackupCheck.Invalid -> {
-                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_that_file_is_not_a_valid_lastwave_backup_55e9a8))
+                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_that_file_is_not_a_valid_lastwave_backup))
             }
         }
     }
@@ -111,11 +111,11 @@ class AuthViewModel @Inject constructor(
     fun restoreBackupOnly(content: String) {
         when (backupRepository.checkBackup(content)) {
             BackupCheck.UnsupportedSchema -> {
-                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_this_backup_was_created_by_a_newer_lastwave_vers_06a6c7))
+                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_this_backup_was_created_by_a_newer_lastwave_version))
                 return
             }
             BackupCheck.Invalid -> {
-                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_that_file_is_not_a_valid_lastwave_backup_55e9a8))
+                _webAuthState.value = WebAuthState.Error(com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_that_file_is_not_a_valid_lastwave_backup))
                 return
             }
             is BackupCheck.Valid -> Unit
@@ -130,10 +130,10 @@ class AuthViewModel @Inject constructor(
             ) {
                 is RestoreResult.Success -> WebAuthState.Idle
                 RestoreResult.UnsupportedSchema -> WebAuthState.Error(
-                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_this_backup_was_created_by_a_newer_lastwave_vers_06a6c7),
+                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_this_backup_was_created_by_a_newer_lastwave_version),
                 )
                 RestoreResult.InvalidFile -> WebAuthState.Error(
-                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_that_file_is_not_a_valid_lastwave_backup_55e9a8),
+                    com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_that_file_is_not_a_valid_lastwave_backup),
                 )
                 is RestoreResult.Failed -> WebAuthState.Error(restoreResult.message)
             }
@@ -168,10 +168,10 @@ class AuthViewModel @Inject constructor(
                     ) {
                         is RestoreResult.Success -> WebAuthState.Idle
                         RestoreResult.UnsupportedSchema -> WebAuthState.Error(
-                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_this_backup_was_created_by_a_newer_lastwave_vers_06a6c7),
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_this_backup_was_created_by_a_newer_lastwave_version),
                         )
                         RestoreResult.InvalidFile -> WebAuthState.Error(
-                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_that_file_is_not_a_valid_lastwave_backup_55e9a8),
+                            com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_that_file_is_not_a_valid_lastwave_backup),
                         )
                         is RestoreResult.Failed -> WebAuthState.Error(restoreResult.message)
                     }
@@ -179,7 +179,7 @@ class AuthViewModel @Inject constructor(
                 }
             } else {
                 _webAuthState.value = WebAuthState.Error(
-                    signInResult.exceptionOrNull()?.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_could_not_complete_last_fm_sign_in_3402e0),
+                    signInResult.exceptionOrNull()?.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.auth_could_not_complete_last_fm_sign_in),
                 )
             }
             completingToken = null

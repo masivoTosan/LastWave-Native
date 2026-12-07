@@ -386,7 +386,7 @@ internal fun EqualizerSheet(
                     TextButton(onClick = { nameDialogFor = "" }) {
                         Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(localizationContext.getString(com.lastwave.app.R.string.ui_save_preset_828897))
+                        Text(localizationContext.getString(com.lastwave.app.R.string.settings_save_preset))
                     }
                 }
             }
@@ -434,7 +434,7 @@ private fun EqPresetNameDialog(
     val problem = com.lastwave.app.data.local.eqPresetNameProblem(name, eq, renaming)
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (renaming == null) localizationContext.getString(com.lastwave.app.R.string.ui_save_preset_828897) else localizationContext.getString(com.lastwave.app.R.string.ui_rename_preset_52abbe)) },
+        title = { Text(if (renaming == null) localizationContext.getString(com.lastwave.app.R.string.settings_save_preset) else localizationContext.getString(com.lastwave.app.R.string.settings_rename_preset)) },
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = name,

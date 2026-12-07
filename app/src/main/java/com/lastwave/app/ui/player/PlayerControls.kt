@@ -634,7 +634,7 @@ internal fun PlayerUtilityControls(
         ) {
             PlayerModeButton(
                 active = state.shuffleEnabled,
-                description = if (state.shuffleEnabled) localizationContext.getString(com.lastwave.app.R.string.ui_latest_785728cf2548) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_e59f975e2ba1),
+                description = if (state.shuffleEnabled) localizationContext.getString(com.lastwave.app.R.string.player_shuffle_on) else localizationContext.getString(com.lastwave.app.R.string.player_shuffle_off),
                 icon = Icons.Rounded.Shuffle,
                 onClick = player::toggleShuffle,
                 background = segmentColor,
@@ -656,7 +656,7 @@ internal fun PlayerUtilityControls(
                 eqEnabled -> "Equalizer active"
                 autoEqEnabled -> "Auto EQ active"
                 isCustomAudio -> "Audio controls active"
-                else -> localizationContext.getString(com.lastwave.app.R.string.ui_audio_controls_6f8f4c)
+                else -> localizationContext.getString(com.lastwave.app.R.string.player_audio_controls)
             }
             PlayerModeButton(
                 active = isCustomAudio,
@@ -674,9 +674,9 @@ internal fun PlayerUtilityControls(
             PlayerModeButton(
                 active = state.repeatMode != Player.REPEAT_MODE_OFF,
                 description = when (state.repeatMode) {
-                    Player.REPEAT_MODE_ONE -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_05f3dda51bf4)
-                    Player.REPEAT_MODE_ALL -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_7cce343d0975)
-                    else -> localizationContext.getString(com.lastwave.app.R.string.ui_latest_c4d7b82af5ed)
+                    Player.REPEAT_MODE_ONE -> localizationContext.getString(com.lastwave.app.R.string.player_repeat_one)
+                    Player.REPEAT_MODE_ALL -> localizationContext.getString(com.lastwave.app.R.string.player_repeat_all)
+                    else -> localizationContext.getString(com.lastwave.app.R.string.player_repeat_off)
                 },
                 icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
                 onClick = player::cycleRepeatMode,
@@ -750,7 +750,7 @@ internal fun DeckWaveform(
                         )
                     }
                     Text(
-                        text = if (trackTitle.isNotBlank()) localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (trackTitle).toString(), (trackArtist).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_standby_deck_empty_20011d),
+                        text = if (trackTitle.isNotBlank()) localizationContext.getString(com.lastwave.app.R.string.set_clarity_row, (trackTitle).toString(), (trackArtist).toString()) else localizationContext.getString(com.lastwave.app.R.string.player_standby_deck_empty),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -765,7 +765,7 @@ internal fun DeckWaveform(
                         color = Color(0xFFDDD6FE).copy(alpha = 0.25f),
                     ) {
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_echo_freeze_tail_0f5576),
+                            text = localizationContext.getString(com.lastwave.app.R.string.player_echo_freeze_tail),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color(0xFFDDD6FE),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
@@ -777,7 +777,7 @@ internal fun DeckWaveform(
                         color = Color(0xFFFDE68A).copy(alpha = 0.25f),
                     ) {
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_kick_cue_1_sms_adcc14, (cueMs).toString()),
+                            text = localizationContext.getString(com.lastwave.app.R.string.player_kick_cue_value_ms, (cueMs).toString()),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = Color(0xFFFDE68A),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
@@ -930,18 +930,18 @@ internal fun DeckWaveform(
                         (30.0 * Math.pow(30.0, progress.toDouble())).roundToInt()
                     } else 30
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_hpf_1_shz_q_1_35_eed9cc, (hpfHz).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.player_hpf_value_hz_q_1_35, (hpfHz).toString()),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = if (isBlending && progress >= 0.50f) localizationContext.getString(com.lastwave.app.R.string.ui_bass_18db_cut_510d4e) else localizationContext.getString(com.lastwave.app.R.string.ui_bass_0db_unity_79c538),
+                        text = if (isBlending && progress >= 0.50f) localizationContext.getString(com.lastwave.app.R.string.player_bass_18db_cut) else localizationContext.getString(com.lastwave.app.R.string.player_bass_0db_unity),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.50f) Color(0xFFF87171) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.50f) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = if (isBlending && progress >= 0.65f) localizationContext.getString(com.lastwave.app.R.string.ui_tail_55_freeze_31c31a) else localizationContext.getString(com.lastwave.app.R.string.ui_tail_dry_1ba926),
+                        text = if (isBlending && progress >= 0.65f) localizationContext.getString(com.lastwave.app.R.string.player_tail_55_freeze) else localizationContext.getString(com.lastwave.app.R.string.player_tail_dry),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.65f) Color(0xFFC084FC) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.65f) FontWeight.Bold else FontWeight.Normal,
@@ -953,18 +953,18 @@ internal fun DeckWaveform(
                         } else 20000
                     } else 20000
                     Text(
-                        text = if (isBlending && progress <= 0.40f) localizationContext.getString(com.lastwave.app.R.string.ui_lpf_1_shz_185e8d, (lpfHz).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_lpf_20khz_open_af687b),
+                        text = if (isBlending && progress <= 0.40f) localizationContext.getString(com.lastwave.app.R.string.player_lpf_value_hz, (lpfHz).toString()) else localizationContext.getString(com.lastwave.app.R.string.player_lpf_20khz_open),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = if (isBlending) (if (progress < 0.50f) localizationContext.getString(com.lastwave.app.R.string.ui_bass_18db_duck_498bbe) else localizationContext.getString(com.lastwave.app.R.string.ui_bass_0db_punch_291cd6)) else localizationContext.getString(com.lastwave.app.R.string.ui_bass_ducked_2e22c1),
+                        text = if (isBlending) (if (progress < 0.50f) localizationContext.getString(com.lastwave.app.R.string.player_bass_18db_duck) else localizationContext.getString(com.lastwave.app.R.string.player_bass_0db_punch)) else localizationContext.getString(com.lastwave.app.R.string.player_bass_ducked),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isBlending && progress >= 0.50f) Color(0xFF34D399) else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = if (isBlending && progress >= 0.50f) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = if ((cueMs ?: 0L) > 0L) localizationContext.getString(com.lastwave.app.R.string.ui_cue_1_sms_d31490, (cueMs).toString()) else localizationContext.getString(com.lastwave.app.R.string.ui_cue_beat_1_aafedb),
+                        text = if ((cueMs ?: 0L) > 0L) localizationContext.getString(com.lastwave.app.R.string.player_cue_value_ms, (cueMs).toString()) else localizationContext.getString(com.lastwave.app.R.string.player_cue_beat_1),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFFDE68A),
                     )
@@ -1002,7 +1002,7 @@ internal fun YouTubeLikeButton(liked: Boolean?, onClick: () -> Unit, size: andro
             Icon(
                 if (liked) androidx.compose.material.icons.Icons.Rounded.CheckCircle
                 else androidx.compose.material.icons.Icons.Rounded.AddCircleOutline,
-                contentDescription = if (liked) localizationContext.getString(com.lastwave.app.R.string.ui_remove_from_youtube_liked_387949) else localizationContext.getString(com.lastwave.app.R.string.ui_add_to_youtube_liked_b4c402),
+                contentDescription = if (liked) localizationContext.getString(com.lastwave.app.R.string.player_remove_from_youtube_liked) else localizationContext.getString(com.lastwave.app.R.string.player_add_to_youtube_liked),
                 modifier = Modifier.size(size * 0.5f),
             )
         }

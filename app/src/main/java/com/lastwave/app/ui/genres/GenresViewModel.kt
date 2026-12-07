@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Exact period options from genres.html's dropdown. */
-val GENRE_PERIODS = listOf("7day" to com.lastwave.app.R.string.ui_past_7_days_8adf85, "1month" to com.lastwave.app.R.string.ui_this_month_0f6cc3, "12month" to com.lastwave.app.R.string.ui_last_12_months_842a51, "overall" to com.lastwave.app.R.string.fr_period_all)
+val GENRE_PERIODS = listOf("7day" to com.lastwave.app.R.string.genre_past_7_days, "1month" to com.lastwave.app.R.string.genre_this_month, "12month" to com.lastwave.app.R.string.genre_last_12_months, "overall" to com.lastwave.app.R.string.fr_period_all)
 
 enum class GenreDetailSort { POPULAR, AZ }
 
@@ -115,7 +115,7 @@ class GenresViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 coroutineContext.ensureActive()
-                _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_genres_aab8b4)) }
+                _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.genre_could_not_load_genres)) }
             }
         }
     }

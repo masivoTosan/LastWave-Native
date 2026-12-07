@@ -160,9 +160,9 @@ internal fun LocalStatsBanner(
         ) {
             Text(
                 if (isOfflineFallback) {
-                    localizationContext.getString(com.lastwave.app.R.string.ui_last_fm_unreachable_showing_local_plays_tap_to_r_92681a)
+                    localizationContext.getString(com.lastwave.app.R.string.home_last_fm_unreachable_showing_local_plays_tap_to_retry)
                 } else {
-                    localizationContext.getString(com.lastwave.app.R.string.ui_connect_last_fm_in_settings_to_sync_global_scrob_79e7c9)
+                    localizationContext.getString(com.lastwave.app.R.string.home_connect_last_fm_in_settings_to_sync_global_scrobbles)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -194,7 +194,7 @@ internal fun PodiumSection(
             }
         }
         if (albums.isNotEmpty()) {
-            PodiumSectionTitle(localizationContext.getString(com.lastwave.app.R.string.ui_top_albums_0db744))
+            PodiumSectionTitle(localizationContext.getString(com.lastwave.app.R.string.home_top_albums))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp),
@@ -205,7 +205,7 @@ internal fun PodiumSection(
             }
         }
         if (tags.isNotEmpty()) {
-            PodiumSectionTitle(localizationContext.getString(com.lastwave.app.R.string.ui_genres_96817a))
+            PodiumSectionTitle(localizationContext.getString(com.lastwave.app.R.string.home_genres))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp),

@@ -275,7 +275,7 @@ fun DonutConcentrationChart(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_top_3_share_c44458),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_top_3_share),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -487,7 +487,7 @@ fun RankedTrackCard(
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_1_s_plays_2_s_e5ff95, (track.playCount).toString(), (track.artist).toString()),
+                        text = localizationContext.getString(com.lastwave.app.R.string.stats_play_count_duration, (track.playCount).toString(), (track.artist).toString()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -536,7 +536,7 @@ fun PersonalRecordsCard(records: PersonalRecordsData) {
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_personal_records_05223a),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_personal_records),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -545,7 +545,7 @@ fun PersonalRecordsCard(records: PersonalRecordsData) {
                 icon = Icons.Rounded.Star,
                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                title = localizationContext.getString(com.lastwave.app.R.string.ui_best_day_d62946),
+                title = localizationContext.getString(com.lastwave.app.R.string.stats_best_day),
                 value = if (records.bestDayPlays > 0) "${records.bestDayPlays} plays (${records.bestDayDurationLabel})" else "0 plays",
                 subtitle = records.bestDayDate,
             )
@@ -553,21 +553,21 @@ fun PersonalRecordsCard(records: PersonalRecordsData) {
                 icon = Icons.Rounded.AutoAwesome,
                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                title = localizationContext.getString(com.lastwave.app.R.string.ui_best_week_d74574),
+                title = localizationContext.getString(com.lastwave.app.R.string.stats_best_week),
                 value = if (records.bestWeekPlays > 0) "${records.bestWeekPlays} plays (${records.bestWeekDurationLabel})" else "0 plays",
             )
             PersonalRecordRow(
                 icon = Icons.Rounded.CalendarMonth,
                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                title = localizationContext.getString(com.lastwave.app.R.string.ui_best_month_54673a),
+                title = localizationContext.getString(com.lastwave.app.R.string.stats_best_month),
                 value = if (records.bestMonthPlays > 0) "${records.bestMonthPlays} plays (${records.bestMonthDurationLabel})" else "0 plays",
             )
             PersonalRecordRow(
                 icon = Icons.Rounded.Bolt,
                 iconContainer = MaterialTheme.colorScheme.errorContainer,
                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
-                title = localizationContext.getString(com.lastwave.app.R.string.ui_longest_streak_5800ff),
+                title = localizationContext.getString(com.lastwave.app.R.string.stats_longest_streak),
                 value = "${records.longestStreakDays} days",
             )
         }
@@ -637,7 +637,7 @@ fun WeeklyRhythmCard(rhythm: WeeklyRhythmData) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_weekly_rhythm_344c21),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_weekly_rhythm),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -653,7 +653,7 @@ fun WeeklyRhythmCard(rhythm: WeeklyRhythmData) {
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_weekday_average_34b54c),
+                        text = localizationContext.getString(com.lastwave.app.R.string.stats_weekday_average),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -667,7 +667,7 @@ fun WeeklyRhythmCard(rhythm: WeeklyRhythmData) {
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_weekend_average_15af3a),
+                        text = localizationContext.getString(com.lastwave.app.R.string.stats_weekend_average),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -688,7 +688,7 @@ fun MonthComparisonCard(comparison: MonthComparisonData) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_this_month_vs_last_6b0f1d),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_this_month_vs_last),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -700,7 +700,7 @@ fun MonthComparisonCard(comparison: MonthComparisonData) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_this_month_1b4785),
+                    text = localizationContext.getString(com.lastwave.app.R.string.stats_this_month),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -735,7 +735,7 @@ fun MonthComparisonCard(comparison: MonthComparisonData) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_last_month_9cce45),
+                    text = localizationContext.getString(com.lastwave.app.R.string.stats_last_month),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -760,13 +760,13 @@ fun HourlyRhythmChart(bars: List<HourlyRhythmBar>) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_hourly_rhythm_2020b2),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_hourly_rhythm),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_listening_frequency_by_hour_across_all_recorded__e1a93b),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_listening_frequency_by_hour_across_all_recorded_sessions),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -821,13 +821,13 @@ fun ActivityHeatmapGrid(days: List<HeatmapDay>) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_last_12_weeks_bded67),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_last_12_weeks),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = localizationContext.getString(com.lastwave.app.R.string.ui_daily_listening_activity_across_the_past_3_month_54f929),
+                text = localizationContext.getString(com.lastwave.app.R.string.stats_daily_listening_activity_across_the_past_3_months),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -867,7 +867,7 @@ fun ActivityHeatmapGrid(days: List<HeatmapDay>) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_less_526cb7),
+                    text = localizationContext.getString(com.lastwave.app.R.string.stats_less),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -890,7 +890,7 @@ fun ActivityHeatmapGrid(days: List<HeatmapDay>) {
                 }
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_more_4bab2d),
+                    text = localizationContext.getString(com.lastwave.app.R.string.stats_more),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -933,13 +933,13 @@ fun ConsistencyScoreCard(
             ) {
                 Column {
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_rhythm_consistency_c6492e),
+                        text = localizationContext.getString(com.lastwave.app.R.string.stats_rhythm_and_consistency),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = localizationContext.getString(com.lastwave.app.R.string.ui_sleep_tracker_inspired_flow_analysis_e10c92),
+                        text = localizationContext.getString(com.lastwave.app.R.string.stats_sleep_tracker_inspired_flow_analysis),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1005,7 +1005,7 @@ fun ConsistencyScoreCard(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = localizationContext.getString(com.lastwave.app.R.string.ui_score_489f48),
+                            text = localizationContext.getString(com.lastwave.app.R.string.stats_score),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -1027,8 +1027,8 @@ fun ConsistencyScoreCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_avg_session_48116e), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_extra_830877d1ed, (data.avgSessionMinutes).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.stats_average_session_heading), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.stats_value_m, (data.avgSessionMinutes).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                         }
                     }
                     Surface(
@@ -1041,8 +1041,8 @@ fun ConsistencyScoreCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_streak_ac4792), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_1_s_days_b2de92, (data.streakDays).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.stats_streak), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.stats_value_days, (data.streakDays).toString()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                         }
                     }
                     Surface(
@@ -1055,7 +1055,7 @@ fun ConsistencyScoreCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(localizationContext.getString(com.lastwave.app.R.string.ui_active_days_0ebfff), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(localizationContext.getString(com.lastwave.app.R.string.stats_active_days), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text("${data.activeDaysThisWeek} / 7", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                         }
                     }
@@ -1091,13 +1091,13 @@ fun ListeningStagesCard(
         ) {
             Column {
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_listening_stages_871a29),
+                    text = localizationContext.getString(com.lastwave.app.R.string.stats_listening_stages),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = localizationContext.getString(com.lastwave.app.R.string.ui_deep_focus_vs_daily_flow_vs_discovery_fe9ed7),
+                    text = localizationContext.getString(com.lastwave.app.R.string.stats_deep_focus_vs_daily_flow_vs_discovery),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -14,8 +14,8 @@ enum class LyricsStyle(val id: String, @androidx.annotation.StringRes val displa
     // Keep the stored ID so existing Default selections become Wave.
     WAVE("default", com.lastwave.app.R.string.lyrics_style_wave),
     OLD("old", com.lastwave.app.R.string.lyrics_style_old),
-    FLOW("flow", com.lastwave.app.R.string.ui_flow_86eff8),
-    HALO("halo", com.lastwave.app.R.string.ui_halo_f3681d);
+    FLOW("flow", com.lastwave.app.R.string.lyrics_style_flow_title),
+    HALO("halo", com.lastwave.app.R.string.lyrics_style_halo_title);
 
     companion object {
         fun fromId(id: String?): LyricsStyle =
