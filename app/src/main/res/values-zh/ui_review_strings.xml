@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_button_style">播放按钮样式</string>
+    <string name="lyrics_style_wave">波浪</string>
+    <string name="lyrics_style_old">经典</string>
+    <string name="profile_picture_change">更换头像</string>
+    <string name="player_buttons_classic_desc">宽幅播放按钮与圆形切歌按钮</string>
+    <string name="player_buttons_orbit_desc">圆形播放按钮与醒目的中心布局</string>
+    <string name="player_buttons_mosaic_desc">不对称圆角播放按钮</string>
+    <string name="player_buttons_focus_desc">紧凑的柔和色调播放按钮</string>
+    <string name="player_buttons_gallery_desc">柔和的方形播放按钮</string>
+    <string name="ui_review_270905be86">将视频缩小为16:9</string>
+    <string name="ui_review_e49578edcf">强调色</string>
+    <string name="ui_review_e920dc691a">%1$s · 预设和自定义颜色</string>
+    <string name="ui_review_2cd9114184">%1$s（%2$s）</string>
+    <string name="ui_review_1e43e14610">将 Last.fm 听歌记录导入 ListenBrainz</string>
+    <string name="ui_review_0e01e72043">迷你歌词</string>
+    <string name="ui_review_61e1a4fb70">在歌名上方显示当前同步歌词</string>
+    <string name="ui_review_9fa9d684e8">暂停时显示</string>
+    <string name="ui_review_b923fe797b">暂停后在 Discord 个人资料中保留卡片，最长10分钟</string>
+    <string name="ui_review_826c17f0d8">本周活跃%1$s天 · 连续%2$s天</string>
+</resources>
