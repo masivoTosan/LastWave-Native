@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import com.lastwave.app.ui.common.ExpressiveInlineLoadingIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -46,6 +47,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lastwave.app.R
 import com.lastwave.app.data.plugin.InstalledProviderModule
@@ -53,7 +57,7 @@ import com.lastwave.app.ui.player.MiniPlayerAwareSnackbarHost
 
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
@@ -80,6 +84,8 @@ fun ModulesScreen(
     val httpAddons by viewModel.httpAddons.collectAsStateWithLifecycle()
     val addonRace by viewModel.addonRace.collectAsStateWithLifecycle()
     val addonHealthMap by viewModel.addonHealthMap.collectAsStateWithLifecycle()
+    val jioSaavnEnabled by viewModel.jioSaavnEnabled.collectAsStateWithLifecycle()
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     var showAddonDialog by remember { mutableStateOf(false) }
     var editingAddonId by remember { mutableStateOf<String?>(null) }
@@ -90,6 +96,14 @@ fun ModulesScreen(
     // happens in ModuleManager.install after the file is read.
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.install(uri)
+    }
+
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.refreshAddonStatuses()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     LaunchedEffect(notice) {
@@ -217,10 +231,11 @@ fun ModulesScreen(
                         Spacer(Modifier.height(8.dp))
 
                         val statusText = when (health) {
-                            is AddonHealth.Ok -> health.info ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_connected_c2f9b7)
-                            is AddonHealth.Unreachable -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_unreachable_1_s_87847a, (health.reason).toString())
-                            is AddonHealth.Rejected -> com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_rejected_1_s_a54c84, (health.reason).toString())
-                            null -> if (addon.enabled) com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_enabled_df174a) else com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_disabled_f4f447)
+                            is AddonHealth.Ok -> health.info?.takeIf { it.isNotBlank() }
+                                ?.let { localizationContext.getString(com.lastwave.app.R.string.addon_active_connected_info, it) } ?: localizationContext.getString(com.lastwave.app.R.string.addon_active_connected)
+                            is AddonHealth.Unreachable -> localizationContext.getString(com.lastwave.app.R.string.ui_unreachable_1_s_87847a, health.reason)
+                            is AddonHealth.Rejected -> localizationContext.getString(com.lastwave.app.R.string.ui_rejected_1_s_a54c84, health.reason)
+                            null -> if (addon.enabled) localizationContext.getString(com.lastwave.app.R.string.ui_enabled_df174a) else localizationContext.getString(com.lastwave.app.R.string.ui_disabled_f4f447)
                         }
                         val statusColor = when (health) {
                             is AddonHealth.Ok -> MaterialTheme.colorScheme.primary
@@ -228,17 +243,17 @@ fun ModulesScreen(
                             null -> MaterialTheme.colorScheme.onSurfaceVariant
                         }
 
+                        // Status on its own line: with the HTTP code it no longer fits beside the buttons.
+                        Text(
+                            statusText,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = statusColor,
+                        )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.End,
                         ) {
-                            Text(
-                                statusText,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = statusColor,
-                                modifier = Modifier.weight(1f),
-                            )
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 // Order only matters when addons are asked one after another.
                                 if (!addonRace && httpAddons.size > 1) {
@@ -249,11 +264,11 @@ fun ModulesScreen(
                                         Icon(Icons.Rounded.ArrowDownward, contentDescription = stringResource(R.string.mod_move_down_cd))
                                     }
                                 }
-                                IconButton(
+                                TextButton(
                                     onClick = { viewModel.testAddon(addon.id) },
                                     enabled = !busy,
                                 ) {
-                                    Icon(Icons.Rounded.Refresh, contentDescription = stringResource(R.string.mod_test_cd))
+                                    Text(stringResource(R.string.mod_test))
                                 }
                                 IconButton(
                                     onClick = {
@@ -271,6 +286,43 @@ fun ModulesScreen(
                                 }
                             }
                         }
+                    }
+                }
+            }
+
+
+            item {
+                Card(
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp).fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.Rounded.MusicNote,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(28.dp),
+                        )
+                        Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("JioSaavn", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                if (jioSaavnEnabled) localizationContext.getString(com.lastwave.app.R.string.jiosaavn_enabled_desc)
+                                else localizationContext.getString(com.lastwave.app.R.string.jiosaavn_disabled_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = jioSaavnEnabled,
+                            onCheckedChange = viewModel::setJioSaavnEnabled,
+                        )
                     }
                 }
             }

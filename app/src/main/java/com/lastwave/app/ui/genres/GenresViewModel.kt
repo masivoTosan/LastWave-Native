@@ -7,6 +7,7 @@ import com.lastwave.app.data.generate.GenerateRepository
 import com.lastwave.app.data.generate.GeneratedTrack
 import com.lastwave.app.data.generate.GenreStat
 import com.lastwave.app.data.generate.GenresRepository
+import com.lastwave.app.data.generate.mergeGenreTrackPopularity
 import com.lastwave.app.data.naming.PlaylistNamer
 import com.lastwave.app.data.playlist.PlaylistRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,7 +25,7 @@ import javax.inject.Inject
 /** Exact period options from genres.html's dropdown. */
 val GENRE_PERIODS = listOf("7day" to com.lastwave.app.R.string.ui_past_7_days_8adf85, "1month" to com.lastwave.app.R.string.ui_this_month_0f6cc3, "12month" to com.lastwave.app.R.string.ui_last_12_months_842a51, "overall" to com.lastwave.app.R.string.fr_period_all)
 
-enum class GenreDetailSort { POPULAR, NEWEST, AZ }
+enum class GenreDetailSort { POPULAR, AZ }
 
 @Immutable
 data class GenresUiState(
@@ -83,7 +84,7 @@ class GenresViewModel @Inject constructor(
             _uiState.update { it.copy(period = period, stats = cached, isLoading = false, error = null) }
             return
         }
-        _uiState.update { it.copy(period = period) }
+        _uiState.update { it.copy(period = period, stats = emptyList(), isLoading = true, error = null) }
         loadGenres()
     }
 
@@ -95,21 +96,20 @@ class GenresViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = false, stats = cached, error = null) }
             return
         }
-        _uiState.update { it.copy(isLoading = it.stats.isEmpty(), error = null) }
+        _uiState.update { it.copy(isLoading = true, error = null) }
         statsJob = viewModelScope.launch {
             try {
                 val stats = genresRepository.fetchGenreStats(period)
                 coroutineContext.ensureActive()
-                if (stats.isNotEmpty()) periodCache[period] = stats
+                periodCache[period] = stats
                 _uiState.update { it.copy(isLoading = false, stats = stats) }
                 if (period == "overall" && stats.isNotEmpty() && prefetchJob?.isActive != true) {
                     prefetchJob = viewModelScope.launch(Dispatchers.IO) {
                         for ((p, _) in GENRE_PERIODS) {
                             if (p == "overall" || periodCache.containsKey(p)) continue
-                            runCatching { genresRepository.fetchGenreStats(p) }
-                                .getOrNull()
-                                ?.takeIf { it.isNotEmpty() }
-                                ?.let { periodCache[p] = it }
+                            val prefetched = runCatching { genresRepository.fetchGenreStats(p) }.getOrNull()
+                            coroutineContext.ensureActive()
+                            if (prefetched != null) periodCache[p] = prefetched
                         }
                     }
                 }
@@ -118,6 +118,10 @@ class GenresViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = false, error = e.message ?: com.lastwave.app.util.AppLocaleManager.wrap(localizationContext).getString(com.lastwave.app.R.string.ui_couldn_t_load_genres_aab8b4)) }
             }
         }
+    }
+
+    fun retryGenres() {
+        if (!_uiState.value.isLoading) loadGenres()
     }
 
     fun openDetail(genre: String) {
@@ -150,7 +154,7 @@ class GenresViewModel @Inject constructor(
             GenreDetailSort.AZ -> detailAzTracks.ifEmpty {
                 detailPopularTracks.sortedBy { it.name.lowercase() }.also { detailAzTracks = it }
             }
-            GenreDetailSort.POPULAR, GenreDetailSort.NEWEST -> detailPopularTracks
+            GenreDetailSort.POPULAR -> detailPopularTracks
         }
         _uiState.update { it.copy(detailSort = sort, detailTracks = ordered) }
     }
@@ -182,7 +186,7 @@ class GenresViewModel @Inject constructor(
                 val fetched = genresRepository.fetchGenreTracks(genre, page)
                 // Repository fallbacks may swallow cancellation; a replaced sheet must never receive this result.
                 coroutineContext.ensureActive()
-                val popular = if (reset) fetched else detailPopularTracks + fetched
+                val popular = (if (reset) fetched else detailPopularTracks + fetched).byPopularity()
                 val az = popular.sortedBy { it.name.lowercase() }
                 detailPopularTracks = popular
                 detailAzTracks = az
@@ -244,7 +248,7 @@ class GenresViewModel @Inject constructor(
             try {
                 val fresh = genresRepository.discoverMore(genre)
                 coroutineContext.ensureActive()
-                val tracks = fresh.ifEmpty { _uiState.value.detailTracks }
+                val tracks = fresh.ifEmpty { _uiState.value.detailTracks }.byPopularity()
                 detailPopularTracks = tracks
                 detailAzTracks = tracks.sortedBy { it.name.lowercase() }
                 _uiState.update { s ->
@@ -280,3 +284,10 @@ class GenresViewModel @Inject constructor(
     fun consumeNavigateToPlaylist() = _uiState.update { it.copy(navigateToPlaylist = false) }
     fun dismissError() = _uiState.update { it.copy(error = null) }
 }
+
+private fun List<GeneratedTrack>.byPopularity(): List<GeneratedTrack> =
+    mergeGenreTrackPopularity().sortedWith(
+        compareByDescending<GeneratedTrack> { it.playcount ?: 0L }
+            .thenByDescending { it.listeners ?: 0L }
+            .thenBy { it.sourceRank ?: Int.MAX_VALUE },
+    )

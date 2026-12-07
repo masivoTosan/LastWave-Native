@@ -123,6 +123,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
@@ -208,7 +209,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.BlendMode
@@ -607,17 +607,20 @@ internal fun PlayerUtilityControls(
     modifier: Modifier = Modifier,
 ) {
     val localizationContext = androidx.compose.ui.platform.LocalContext.current
-
-    val pillForeground = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f)
+    val colors = MaterialTheme.colorScheme
+    val accent = if (colors.primary.luminance() > colors.inversePrimary.luminance()) colors.primary else colors.inversePrimary
+    val pillForeground = if (colors.onSurface.luminance() > colors.inverseOnSurface.luminance()) colors.onSurface else colors.inverseOnSurface
+    val railColor = lerp(colors.scrim, accent, 0.16f)
+    val segmentColor = lerp(colors.scrim, accent, 0.24f)
     val iconSize = if (isTranslucent) 19.dp else 20.dp
-    val pillHeight = if (isTranslucent) 50.dp else 54.dp
+    val pillHeight = if (isTranslucent) 58.dp else 62.dp
 
     Surface(
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = railColor,
         contentColor = pillForeground,
-        tonalElevation = 2.dp,
-        shadowElevation = if (isTranslucent) 4.dp else 1.dp,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
         modifier = modifier
             .fillMaxWidth()
             .height(pillHeight),
@@ -625,8 +628,8 @@ internal fun PlayerUtilityControls(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                .padding(horizontal = 6.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             PlayerModeButton(
@@ -634,9 +637,12 @@ internal fun PlayerUtilityControls(
                 description = if (state.shuffleEnabled) localizationContext.getString(com.lastwave.app.R.string.ui_latest_785728cf2548) else localizationContext.getString(com.lastwave.app.R.string.ui_latest_e59f975e2ba1),
                 icon = Icons.Rounded.Shuffle,
                 onClick = player::toggleShuffle,
-                background = Color.Transparent,
+                background = segmentColor,
                 foreground = pillForeground,
-                shape = CircleShape,
+                shape = RoundedCornerShape(
+                    topStart = CornerSize(50), bottomStart = CornerSize(50),
+                    topEnd = CornerSize(8.dp), bottomEnd = CornerSize(8.dp),
+                ),
                 iconSize = iconSize,
                 useGlass = false,
                 modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -657,9 +663,9 @@ internal fun PlayerUtilityControls(
                 description = audioDescription,
                 icon = if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp,
                 onClick = onOpenAudioControls,
-                background = Color.Transparent,
+                background = segmentColor,
                 foreground = pillForeground,
-                shape = CircleShape,
+                shape = RoundedCornerShape(8.dp),
                 iconSize = iconSize,
                 useGlass = false,
                 modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -674,9 +680,12 @@ internal fun PlayerUtilityControls(
                 },
                 icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
                 onClick = player::cycleRepeatMode,
-                background = Color.Transparent,
+                background = segmentColor,
                 foreground = pillForeground,
-                shape = CircleShape,
+                shape = RoundedCornerShape(
+                    topStart = CornerSize(8.dp), bottomStart = CornerSize(8.dp),
+                    topEnd = CornerSize(50), bottomEnd = CornerSize(50),
+                ),
                 iconSize = iconSize,
                 useGlass = false,
                 modifier = Modifier.weight(1f).fillMaxHeight(),

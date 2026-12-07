@@ -20,7 +20,16 @@ jobs:
       - name: Compile and verify localized UI
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.ui.settings.FuzzyMatcherTest' --tests 'com.lastwave.app.ui.settings.UiLocalizationTest' --tests 'com.lastwave.app.ui.home.HomeExtraStatsTest' --tests 'com.lastwave.app.ui.genres.*' --tests 'com.lastwave.app.ui.generate.GenerateSeedSearchTest' --tests 'com.lastwave.app.ui.playlist.PlaylistMoveTracksTest' --tests 'com.lastwave.app.ui.playlist.PlaylistReorderRequestsTest' --tests 'com.lastwave.app.ui.settings.ExternalPlaylistPreviewTest' --tests 'com.lastwave.app.ui.player.WaveLyrics*Test' --tests 'com.lastwave.app.playback.QueueDisplayNumbersTest' --stacktrace --max-workers=2 -PtargetAbis=arm64-v8a
+          set +e
+          ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.ui.settings.FuzzyMatcherTest' --tests 'com.lastwave.app.ui.settings.UiLocalizationTest' --tests 'com.lastwave.app.ui.home.HomeExtraStatsTest' --tests 'com.lastwave.app.ui.genres.*' --tests 'com.lastwave.app.ui.generate.GenerateSeedSearchTest' --tests 'com.lastwave.app.ui.playlist.PlaylistMoveTracksTest' --tests 'com.lastwave.app.ui.playlist.PlaylistReorderRequestsTest' --tests 'com.lastwave.app.ui.settings.ExternalPlaylistPreviewTest' --tests 'com.lastwave.app.ui.player.WaveLyrics*Test' --tests 'com.lastwave.app.playback.QueueDisplayNumbersTest' --stacktrace --max-workers=2 -PtargetAbis=arm64-v8a 2>&1 | tee validation-tests.log
+          result=${PIPESTATUS[0]}
+          set -e
+          if [ "$result" -ne 0 ] && grep -Eq "429|Could not GET|Could not download" validation-tests.log; then
+            sleep 15
+            ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.ui.settings.FuzzyMatcherTest' --tests 'com.lastwave.app.ui.settings.UiLocalizationTest' --tests 'com.lastwave.app.ui.home.HomeExtraStatsTest' --tests 'com.lastwave.app.ui.genres.*' --tests 'com.lastwave.app.ui.generate.GenerateSeedSearchTest' --tests 'com.lastwave.app.ui.playlist.PlaylistMoveTracksTest' --tests 'com.lastwave.app.ui.playlist.PlaylistReorderRequestsTest' --tests 'com.lastwave.app.ui.settings.ExternalPlaylistPreviewTest' --tests 'com.lastwave.app.ui.player.WaveLyrics*Test' --tests 'com.lastwave.app.playback.QueueDisplayNumbersTest' --stacktrace --max-workers=2 -PtargetAbis=arm64-v8a
+          else
+            exit "$result"
+          fi
       - name: Build Debug APK
         if: always()
         run: ./gradlew :app:assembleDebug --stacktrace --max-workers=2 -PtargetAbis=arm64-v8a
@@ -33,4 +42,3 @@ jobs:
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
             app/build/outputs/apk/debug/*.apk
-
