@@ -1,4 +1,5 @@
 name: ColorOS lyrics experiment
+run-name: Build ColorOS lyrics APKs (original and QQ Music packages)
 on:
   push:
     branches: [feature/coloros-lyrics]
